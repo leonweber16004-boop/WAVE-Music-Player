@@ -1,6 +1,6 @@
 {
   "name": "wave-music-player",
-  "version": "1.0.5",
+  "version": "1.1.0",
   "description": "WAVE - Desktop Music Player",
   "main": "main.js",
   "author": "WAVE",
@@ -53,7 +53,7 @@
     },
     "releaseInfo": {
       "releaseName": "WAVE ${version}",
-      "releaseNotes": "## WAVE 1.0.5 – Update-Center & Personalisierung\n\n- Eigenes Update-Fenster direkt in WAVE.\n- Live-Downloadfortschritt mit Prozentanzeige, Downloadmenge und Geschwindigkeit.\n- Versionshinweise werden im Update-Fenster angezeigt.\n- Installation erst nach abgeschlossenem Download und mit ausdrücklicher Bestätigung.\n- Sprache Deutsch oder Englisch in den Einstellungen auswählbar.\n- Akzentfarbe frei wählbar.\n- Dunkles Design und AMOLED-Schwarz.\n- Einstellungen bleiben nach einem Neustart gespeichert.\n- Lokale Musikbibliothek und Wrapped-Daten bleiben im bestehenden Benutzerprofil erhalten."
+      "releaseNotes": "## WAVE 1.1.0 – Big Glow-Up\n\n- Komplett überarbeiteter Personal-Studio-Einstellungsbereich.\n- Mehr Personalisierung: Farbvoreinstellungen, eigene Akzentfarbe, AMOLED, Glow-Effekte, kompakte Songkarten und reduzierte Animationen.\n- Neue Online-Musikerkennung für Songs ohne Künstlerangabe über den iTunes-Musikkatalog.\n- Erkennt mehr Dateinamen-Formate und ergänzt Album- und Coverinformationen, wenn passende Katalogdaten verfügbar sind.\n- Lyrics- und Timer-Schaltflächen bleiben im Desktop-Player sichtbar, auch bei schmaleren Fenstergrößen.\n- Überarbeitetes Player-Layout und bessere Bedienbarkeit.\n- Lokale Musikdateien, Bibliothek, Wrapped, Favoriten, Playlists und Lyrics bleiben im bestehenden Benutzerprofil erhalten."
     }
   }
 }
