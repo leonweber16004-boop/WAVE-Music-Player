@@ -1,5 +1,14 @@
 # WAVE Changelog
 
+## 1.1.0 – Big Glow-Up
+- Redesigned Personal Studio settings with color presets and custom accent color.
+- Added AMOLED theme, glow toggle, compact song cards and reduced-motion preference.
+- Added online metadata lookup for unknown artists using the iTunes Search catalog when online.
+- Improved filename parsing and catalog-based album/artwork enrichment.
+- Kept Lyrics and Sleep Timer controls visible in the desktop player at narrower widths.
+- Refined desktop player spacing and settings layout.
+- Preserved local audio storage, Wrapped, favorites, playlists and lyrics.
+
 ## 1.0.5 – Update-Center & Personalisierung
 - Added an in-app update center with live download progress.
 - Show download percentage, transferred size and download speed.
