@@ -866,7 +866,18 @@
   .lyrics-placeholder{max-width:560px;margin:auto;padding:36px 26px;border:1px solid #ffffff25;background:#ffffff0d;border-radius:28px;box-shadow:0 25px 90px #0005;backdrop-filter:blur(20px);animation:lyricsFadeIn .5s ease both}
   .lyrics-placeholder h2{font-size:clamp(27px,5vw,42px);margin-bottom:12px;letter-spacing:-1.5px}
   .lyrics-placeholder p{color:#ffffffb8;line-height:1.6;margin-bottom:20px}
-  .lyrics-footer{text-align:center;padding:14px;color:#ffffff75;font-size:11px;letter-spacing:.3px;background:#05070c44}
+  .karaoke-toolbar{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.4vw,30px);flex-wrap:wrap;padding:13px 20px;border-bottom:1px solid #ffffff14;background:#080d16bb;backdrop-filter:blur(16px)}
+  .karaoke-control{display:flex;align-items:center;gap:10px;min-width:190px;color:#ffffffbd;font-size:11px;font-weight:800;letter-spacing:.5px}
+  .karaoke-control span{white-space:nowrap}.karaoke-control strong{color:#a7f3c1;font-variant-numeric:tabular-nums}
+  .karaoke-control input{width:125px;accent-color:#1db954;cursor:pointer}
+  .karaoke-hint{font-size:10px;color:#ffffff65;max-width:230px;line-height:1.35}
+  .lyrics-footer{text-align:center;padding:11px;color:#ffffff75;font-size:10px;letter-spacing:.3px;background:#05070c44}
+  .lyrics-stack .lyrics-line{transition:color .72s cubic-bezier(.16,1,.3,1),transform .72s cubic-bezier(.16,1,.3,1),opacity .72s cubic-bezier(.16,1,.3,1),filter .72s cubic-bezier(.16,1,.3,1),text-shadow .72s}
+  .lyrics-stack .lyrics-line.entering{animation:karaokeLineEnter .72s cubic-bezier(.16,1,.3,1) both,lyricGlow 4s ease-in-out .72s infinite}
+  @keyframes karaokeLineEnter{0%{opacity:0;transform:translate3d(0,30px,0) scale(.86);filter:blur(14px)}55%{opacity:.9;filter:blur(1px)}100%{opacity:1;transform:translate3d(0,0,0) scale(1.045);filter:blur(0)}}
+  .lyrics-stack .lyrics-line.active{background:linear-gradient(90deg,#ffffffb8,#fff,#a7f3c1,#fff);background-size:220% 100%;background-position:100% 50%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 28px #1db95455}
+  .card-play-btn{z-index:3;pointer-events:auto}
+  @media(max-width:650px){.karaoke-toolbar{gap:9px;padding:12px}.karaoke-control{width:100%;justify-content:space-between}.karaoke-control input{flex:1;max-width:180px}.karaoke-hint{max-width:none;text-align:center}}
   @media(prefers-reduced-motion:reduce){.lyrics-overlay,.lyrics-overlay:before,.lyrics-overlay:after,.lyrics-line,.lyrics-line.active,.lyrics-placeholder,.lyrics-visualizer span,.lyrics-next-cue,.lyrics-next-dot{animation:none!important;transition:none!important}}
   @media(max-width:650px){.lyrics-head{align-items:flex-start}.lyrics-head-actions{justify-content:flex-end}.lyrics-action{padding:9px 11px;font-size:12px}.lyrics-main{padding:28px 14px 40px}.lyrics-line{margin:14px auto}.player-right{gap:6px}}
 
@@ -1205,20 +1216,26 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
 <section class="lyrics-overlay" id="lyricsOverlay" aria-label="Live Lyrics">
   <header class="lyrics-head">
     <div>
-      <div class="lyrics-head-title">WAVE · LIVE LYRICS</div>
+      <div class="lyrics-head-title">WAVE · KARAOKE STUDIO</div>
       <div id="lyricsSongLabel" style="color:#ffffffb8;font-size:13px;margin-top:5px">Kein Song ausgewählt</div>
     </div>
     <div class="lyrics-head-actions">
       <button class="lyrics-action primary" onclick="openLyricsPicker()">＋ LRC laden</button>
+      <button class="lyrics-action" id="autoLyricsButton" onclick="autoFetchLyricsForCurrentTrack(true)">♫ Lyrics online suchen</button>
       <button class="lyrics-action" onclick="exportLyricsBackup()" title="Lyrics für spätere Versionen sichern">↧ Backup</button>
       <button class="lyrics-action" onclick="openLyricsBackupPicker()" title="Gesichertes Lyrics-Backup laden">↥ Wiederherstellen</button>
       <button class="lyrics-action" onclick="closeLyrics()">✕ Schließen</button>
     </div>
   </header>
+  <div class="karaoke-toolbar" aria-label="Karaoke-Steuerung">
+    <label class="karaoke-control"><span>Tempo <strong id="karaokeSpeedLabel">100%</strong></span><input id="karaokeSpeed" type="range" min="0.75" max="1.25" step="0.05" value="1" oninput="setKaraokeSpeed(this.value)" aria-label="Wiedergabegeschwindigkeit"></label>
+    <label class="karaoke-control"><span>Stimme reduzieren <strong id="vocalReductionLabel">0%</strong></span><input id="vocalReduction" type="range" min="0" max="1" step="0.05" value="0" oninput="setVocalReduction(this.value)" aria-label="Stimmenreduzierung"></label>
+    <span class="karaoke-hint">Stimmenreduzierung ist experimentell und kann auch mittige Instrumente beeinflussen.</span>
+  </div>
   <main class="lyrics-main" id="lyricsScroll">
     <div class="lyrics-content" id="lyricsContent"></div>
   </main>
-  <footer class="lyrics-footer">LIVE SYNC · Deine Lyrics werden automatisch pro Song gespeichert · Backup hält sie auch beim Wechsel der HTML-Datei bereit</footer>
+  <footer class="lyrics-footer">KARAOKE MODE · Synchronisierte Zeilen · Tempo- und experimentelle Stimmensteuerung · Lyrics bleiben lokal gespeichert</footer>
   <input type="file" id="lyricsInput" accept="*/*" style="position:fixed;left:-10000px;width:1px;height:1px;opacity:0" onchange="handleLyricsFile(this.files)">
   <input type="file" id="lyricsBackupInput" accept=".json,application/json" style="position:fixed;left:-10000px;width:1px;height:1px;opacity:0" onchange="handleLyricsBackup(this.files)">
 </section>
@@ -1583,7 +1600,85 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
   }
 
   const audio = new Audio();
+  const savedKaraokeSpeed = Math.max(0.75, Math.min(1.25, Number(localStorage.getItem('wave_karaoke_speed') || 1)));
+  audio.playbackRate = savedKaraokeSpeed;
+  if ('preservesPitch' in audio) audio.preservesPitch = true;
+  if ('webkitPreservesPitch' in audio) audio.webkitPreservesPitch = true;
   audio.volume = Number(localStorage.getItem('wave_volume') ?? 0.85);
+  let vocalAudioContext = null, vocalSourceNode = null, vocalDryGain = null, vocalWetGain = null;
+  let vocalReductionValue = Math.max(0, Math.min(1, Number(localStorage.getItem('wave_vocal_reduction') || 0)));
+  function setKaraokeSpeed(value) {
+    const speed = Math.max(0.75, Math.min(1.25, Number(value) || 1));
+    audio.playbackRate = speed;
+    if ('preservesPitch' in audio) audio.preservesPitch = true;
+    if ('webkitPreservesPitch' in audio) audio.webkitPreservesPitch = true;
+    localStorage.setItem('wave_karaoke_speed', String(speed));
+    const label = document.getElementById('karaokeSpeedLabel');
+    if (label) label.textContent = Math.round(speed * 100) + '%';
+  }
+  function ensureVocalProcessing() {
+    if (vocalSourceNode) return true;
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass || !audio.src) return false;
+    try {
+      vocalAudioContext = new AudioContextClass();
+      vocalSourceNode = vocalAudioContext.createMediaElementSource(audio);
+      const splitter = vocalAudioContext.createChannelSplitter(2);
+      const merger = vocalAudioContext.createChannelMerger(2);
+      vocalDryGain = vocalAudioContext.createGain();
+      vocalWetGain = vocalAudioContext.createGain();
+      const masterGain = vocalAudioContext.createGain();
+      const leftGain = vocalAudioContext.createGain();
+      const rightGain = vocalAudioContext.createGain();
+      leftGain.gain.value = 0.5; rightGain.gain.value = -0.5;
+      vocalSourceNode.connect(vocalDryGain); vocalDryGain.connect(masterGain);
+      vocalSourceNode.connect(splitter);
+      splitter.connect(leftGain, 0); splitter.connect(rightGain, 1);
+      leftGain.connect(merger, 0, 0); leftGain.connect(merger, 0, 1);
+      rightGain.connect(merger, 0, 0); rightGain.connect(merger, 0, 1);
+      merger.connect(vocalWetGain); vocalWetGain.connect(masterGain);
+      masterGain.connect(vocalAudioContext.destination);
+      return true;
+    } catch (error) {
+      console.warn('WAVE karaoke vocal processing unavailable', error);
+      vocalSourceNode = null;
+      return false;
+    }
+  }
+  async function setVocalReduction(value) {
+    vocalReductionValue = Math.max(0, Math.min(1, Number(value) || 0));
+    localStorage.setItem('wave_vocal_reduction', String(vocalReductionValue));
+    const label = document.getElementById('vocalReductionLabel');
+    if (label) label.textContent = Math.round(vocalReductionValue * 100) + '%';
+    if (vocalReductionValue <= 0) {
+      if (vocalDryGain && vocalWetGain) {
+        vocalDryGain.gain.setTargetAtTime(1, vocalAudioContext.currentTime, .04);
+        vocalWetGain.gain.setTargetAtTime(0, vocalAudioContext.currentTime, .04);
+      }
+      return;
+    }
+    if (!ensureVocalProcessing()) {
+      showToast('Stimmenreduzierung wird von diesem Gerät nicht unterstützt.');
+      const control = document.getElementById('vocalReduction');
+      if (control) control.value = '0';
+      vocalReductionValue = 0; localStorage.setItem('wave_vocal_reduction', '0');
+      if (label) label.textContent = '0%';
+      return;
+    }
+    try { if (vocalAudioContext.state === 'suspended') await vocalAudioContext.resume(); } catch (_) {}
+    vocalDryGain.gain.setTargetAtTime(1 - vocalReductionValue, vocalAudioContext.currentTime, .06);
+    vocalWetGain.gain.setTargetAtTime(vocalReductionValue, vocalAudioContext.currentTime, .06);
+  }
+  function initKaraokeControls() {
+    const speed = document.getElementById('karaokeSpeed');
+    const voice = document.getElementById('vocalReduction');
+    if (speed) speed.value = String(savedKaraokeSpeed);
+    if (voice) voice.value = String(vocalReductionValue);
+    setKaraokeSpeed(savedKaraokeSpeed);
+    const label = document.getElementById('vocalReductionLabel');
+    if (label) label.textContent = Math.round(vocalReductionValue * 100) + '%';
+  }
+  initKaraokeControls();
   audio.volume = Math.max(0,Math.min(1,audio.volume));
   const volumeControl=document.getElementById('volumeSlider'); if(volumeControl) volumeControl.value=audio.volume;
 
