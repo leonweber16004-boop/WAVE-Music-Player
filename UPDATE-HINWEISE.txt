@@ -1,27 +1,31 @@
-WAVE 1.0.5 – Update-Center
+WAVE 1.0.5 – Update-Center & Personalisierung
 
-UPDATE-FENSTER
-- WAVE zeigt verfügbare Updates in einem eigenen Fenster innerhalb der Desktop-App.
-- Der Download-Fortschritt wird live in Prozent angezeigt.
-- Zusätzlich werden übertragene Datenmenge und Downloadgeschwindigkeit angezeigt.
-- Versionshinweise aus dem GitHub-Release erscheinen im Update-Fenster.
-- Die Installation startet erst, wenn der Download abgeschlossen ist und du auf „Neu starten & installieren“ klickst.
-- Mit „Später“ kannst du WAVE weiterverwenden und das Update beim nächsten Start installieren.
+UPDATE-CENTER
+- Eigenes Update-Fenster in der Desktop-App.
+- Live-Fortschritt mit Prozent, übertragener Datenmenge und Geschwindigkeit.
+- Versionshinweise aus dem GitHub-Release.
+- Installation nach abgeschlossenem Download und ausdrücklicher Bestätigung.
+- Mit „Später“ kann das Update aufgeschoben werden.
 
-UPDATE-SICHERHEIT
-- electron-updater bleibt aktiv.
+PERSONALISIERUNG
+- Sprache: Deutsch oder Englisch.
+- Akzentfarbe frei auswählbar.
+- Design: Dunkel oder AMOLED Schwarz.
+- Einstellungen werden lokal unter wave_preferences gespeichert.
+
+DATENSCHUTZ UND DATENERHALT
 - Electron-Benutzerdatenordner bleibt %APPDATA%\\wave-music-player.
 - IndexedDB-Datenbank bleibt wave-local-audio-v1, Object Store audio.
 - Die lokale Musikbibliothek und Wrapped-Daten werden bei einem normalen Update nicht gelöscht.
 - Keine MP3-Dateien oder persönlichen Musikdaten werden in GitHub hochgeladen.
 
-CHANGELOG
-Die Versionshinweise werden aus dem jeweiligen GitHub-Release übernommen und im Update-Fenster angezeigt.
-
 INSTALLATION
-- WAVE kann Updates automatisch herunterladen.
+- WAVE lädt verfügbare Updates automatisch herunter.
 - Die Installation erfolgt nach deiner Bestätigung durch einen Neustart.
 - Vor größeren Versionssprüngen ist ein WAVE-JSON-Backup weiterhin empfehlenswert.
 - Niemals %APPDATA%\\wave-music-player manuell löschen, wenn lokale Daten erhalten bleiben sollen.
+
+CHANGELOG
+Siehe CHANGELOG.md und die Versionshinweise im GitHub-Release.
 
 GitHub: https://github.com/leonweber16004-boop/WAVE-Music-Player
