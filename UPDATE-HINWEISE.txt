@@ -1,44 +1,22 @@
-WAVE 1.2.0 – LIBRARY & CONTROL UPDATE
+WAVE 1.3.0 – PLAYBACK & QUEUE UPDATE
 
-SONGVERWALTUNG
-- Songs direkt aus der Bibliothek löschen.
-- Dabei wird auch der lokal gespeicherte Audiodatensatz entfernt.
-- Songtitel, Künstler und Album nachträglich bearbeiten.
-- Wrapped-Statistiken werden bei Änderungen der Songidentität synchronisiert.
-- Playlists, Favoriten, Warteschlange und Verlauf werden beim Löschen bereinigt.
-- Auf Wunsch erscheint vor dem Löschen eine Sicherheitsabfrage.
+WARTESCHLANGE
+- Die Warteschlange wird automatisch lokal gespeichert.
+- Nach einem Neustart ist die Warteschlange wieder verfügbar.
+- Hinzufügen, Entfernen, Umsortieren und „Als Nächstes“ werden sofort gespeichert.
+- Gelöschte Songs werden automatisch aus der Warteschlange entfernt.
 
-INTELLIGENTE MUSIKERKENNUNG
-- Liest ID3-Tags direkt aus MP3-Dateien: Titel, Künstler und Album.
-- Funktioniert offline und hat Vorrang vor der Dateinamen-Erkennung.
-- Prüft beim Start vorhandene lokale MP3s mit fehlenden Informationen.
-- Online-Katalogsuche mit mehreren Suchbegriffen und Abgleich von Titel und Künstler.
-- Manuelle Erkennung der gesamten Bibliothek über die Einstellungen.
-- Katalogregion wählbar.
-- Cover-Suche separat ein-/ausschaltbar.
-- Suchbegriffe werden an den Musik-Katalog gesendet; Audiodateien werden nicht hochgeladen.
+WIEDERGABEMODI
+- Wiederholen-Button hat jetzt drei Modi: Aus, gesamte Warteschlange und einzelner Song.
+- Der aktuelle Modus wird gespeichert und bleibt nach einem Neustart erhalten.
+- Ist Wiederholen ausgeschaltet, stoppt WAVE nach dem letzten Song der Bibliothek.
 
-MEHR EINSTELLUNGEN
-- 16 Akzentfarben und freie Farbauswahl.
-- WAVE Dark und AMOLED Black.
-- Schriftgröße klein, normal oder groß.
-- Player-Glas-/Blur-Effekt.
-- Glow-Effekte.
-- Kompakte Song-Karten.
-- Animationen reduzieren.
-- Dateinamen anzeigen.
-- Löschbestätigung ein-/ausschalten.
-- ID3-Tags lesen ein-/ausschalten.
-- Musikerkennung und automatische Cover-Suche getrennt steuern.
-- Katalogregion auswählen.
-- Backup importieren und exportieren.
+ZUVERLÄSSIGKEIT
+- Verständlichere Hinweise, wenn eine Audiodatei nicht abgespielt werden kann.
+- Fehler beim erneuten Starten eines wiederholten Songs werden abgefangen.
 
 DATENERHALT
 - Electron-Benutzerdatenordner bleibt %APPDATA%\\wave-music-player.
 - IndexedDB bleibt wave-local-audio-v1, Object Store audio.
-- Die lokale Musikbibliothek bleibt bei einem normalen Update erhalten.
-- Wrapped-Gesamtstatistiken bleiben auch nach dem Löschen einzelner Songs erhalten.
+- Lokale Musikdateien, Bibliothek, Wrapped-Statistiken und Einstellungen bleiben bei normalen Updates erhalten.
 - Keine MP3-Dateien werden zu GitHub hochgeladen.
-
-CHANGELOG
-Siehe CHANGELOG.md und die Versionshinweise im GitHub-Release.
