@@ -1,31 +1,32 @@
-WAVE 1.0.5 – Update-Center & Personalisierung
+WAVE 1.1.0 – BIG GLOW-UP
 
-UPDATE-CENTER
-- Eigenes Update-Fenster in der Desktop-App.
-- Live-Fortschritt mit Prozent, übertragener Datenmenge und Geschwindigkeit.
-- Versionshinweise aus dem GitHub-Release.
-- Installation nach abgeschlossenem Download und ausdrücklicher Bestätigung.
-- Mit „Später“ kann das Update aufgeschoben werden.
+PERSONAL STUDIO
+- Neuer, deutlich aufgeräumter Einstellungsbereich.
+- Farbvoreinstellungen und eigene Akzentfarbe.
+- WAVE Dark und AMOLED Black.
+- Glow-Effekte ein-/ausschalten.
+- Kompakte Song-Karten.
+- Animationen reduzieren.
+- Einstellungen bleiben lokal gespeichert.
 
-PERSONALISIERUNG
-- Sprache: Deutsch oder Englisch.
-- Akzentfarbe frei auswählbar.
-- Design: Dunkel oder AMOLED Schwarz.
-- Einstellungen werden lokal unter wave_preferences gespeichert.
+SMART MUSIC
+- Neue Online-Musikerkennung für Dateien ohne Künstlerangabe.
+- Nutzt den iTunes-Musikkatalog, wenn eine Internetverbindung besteht.
+- Ergänzt Titel, Künstler, Album und Cover bei ausreichend sicherem Treffer.
+- Verbesserte Dateinamen-Erkennung.
+- Offline-Import funktioniert weiterhin; Online-Erkennung wird dann übersprungen.
+- Audiodateien werden nicht hochgeladen. Für die Suche werden Titel/Dateiname an den Katalog gesendet.
+
+PLAYER & LAYOUT
+- Lyrics- und Timer-Buttons bleiben sichtbar.
+- Player passt sich besser an schmalere Fenster an.
+- Überarbeitete Einstellungsoberfläche und bessere Abstände.
 
 DATENSCHUTZ UND DATENERHALT
 - Electron-Benutzerdatenordner bleibt %APPDATA%\\wave-music-player.
 - IndexedDB-Datenbank bleibt wave-local-audio-v1, Object Store audio.
-- Die lokale Musikbibliothek und Wrapped-Daten werden bei einem normalen Update nicht gelöscht.
-- Keine MP3-Dateien oder persönlichen Musikdaten werden in GitHub hochgeladen.
-
-INSTALLATION
-- WAVE lädt verfügbare Updates automatisch herunter.
-- Die Installation erfolgt nach deiner Bestätigung durch einen Neustart.
-- Vor größeren Versionssprüngen ist ein WAVE-JSON-Backup weiterhin empfehlenswert.
-- Niemals %APPDATA%\\wave-music-player manuell löschen, wenn lokale Daten erhalten bleiben sollen.
+- Lokale Musikbibliothek, Wrapped, Favoriten, Playlists und Lyrics bleiben erhalten.
+- Keine MP3-Dateien oder persönlichen Musikdaten werden zu GitHub hochgeladen.
 
 CHANGELOG
 Siehe CHANGELOG.md und die Versionshinweise im GitHub-Release.
-
-GitHub: https://github.com/leonweber16004-boop/WAVE-Music-Player
