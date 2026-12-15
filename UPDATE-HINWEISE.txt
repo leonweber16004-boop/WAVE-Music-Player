@@ -1,25 +1,24 @@
-WAVE 1.4.0 – MEGA DJ UPDATE
+WAVE 1.4.1 – DJ STUDIO CROSSFADES
 
-AI DJ STUDIO
-- Neuer AI DJ Studio-Bereich in der Navigation.
-- Lokale Analyse deiner Songs mit BPM- und Energie-Schätzung.
-- Smart DJ Set erstellt automatisch eine Reihenfolge mit möglichst passenden Übergängen.
-- Automatische Fade-Übergänge am Songende.
-- Übergangsfenster und DJ-Einstellungen bleiben lokal gespeichert.
-- Die Warteschlange wird vom DJ-Modus berücksichtigt.
-- Die Analyse nutzt lokale Audiodaten und sendet keine MP3s an einen KI-Dienst.
+NEUE DJ-ENGINE
+- Zwei Audio-Decks laufen beim Übergang gleichzeitig.
+- Equal-Power-Crossfade: Der auslaufende Song wird überblendet, während der nächste Song bereits läuft.
+- Beat-aware Start: WAVE versucht, den Übergang an einer passenden Taktposition zu beginnen.
+- Tempoanpassung zwischen den Songs mit Pitch-Preservation, begrenzt auf maximal ±10 %.
+- Manuelle Crossfader-Steuerung während eines automatischen Übergangs.
 
-POLISH & STABILITÄT
-- Verbesserte Ausgabe von Song- und Playlist-Metadaten.
-- JavaScript-Syntax- und Datenerhalt-Prüfung vor dem Erstellen eines Releases.
-- Bestehende Wiedergabe-, Karaoke-, Wrapped-, Backup- und Bibliotheksfunktionen bleiben erhalten.
+KOMPLETT NEUES DJ-DESIGN
+- Eigenständige Performance-Oberfläche.
+- Zwei virtuelle Decks mit Songtitel, Künstler, BPM und Waveform.
+- Master-Mixer und Crossfader-Anzeige.
+- Neu gestaltete Smart-DJ-Setlist.
+
+WICHTIGE EINSCHRÄNKUNG
+- BPM- und Takterkennung sind Schätzungen.
+- Nicht jeder Song eignet sich für Beatmatching.
+- Die aktuelle Engine nutzt zwei überlappende Audio-Decks, aber noch keine vollwertige Stem-Separation oder professionelle Key-Detection.
 
 DATENERHALT
-- Electron-Benutzerdatenordner bleibt %APPDATA%\\wave-music-player.
 - IndexedDB bleibt wave-local-audio-v1, Object Store audio.
-- Lokale MP3-Dateien, Musikbibliothek, Wrapped-Statistiken und Einstellungen bleiben bei normalen Updates erhalten.
-- Keine MP3-Dateien werden zu GitHub hochgeladen.
-
-HINWEIS
-- Die DJ-Analyse ist eine lokale signalbasierte Smart-Mix-Logik, kein verbundenes generatives KI-Modell.
-- Die aktuelle Übergangsfunktion verwendet weiche Fade-Übergänge. Echtes Beatmatching und Stem-Separation sind nicht enthalten.
+- Electron-Benutzerdatenordner bleibt %APPDATA%\\wave-music-player.
+- MP3-Dateien, Musikbibliothek und Wrapped-Statistiken bleiben lokal erhalten.
