@@ -1,32 +1,42 @@
-WAVE 1.1.0 – BIG GLOW-UP
+WAVE 1.2.0 – LIBRARY & CONTROL UPDATE
 
-PERSONAL STUDIO
-- Neuer, deutlich aufgeräumter Einstellungsbereich.
-- Farbvoreinstellungen und eigene Akzentfarbe.
+SONGVERWALTUNG
+- Songs direkt aus der Bibliothek löschen.
+- Dabei wird auch der lokal gespeicherte Audiodatensatz entfernt.
+- Songtitel, Künstler und Album nachträglich bearbeiten.
+- Wrapped-Statistiken werden bei Änderungen der Songidentität synchronisiert.
+- Playlists, Favoriten, Warteschlange und Verlauf werden beim Löschen bereinigt.
+- Auf Wunsch erscheint vor dem Löschen eine Sicherheitsabfrage.
+
+INTELLIGENTE MUSIKERKENNUNG
+- Mehrere Suchanfragen pro Song statt nur einer einfachen Titelsuche.
+- Abgleich von Titel, Künstler und Album.
+- Manuelle Erkennung der gesamten Bibliothek über die Einstellungen.
+- Katalogregion wählbar.
+- Cover-Suche separat ein-/ausschaltbar.
+- Suchbegriffe werden an den Musik-Katalog gesendet; Audiodateien werden nicht hochgeladen.
+- Treffer werden nur bei ausreichender Übereinstimmung übernommen.
+
+MEHR EINSTELLUNGEN
+- 16 Akzentfarben und freie Farbauswahl.
 - WAVE Dark und AMOLED Black.
-- Glow-Effekte ein-/ausschalten.
+- Schriftgröße klein, normal oder groß.
+- Player-Glas-/Blur-Effekt.
+- Glow-Effekte.
 - Kompakte Song-Karten.
 - Animationen reduzieren.
-- Einstellungen bleiben lokal gespeichert.
+- Dateinamen anzeigen.
+- Löschbestätigung ein-/ausschalten.
+- Musikerkennung und automatische Cover-Suche getrennt steuern.
+- Katalogregion auswählen.
+- Backup importieren und exportieren.
 
-SMART MUSIC
-- Neue Online-Musikerkennung für Dateien ohne Künstlerangabe.
-- Nutzt den iTunes-Musikkatalog, wenn eine Internetverbindung besteht.
-- Ergänzt Titel, Künstler, Album und Cover bei ausreichend sicherem Treffer.
-- Verbesserte Dateinamen-Erkennung.
-- Offline-Import funktioniert weiterhin; Online-Erkennung wird dann übersprungen.
-- Audiodateien werden nicht hochgeladen. Für die Suche werden Titel/Dateiname an den Katalog gesendet.
-
-PLAYER & LAYOUT
-- Lyrics- und Timer-Buttons bleiben sichtbar.
-- Player passt sich besser an schmalere Fenster an.
-- Überarbeitete Einstellungsoberfläche und bessere Abstände.
-
-DATENSCHUTZ UND DATENERHALT
+DATENERHALT
 - Electron-Benutzerdatenordner bleibt %APPDATA%\\wave-music-player.
-- IndexedDB-Datenbank bleibt wave-local-audio-v1, Object Store audio.
-- Lokale Musikbibliothek, Wrapped, Favoriten, Playlists und Lyrics bleiben erhalten.
-- Keine MP3-Dateien oder persönlichen Musikdaten werden zu GitHub hochgeladen.
+- IndexedDB bleibt wave-local-audio-v1, Object Store audio.
+- Die lokale Musikbibliothek bleibt bei einem normalen Update erhalten.
+- Wrapped-Gesamtstatistiken bleiben auch nach dem Löschen einzelner Songs erhalten.
+- Keine MP3-Dateien werden zu GitHub hochgeladen.
 
 CHANGELOG
 Siehe CHANGELOG.md und die Versionshinweise im GitHub-Release.
