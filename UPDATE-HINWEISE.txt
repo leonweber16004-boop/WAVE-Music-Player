@@ -9,13 +9,14 @@ SONGVERWALTUNG
 - Auf Wunsch erscheint vor dem Löschen eine Sicherheitsabfrage.
 
 INTELLIGENTE MUSIKERKENNUNG
-- Mehrere Suchanfragen pro Song statt nur einer einfachen Titelsuche.
-- Abgleich von Titel, Künstler und Album.
+- Liest ID3-Tags direkt aus MP3-Dateien: Titel, Künstler und Album.
+- Funktioniert offline und hat Vorrang vor der Dateinamen-Erkennung.
+- Prüft beim Start vorhandene lokale MP3s mit fehlenden Informationen.
+- Online-Katalogsuche mit mehreren Suchbegriffen und Abgleich von Titel und Künstler.
 - Manuelle Erkennung der gesamten Bibliothek über die Einstellungen.
 - Katalogregion wählbar.
 - Cover-Suche separat ein-/ausschaltbar.
 - Suchbegriffe werden an den Musik-Katalog gesendet; Audiodateien werden nicht hochgeladen.
-- Treffer werden nur bei ausreichender Übereinstimmung übernommen.
 
 MEHR EINSTELLUNGEN
 - 16 Akzentfarben und freie Farbauswahl.
@@ -27,6 +28,7 @@ MEHR EINSTELLUNGEN
 - Animationen reduzieren.
 - Dateinamen anzeigen.
 - Löschbestätigung ein-/ausschalten.
+- ID3-Tags lesen ein-/ausschalten.
 - Musikerkennung und automatische Cover-Suche getrennt steuern.
 - Katalogregion auswählen.
 - Backup importieren und exportieren.
