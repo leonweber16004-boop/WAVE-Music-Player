@@ -2858,6 +2858,11 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
   renderAll();
   (async () => {
     await restoreLocalAudio();
+    if (wavePrefs.autoMetadata && navigator.onLine) {
+      for (const track of tracks) {
+        if (track.artist === 'Unbekannter Künstler') await enrichTrackMetadata(track);
+      }
+    }
     tracks.forEach(track => {
       if (track.artwork) return;
       fetchTrackArtwork(track);
