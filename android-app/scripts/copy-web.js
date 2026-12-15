@@ -3,7 +3,7 @@ const path = require('node:path');
 
 const appRoot = path.resolve(__dirname, '..');
 const repositoryRoot = path.resolve(appRoot, '..');
-const source = path.join(repositoryRoot, 'index.html');
+const source = path.join(appRoot, 'mobile.html');
 const outputDir = path.join(appRoot, 'www');
 
 if (!fs.existsSync(source)) {
@@ -12,4 +12,4 @@ if (!fs.existsSync(source)) {
 }
 fs.mkdirSync(outputDir, { recursive: true });
 fs.copyFileSync(source, path.join(outputDir, 'index.html'));
-console.log('WAVE: Android web app prepared from the shared WAVE interface.');
+console.log('WAVE: Android mobile preview prepared.');
