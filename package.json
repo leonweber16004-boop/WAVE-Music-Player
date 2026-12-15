@@ -1,13 +1,16 @@
 {
   "name": "wave-music-player",
-  "version": "1.0.2",
-  "description": "WAVE - Desktop Music Player mit Cover-Art, Vollbild und update-sicherem lokalem Speicher",
+  "version": "1.0.3",
+  "description": "WAVE - Desktop Music Player mit automatischen Updates",
   "main": "main.js",
   "author": "WAVE",
   "license": "UNLICENSED",
   "scripts": {
     "start": "electron .",
     "dist:win": "electron-builder --win nsis"
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.2"
   },
   "devDependencies": {
     "electron": "^34.3.0",
@@ -23,6 +26,14 @@
       "index.html",
       "main.js",
       "package.json"
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "leonweber16004-boop",
+        "repo": "WAVE-Music-Player",
+        "releaseType": "release"
+      }
     ],
     "win": {
       "target": [
