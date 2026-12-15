@@ -1,6 +1,6 @@
 {
   "name": "wave-music-player",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "WAVE - Desktop Music Player",
   "main": "main.js",
   "author": "WAVE",
@@ -52,8 +52,8 @@
       "artifactName": "WAVE-Setup-${version}.${ext}"
     },
     "releaseInfo": {
-      "releaseName": "WAVE 1.4.0 – MEGA DJ UPDATE",
-      "releaseNotes": "## WAVE 1.4.0 – MEGA DJ UPDATE\n\n- Added AI DJ Studio with offline BPM and energy analysis for locally imported songs.\n- Added Smart DJ set generation that orders tracks by tempo, energy and metadata similarity.\n- Added automatic fade transitions and persistent DJ settings/setlists.\n- DJ mode prioritizes the saved playback queue and falls back to compatible local tracks.\n- Improved escaping of user-provided track and playlist metadata in rendered views.\n- Preserved the existing IndexedDB audio database, user data path, local music and Wrapped statistics.\n- Added a release-time JavaScript and data-preservation validation step."
+      "releaseName": "WAVE 1.4.1 – DJ Studio Crossfade Upgrade",
+      "releaseNotes": "## WAVE 1.4.1 – DJ Studio Crossfade Upgrade\n\n- Replaced the previous sequential fade with a true two-deck overlapping crossfade.\n- Added equal-power crossfading so outgoing and incoming tracks play simultaneously.\n- Added beat-aware transition timing and pitch-preserving tempo matching within a safe range.\n- Rebuilt the DJ Studio interface with dual virtual decks, BPM panels, waveform displays, mixer and setlist.\n- Added a manual crossfader override during an automatic transition.\n- Preserved the existing IndexedDB audio library, Electron user data path and Wrapped statistics."
     }
   }
 }
