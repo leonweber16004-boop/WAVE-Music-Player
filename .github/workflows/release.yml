@@ -22,6 +22,15 @@ jobs:
           node-version: 20
           cache: npm
 
+      - name: Ensure version tag exists
+        shell: bash
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if ! git rev-parse "v$VERSION" >/dev/null 2>&1; then
+            git tag "v$VERSION"
+            git push origin "v$VERSION"
+          fi
+
       - name: Install dependencies
         run: npm install --no-package-lock
 
