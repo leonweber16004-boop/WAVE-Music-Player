@@ -1,6 +1,6 @@
 {
   "name": "wave-music-player",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "WAVE - Desktop Music Player",
   "main": "main.js",
   "author": "WAVE",
@@ -52,8 +52,8 @@
       "artifactName": "WAVE-Setup-${version}.${ext}"
     },
     "releaseInfo": {
-      "releaseName": "WAVE 1.4.1 – DJ Studio Crossfade Upgrade",
-      "releaseNotes": "## WAVE 1.4.1 – DJ Studio Crossfade Upgrade\n\n- Replaced the previous sequential fade with a true two-deck overlapping crossfade.\n- Added equal-power crossfading so outgoing and incoming tracks play simultaneously.\n- Added beat-aware transition timing and pitch-preserving tempo matching within a safe range.\n- Rebuilt the DJ Studio interface with dual virtual decks, BPM panels, waveform displays, mixer and setlist.\n- Added a manual crossfader override during an automatic transition.\n- Preserved the existing IndexedDB audio library, Electron user data path and Wrapped statistics."
+      "releaseName": "WAVE 1.4.2 – Complete Modern UI Redesign",
+      "releaseNotes": "## WAVE 1.4.2 – Complete Modern UI Redesign\n\n- Completely refreshed the WAVE interface with a modern dark aurora visual system.\n- Redesigned navigation, song cards, track tables, dialogs, buttons and notifications.\n- Updated the persistent music player with a cleaner glass-style appearance.\n- Improved responsive layouts for smaller windows.\n- Preserved local music storage, playlists, playback behavior, settings and Wrapped statistics."
     }
   }
 }
