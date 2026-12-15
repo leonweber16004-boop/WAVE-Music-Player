@@ -1,0 +1,9 @@
+{
+  "appId": "de.wave.musicplayer",
+  "appName": "WAVE Music Player",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  }
+}
