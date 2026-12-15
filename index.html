@@ -1766,6 +1766,53 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
     saveWrappedStats();
   }
 
+  async function readMp3Id3Metadata(file) {
+    const result={title:'',artist:'',album:''};
+    if(!file||!file.slice||file.size<10)return result;
+    const decodeText=(bytes,encoding)=>{
+      let data=bytes;
+      while(data.length&&data[data.length-1]===0)data=data.slice(0,-1);
+      try{
+        if(encoding===1){if(data[0]===0xff&&data[1]===0xfe)return new TextDecoder('utf-16le').decode(data.slice(2)).trim();if(data[0]===0xfe&&data[1]===0xff)return new TextDecoder('utf-16be').decode(data.slice(2)).trim();return new TextDecoder('utf-16').decode(data).trim();}
+        if(encoding===2)return new TextDecoder('utf-16be').decode(data).trim();
+        if(encoding===3)return new TextDecoder('utf-8').decode(data).trim();
+        return new TextDecoder('windows-1252').decode(data).trim();
+      }catch(_){return '';}
+    };
+    try{
+      const head=new Uint8Array(await file.slice(0,10).arrayBuffer());
+      if(head[0]===0x49&&head[1]===0x44&&head[2]===0x33){
+        const version=head[3],tagSize=(head[6]<<21)|(head[7]<<14)|(head[8]<<7)|head[9];
+        const maxSize=Math.min(Math.max(0,tagSize),4*1024*1024);
+        const bytes=new Uint8Array(await file.slice(10,10+maxSize).arrayBuffer());
+        let offset=0;
+        while(offset+6<bytes.length){
+          let id,size,headerSize;
+          if(version===2){id=String.fromCharCode(...bytes.slice(offset,offset+3));size=(bytes[offset+3]<<16)|(bytes[offset+4]<<8)|bytes[offset+5];headerSize=6;}
+          else{id=String.fromCharCode(...bytes.slice(offset,offset+4));size=version>=4?((bytes[offset+4]<<21)|(bytes[offset+5]<<14)|(bytes[offset+6]<<7)|bytes[offset+7]):((bytes[offset+4]<<24)|(bytes[offset+5]<<16)|(bytes[offset+6]<<8)|bytes[offset+7]);headerSize=10;}
+          if(!id.trim()||/^\\x00+$/.test(id)||!Number.isFinite(size)||size<=0||offset+headerSize+size>bytes.length)break;
+          const frame=bytes.slice(offset+headerSize,offset+headerSize+size);
+          const map=version===2?{TT2:'title',TP1:'artist',TAL:'album'}:{TIT2:'title',TPE1:'artist',TALB:'album'};
+          const field=map[id];
+          if(field&&!result[field]&&frame.length>1)result[field]=decodeText(frame.slice(1),frame[0]);
+          offset+=headerSize+size;
+        }
+      }
+    }catch(error){console.warn('WAVE: ID3-Tags konnten nicht gelesen werden.',error);}
+    if(!result.title||!result.artist||!result.album){
+      try{
+        if(file.size>=128){
+          const tail=new Uint8Array(await file.slice(file.size-128).arrayBuffer());
+          if(String.fromCharCode(...tail.slice(0,3))==='TAG'){
+            const read=(a,b)=>new TextDecoder('windows-1252').decode(tail.slice(a,b)).replace(/\\0/g,'').trim();
+            result.title ||= read(3,33);result.artist ||= read(33,63);result.album ||= read(63,93);
+          }
+        }
+      }catch(_){}
+    }
+    return result;
+  }
+
   async function handleFiles(fileList) {
     const files = Array.from(fileList || []).filter(file =>
       (file.type && file.type.startsWith('audio/')) || /\.(mp3|wav|m4a|ogg|aac|flac)$/i.test(file.name)
@@ -1778,7 +1825,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
     let added = 0, replaced = 0, skipped = 0;
     const metadataTargets = [];
     for (const file of files) {
-      const info = getTrackInfoFromFilename(file.name);
+      const filenameInfo = getTrackInfoFromFilename(file.name);\n      const embedded = wavePrefs.readId3Tags ? await readMp3Id3Metadata(file) : {};\n      const info = { title: embedded.title || filenameInfo.title, artist: embedded.artist || filenameInfo.artist, album: embedded.album || 'Lokale Musik' };
       const fingerprint = await getFileFingerprint(file);
       const normalized = value => String(value || '').toLowerCase()
         .replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -1832,7 +1879,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
       const url = URL.createObjectURL(file);
       const track = {
         id: 'local-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8),
-        title: info.title, artist: info.artist, album: 'Lokale Musik', duration: '…',
+        title: info.title, artist: info.artist, album: info.album, duration: '…',
         keywords: [info.title.toLowerCase(), info.artist.toLowerCase()],
         gradient: gradients[tracks.length % gradients.length], audioUrl: url,
         fileName: file.name, fileHash: fingerprint, localFile: true, artwork: ''
