@@ -1,31 +1,27 @@
-WAVE 1.0.4 – Bugfix-Update
+WAVE 1.0.5 – Update-Center
 
-VERBESSERTES COVER-SYSTEM
-- Cover-Suche nutzt mehrere Suchanfragen und bewertet Titel- und Künstlerähnlichkeit.
-- Mehr Suchtreffer und bessere Auswahl sollen falsche oder fehlende Cover reduzieren.
-- Cover werden weiterhin lokal im bestehenden Cache und in den Audiodaten-Metadaten gespeichert.
-- Wenn ein Cover nicht geladen werden kann, erscheint ein sauberer Musik-Icon-Platzhalter statt eines kaputten Bildes.
-- Neue Cache-Version verhindert, dass alte Suchcache-Einträge die verbesserte Suche blockieren.
+UPDATE-FENSTER
+- WAVE zeigt verfügbare Updates in einem eigenen Fenster innerhalb der Desktop-App.
+- Der Download-Fortschritt wird live in Prozent angezeigt.
+- Zusätzlich werden übertragene Datenmenge und Downloadgeschwindigkeit angezeigt.
+- Versionshinweise aus dem GitHub-Release erscheinen im Update-Fenster.
+- Die Installation startet erst, wenn der Download abgeschlossen ist und du auf „Neu starten & installieren“ klickst.
+- Mit „Später“ kannst du WAVE weiterverwenden und das Update beim nächsten Start installieren.
 
-BEDIENUNG / SICHTBARKEIT
-- Play-Schaltflächen auf Song-Karten sind jetzt dauerhaft sichtbar und nicht mehr nur beim Darüberfahren mit der Maus.
-- Icon-Schaltflächen haben größere Klickflächen und besseren Kontrast.
-- Tastatur-Fokus ist deutlicher sichtbar.
-- Tabellen behalten eine Mindestbreite, damit Aktionen und Spalten nicht ineinander rutschen.
-- Kleine Layout- und Responsive-Korrekturen.
-
-DATENBANK / UPDATE-SICHERHEIT
-Unverändert:
-- IndexedDB-Datenbank: wave-local-audio-v1
-- Object Store: audio
-- Electron-Benutzerdatenordner: %APPDATA%\\wave-music-player
+UPDATE-SICHERHEIT
+- electron-updater bleibt aktiv.
+- Electron-Benutzerdatenordner bleibt %APPDATA%\\wave-music-player.
+- IndexedDB-Datenbank bleibt wave-local-audio-v1, Object Store audio.
+- Die lokale Musikbibliothek und Wrapped-Daten werden bei einem normalen Update nicht gelöscht.
 - Keine MP3-Dateien oder persönlichen Musikdaten werden in GitHub hochgeladen.
-- Normales Update über den Installer erhält die lokale Musikbibliothek und Wrapped-Daten.
+
+CHANGELOG
+Die Versionshinweise werden aus dem jeweiligen GitHub-Release übernommen und im Update-Fenster angezeigt.
 
 INSTALLATION
-- Bei aktivierten automatischen Updates lädt WAVE die neue Version beim Start herunter.
-- Alternativ kann der Installer aus GitHub Releases manuell installiert werden.
-- Vor größeren Updates vorsichtshalber ein WAVE-JSON-Backup exportieren.
-- Den Ordner %APPDATA%\\wave-music-player niemals manuell löschen, wenn die Musikdaten erhalten bleiben sollen.
+- WAVE kann Updates automatisch herunterladen.
+- Die Installation erfolgt nach deiner Bestätigung durch einen Neustart.
+- Vor größeren Versionssprüngen ist ein WAVE-JSON-Backup weiterhin empfehlenswert.
+- Niemals %APPDATA%\\wave-music-player manuell löschen, wenn lokale Daten erhalten bleiben sollen.
 
 GitHub: https://github.com/leonweber16004-boop/WAVE-Music-Player
