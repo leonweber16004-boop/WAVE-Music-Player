@@ -3090,13 +3090,13 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
   try { const saved = JSON.parse(localStorage.getItem('wave_dj_setlist') || '[]'); djSetlist = Array.isArray(saved) ? saved.filter(id => typeof id === 'string') : []; } catch (_) { djSetlist = []; }
   let djAnalysisCache = {};
   try { djAnalysisCache = JSON.parse(localStorage.getItem('wave_dj_analysis') || '{}') || {}; } catch (_) { djAnalysisCache = {}; }
-  let djTransitioning = false, djAnalysisBusy = false;
+  let djTransitioning = false, djAnalysisBusy = false, djNoNextNotified = false;
   function djLocalTracks() { return tracks.filter(track => track.audioUrl && !track.isFreeCatalogTrack); }
   function saveDjState() {
     try { localStorage.setItem('wave_dj_enabled', String(djModeEnabled)); localStorage.setItem('wave_dj_window', String(djTransitionWindow)); localStorage.setItem('wave_dj_setlist', JSON.stringify(djSetlist)); localStorage.setItem('wave_dj_analysis', JSON.stringify(djAnalysisCache)); }
     catch (_) { showToast('DJ-Einstellungen konnten nicht gespeichert werden.'); }
   }
-  function setDjEnabled(enabled) { djModeEnabled=Boolean(enabled); saveDjState(); renderView(); showToast(djModeEnabled?'AI DJ aktiviert · automatische Übergänge bereit':'AI DJ deaktiviert'); }
+  function setDjEnabled(enabled) { djModeEnabled=Boolean(enabled); saveDjState(); renderView(); showToast(djModeEnabled?'AI DJ aktiviert · automatische Übergänge bereit':'AI DJ deaktiviert'); if(djModeEnabled&&!djSetlist.length) setTimeout(buildDjSet,120); }
   function setDjTransitionWindow(value) { djTransitionWindow=Math.max(4,Math.min(20,Number(value)||10)); saveDjState(); const label=document.getElementById('djWindowValue'); if(label) label.textContent=djTransitionWindow+' s'; }
   function djTrackScore(from,to) {
     const a=djAnalysisCache[from.id]||{}, b=djAnalysisCache[to.id]||{}; let score=0;
