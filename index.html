@@ -961,6 +961,23 @@ button:focus-visible,input:focus-visible{outline:2px solid #8dffbd;outline-offse
     .player-controls { gap:10px; }
   }
 
+
+/* WAVE 1.0.4 bugfixes: cover rendering, visible controls and keyboard focus */
+.wave-cover-fallback{display:none;width:100%;height:100%;align-items:center;justify-content:center;min-width:0;min-height:0}
+.wave-cover-fallback.visible{display:flex}
+.wave-cover-fallback svg{width:26px;height:26px;max-width:55%;max-height:55%}
+.wave-cover-image{width:100%;height:100%;display:block;object-fit:cover;object-position:center;background:transparent}
+.card-play-btn{opacity:.94;transform:none;z-index:2}
+.album-card:hover .card-play-btn,.album-card:focus-within .card-play-btn,.album-card.playing .card-play-btn{opacity:1;transform:translateY(0)}
+.icon-btn{min-width:32px;min-height:32px;color:#c0cad6;background:#ffffff08}
+.icon-btn:disabled,.v3-action:disabled{opacity:.45;cursor:not-allowed}
+button{ -webkit-tap-highlight-color:transparent }
+button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outline:2px solid #a6ffd0!important;outline-offset:3px;box-shadow:0 0 0 4px #8dffbd25}
+.btn-primary,.btn-secondary,.v3-action{min-height:36px}
+.track-table{min-width:680px}
+@media(max-width:1050px){.player-bar{padding-left:16px;padding-right:16px}.player-left{min-width:150px}.player-controls{gap:12px}.player-right{gap:7px}.volume-slider{width:72px}}
+@media(hover:none){.card-play-btn{opacity:1;transform:none}}
+
 </style>
 </head>
 <body>
@@ -1251,12 +1268,15 @@ button:focus-visible,input:focus-visible{outline:2px solid #8dffbd;outline-offse
   function artworkKey(track) {
     return `${String(track.title||'').toLowerCase().trim()}|${String(track.artist||'').toLowerCase().trim()}`;
   }
+  function artworkFallbackMarkup() {
+    return '<span class="wave-cover-fallback" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 24 24" fill="rgba(255,255,255,0.9)"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></span>';
+  }
   function artworkMarkup(track, extraClass='') {
     if (track && track.artwork) {
       const safeSrc = String(track.artwork).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
-      return `<img class="${extraClass}" src="${safeSrc}" alt="Cover: ${escapeWrappedText(track.title||'Song')}" loading="lazy">`;
+      return `${artworkFallbackMarkup()}<img class="wave-cover-image ${extraClass}" src="${safeSrc}" alt="Cover: ${escapeWrappedText(track.title||'Song')}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.previousElementSibling.classList.add('visible')">`;
     }
-    return '<svg width="56" height="56" viewBox="0 0 24 24" fill="rgba(255,255,255,0.9)"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>';
+    return artworkFallbackMarkup().replace('wave-cover-fallback','wave-cover-fallback visible');
   }
   async function saveTrackArtwork(track) {
     try {
@@ -1283,7 +1303,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #8dffbd;outline-offse
   }
   async function fetchTrackArtwork(track) {
     if (!track || track.artwork || track._artworkLoading) return !!(track && track.artwork);
-    const key = artworkKey(track);
+    const key = 'v2|' + artworkKey(track);
     if (artworkCache[key]) {
       track.artwork = artworkCache[key];
       await saveTrackArtwork(track);
@@ -1293,21 +1313,40 @@ button:focus-visible,input:focus-visible{outline:2px solid #8dffbd;outline-offse
     if (!track.title || !track.artist || track.artist === 'Unbekannter Künstler') return false;
     track._artworkLoading = true;
     try {
-      const term = encodeURIComponent(`${track.title} ${track.artist}`);
-      const response = await fetch(`https://itunes.apple.com/search?term=${term}&entity=song&limit=12&country=de`);
-      if (!response.ok) throw new Error('Cover-Suche fehlgeschlagen');
-      const data = await response.json();
       const norm = value => String(value||'').toLowerCase().normalize('NFD')
-        .replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+        .replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ')
+        .replace(/\b(feat|featuring|ft|with)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim();
       const wantedTitle = norm(track.title);
-      const wantedArtist = norm(track.artist).split(' feat ')[0].split(' ft ')[0];
-      const exact = (data.results || []).filter(item => norm(item.trackName) === wantedTitle);
-      const match = exact.find(item => {
-        const artist = norm(item.artistName);
-        return artist === wantedArtist || artist.includes(wantedArtist) || wantedArtist.includes(artist);
-      }) || exact[0];
-      if (!match || !match.artworkUrl100) return false;
-      track.artwork = match.artworkUrl100.replace(/100x100bb/,'600x600bb').replace(/100x100/,'600x600');
+      const wantedArtist = norm(track.artist);
+      const titleTokens = wantedTitle.split(' ').filter(Boolean);
+      const artistTokens = wantedArtist.split(' ').filter(Boolean);
+      const queries = [...new Set([`${track.title} ${track.artist}`, `${track.artist} ${track.title}`, track.title])];
+      let candidates = [];
+      for (const query of queries) {
+        const response = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&limit=25&country=de`);
+        if (!response.ok) continue;
+        const data = await response.json();
+        candidates = candidates.concat(data.results || []);
+        if (candidates.length >= 25) break;
+      }
+      const similarity = (a,b) => {
+        if (!a || !b) return 0;
+        if (a === b) return 1;
+        if (a.includes(b) || b.includes(a)) return 0.88;
+        const aa = new Set(a.split(' ')), bb = new Set(b.split(' '));
+        const overlap = [...aa].filter(x=>bb.has(x)).length;
+        return overlap / Math.max(aa.size,bb.size,1);
+      };
+      const unique = [...new Map(candidates.filter(x=>x.trackId && x.artworkUrl100).map(x=>[x.trackId,x])).values()];
+      const ranked = unique.map(item => {
+        const titleScore = similarity(norm(item.trackName), wantedTitle);
+        const artistScore = similarity(norm(item.artistName), wantedArtist);
+        return {item, score:titleScore*0.72+artistScore*0.28, titleScore, artistScore};
+      }).sort((a,b)=>b.score-a.score);
+      const best = ranked[0];
+      // Require a close title match; avoids assigning a random cover to songs with common names.
+      if (!best || best.titleScore < 0.72 || best.score < 0.68) return false;
+      track.artwork = best.item.artworkUrl100.replace(/100x100bb/g,'600x600bb').replace(/100x100/g,'600x600');
       artworkCache[key] = track.artwork;
       try { localStorage.setItem('wave_artwork_cache', JSON.stringify(artworkCache)); } catch (_) {}
       await saveTrackArtwork(track);
