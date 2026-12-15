@@ -1,5 +1,14 @@
 # WAVE Changelog
 
+## 1.3.2 – Free Music & Audio Update
+- Added a Free Music tab powered by the Internet Archive, restricted to entries marked CC0 / Public Domain.
+- Free catalog tracks stream directly and are not copied into the local MP3 database.
+- Reworked home-card playback using delegated click handling to avoid fragile inline event references.
+- Added adaptive loudness stabilization and peak compression for a more consistent listening level.
+- Preserved the existing local music library, IndexedDB database, Wrapped statistics and preferences.
+
+# WAVE Changelog
+
 ## 1.3.1 – Karaoke Update
 - Replaced the Live Lyrics presentation with a dedicated Karaoke Studio.
 - Added playback speed control (75%–125%) with pitch preservation where supported.
