@@ -1,6 +1,6 @@
 {
   "name": "wave-music-player",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "WAVE - Desktop Music Player",
   "main": "main.js",
   "author": "WAVE",
@@ -53,7 +53,7 @@
     },
     "releaseInfo": {
       "releaseName": "WAVE ${version}",
-      "releaseNotes": "## WAVE 1.1.0 – Big Glow-Up\n\n- Komplett überarbeiteter Personal-Studio-Einstellungsbereich.\n- Mehr Personalisierung: Farbvoreinstellungen, eigene Akzentfarbe, AMOLED, Glow-Effekte, kompakte Songkarten und reduzierte Animationen.\n- Neue Online-Musikerkennung für Songs ohne Künstlerangabe über den iTunes-Musikkatalog.\n- Erkennt mehr Dateinamen-Formate und ergänzt Album- und Coverinformationen, wenn passende Katalogdaten verfügbar sind.\n- Lyrics- und Timer-Schaltflächen bleiben im Desktop-Player sichtbar, auch bei schmaleren Fenstergrößen.\n- Überarbeitetes Player-Layout und bessere Bedienbarkeit.\n- Lokale Musikdateien, Bibliothek, Wrapped, Favoriten, Playlists und Lyrics bleiben im bestehenden Benutzerprofil erhalten."
+      "releaseNotes": "## WAVE 1.2.0 – Library & Control Update\n\n- Songs können direkt aus der Bibliothek gelöscht werden; der lokale Audiodatensatz wird ebenfalls entfernt.\n- Titel, Künstler und Album lassen sich nachträglich bearbeiten.\n- Änderungen an Songidentität werden mit den Wrapped-Statistiken synchronisiert.\n- Die Online-Musikerkennung sucht mit mehreren Suchbegriffen, gleicht Titel und Künstler ab und kann die gesamte Bibliothek erneut prüfen.\n- Erkennung von Titel, Künstler, Album und Cover mit strenger Trefferbewertung, damit falsche Zuordnungen reduziert werden.\n- Einstellungen deutlich erweitert: 16 Akzentfarben, eigene Farbe, Schriftgröße, Player-Blur, Glow, kompakte Karten, reduzierte Animationen, Dateinamenanzeige, Löschbestätigung, Katalogregion und automatische Cover-Suche.\n- Backup-Import und -Export direkt im Control Center.\n- Bestehende lokale Musikdatenbank und Benutzerprofil bleiben erhalten."
     }
   }
 }
