@@ -1633,6 +1633,8 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
       const merger = vocalAudioContext.createChannelMerger(2);
       vocalDryGain = vocalAudioContext.createGain();
       vocalWetGain = vocalAudioContext.createGain();
+      vocalDryGain.gain.value = 1;
+      vocalWetGain.gain.value = 0;
       const masterGain = vocalAudioContext.createGain();
       const leftGain = vocalAudioContext.createGain();
       const rightGain = vocalAudioContext.createGain();
