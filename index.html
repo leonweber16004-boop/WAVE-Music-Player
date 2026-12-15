@@ -1313,6 +1313,15 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
           track.audioUrl = URL.createObjectURL(record.blob);
           track.localFile = true;
           track.fileName = record.meta?.fileName || track.fileName;
+          if (wavePrefs.readId3Tags && record.blob && (track.artist === 'Unbekannter Künstler' || !track.album || track.album === 'Lokale Musik')) {
+            const tags = await readMp3Id3Metadata(record.blob);
+            const nextTitle = tags.title || track.title;
+            const nextArtist = tags.artist || track.artist;
+            if (nextTitle !== track.title || nextArtist !== track.artist) syncWrappedTrackIdentity(track,{title:nextTitle,artist:nextArtist},track.fileName);
+            track.title = nextTitle; track.artist = nextArtist; track.album = tags.album || track.album || 'Lokale Musik';
+            track.keywords = [track.title.toLowerCase(),track.artist.toLowerCase()];
+            try { await saveTrackMetadata(track); } catch (_) {}
+          }
         }
       }
       if (records.length) { renderAll(); showToast(`${records.length} lokal gespeicherte Audiodatei(en) wiederhergestellt.`); }
@@ -1422,8 +1431,8 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
   }
 
   const wavePrefs = (() => {
-    try { return { language: 'de', accent: '#1db954', theme: 'dark', autoMetadata: true, autoArtwork: true, confirmDelete: true, compactCards: false, reduceMotion: false, glow: true, showFileNames: false, playerBlur: true, fontSize: 'normal', recognitionRegion: 'de', ...JSON.parse(localStorage.getItem('wave_preferences') || '{}') }; }
-    catch (_) { return { language: 'de', accent: '#1db954', theme: 'dark', autoMetadata: true, autoArtwork: true, confirmDelete: true, compactCards: false, reduceMotion: false, glow: true, showFileNames: false, playerBlur: true, fontSize: 'normal', recognitionRegion: 'de' }; }
+    try { return { language: 'de', accent: '#1db954', theme: 'dark', autoMetadata: true, autoArtwork: true, readId3Tags: true, confirmDelete: true, compactCards: false, reduceMotion: false, glow: true, showFileNames: false, playerBlur: true, fontSize: 'normal', recognitionRegion: 'de', ...JSON.parse(localStorage.getItem('wave_preferences') || '{}') }; }
+    catch (_) { return { language: 'de', accent: '#1db954', theme: 'dark', autoMetadata: true, autoArtwork: true, readId3Tags: true, confirmDelete: true, compactCards: false, reduceMotion: false, glow: true, showFileNames: false, playerBlur: true, fontSize: 'normal', recognitionRegion: 'de' }; }
   })();
   const waveText = {
     de: {menu:'Menü',home:'Startseite',search:'Suche',library:'Deine Bibliothek',favorites:'Favoriten',queue:'Warteschlange',history:'Zuletzt gehört',wrapped:'WAVE Wrapped',settings:'Einstellungen',settingsTitle:'Einstellungen',settingsSubtitle:'Passe WAVE an deinen Geschmack an.',language:'Sprache',languageHelp:'Wähle die Sprache der Oberfläche.',german:'Deutsch',english:'Englisch',appearance:'Darstellung',accent:'Akzentfarbe',theme:'Design',dark:'Dunkel',amoled:'AMOLED Schwarz',saved:'Einstellungen gespeichert.',homeSongs:'Deine Songs',allTracks:'Alle Titel'},
@@ -1506,7 +1515,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
     '<label class="wave-setting-field"><span>Schriftgröße</span><select onchange="setWavePreference(\'fontSize\',this.value)"><option value="small" '+(wavePrefs.fontSize==='small'?'selected':'')+'>Klein</option><option value="normal" '+(wavePrefs.fontSize==='normal'?'selected':'')+'>Normal</option><option value="large" '+(wavePrefs.fontSize==='large'?'selected':'')+'>Groß</option></select></label>'+
     toggle('glow','Glow-Effekte','Leuchtende Akzente und Schatten')+toggle('playerBlur','Player-Glas-Effekt','Transparenz und Hintergrundunschärfe')+toggle('compactCards','Kompakte Song-Karten','Mehr Songs auf einmal anzeigen')+toggle('reduceMotion','Animationen reduzieren','Weniger Bewegung und Übergänge')+'</article>'+
     '<article class="wave-settings-card"><div class="wave-settings-card-head"><span class="wave-settings-icon">♫</span><div><h3>Musikbibliothek</h3><p>Songverwaltung und Erkennung</p></div></div>'+
-    toggle('autoMetadata','Intelligente Musikerkennung','Sucht Titel, Künstler und Album online im Musikkatalog.')+toggle('autoArtwork','Cover automatisch suchen','Lädt passende Cover, wenn sie gefunden werden.')+toggle('confirmDelete','Vor dem Löschen nachfragen','Schützt vor versehentlichem Entfernen.')+toggle('showFileNames','Dateinamen anzeigen','Zeigt zusätzlich den lokalen Dateinamen in der Songliste.')+
+    toggle('readId3Tags','MP3-Tags zuerst lesen','Liest Titel, Künstler und Album direkt aus den ID3-Informationen deiner MP3s – auch offline.')+toggle('autoMetadata','Intelligente Musikerkennung','Sucht Titel, Künstler und Album online im Musikkatalog.')+toggle('autoArtwork','Cover automatisch suchen','Lädt passende Cover, wenn sie gefunden werden.')+toggle('confirmDelete','Vor dem Löschen nachfragen','Schützt vor versehentlichem Entfernen.')+toggle('showFileNames','Dateinamen anzeigen','Zeigt zusätzlich den lokalen Dateinamen in der Songliste.')+
     '<label class="wave-setting-field"><span>Musik-Katalog Region</span><select onchange="setWavePreference(\'recognitionRegion\',this.value)"><option value="de" '+(wavePrefs.recognitionRegion==='de'?'selected':'')+'>Deutschland</option><option value="us" '+(wavePrefs.recognitionRegion==='us'?'selected':'')+'>USA</option><option value="gb" '+(wavePrefs.recognitionRegion==='gb'?'selected':'')+'>Großbritannien</option><option value="fr" '+(wavePrefs.recognitionRegion==='fr'?'selected':'')+'>Frankreich</option></select></label>'+
     '<button class="btn-primary wave-settings-backup" id="recognizeAllBtn" onclick="recognizeLibraryMetadata()">♫ Bibliothek jetzt erkennen</button><div class="wave-settings-note">Suchbegriffe aus deinen Songinformationen werden an den gewählten Musikkatalog gesendet. Audiodateien selbst werden nicht hochgeladen. Treffer werden nur bei ausreichender Übereinstimmung übernommen.</div></article>'+
     '<article class="wave-settings-card"><div class="wave-settings-card-head"><span class="wave-settings-icon">◉</span><div><h3>Wiedergabe</h3><p>Player und Bedienung</p></div></div>'+
