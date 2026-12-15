@@ -2625,12 +2625,14 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
       const metadata = await response.json();
       const license = String(metadata.metadata?.licenseurl || item.licenseurl || '');
       if (!isCC0License(license)) throw new Error('Für diesen Titel konnte keine CC0-Freigabe bestätigt werden.');
-      const candidates = (metadata.files || []).filter(file =>
-        file.source === 'original' && /\\.(mp3|ogg|wav|flac|m4a)$/i.test(file.name || '') &&
-        !/_(meta|files)\\./i.test(file.name || '') && Number(file.size || 0) < 150000000
-      );
+      const candidates = (metadata.files || []).filter(file => {
+        const name = String(file.name || '').toLowerCase();
+        const extension = name.split('.').pop();
+        return file.source === 'original' && ['mp3','ogg','wav','flac','m4a'].includes(extension) &&
+          !name.endsWith('_meta.xml') && !name.endsWith('_files.xml') && Number(file.size || 0) < 150000000;
+      });
       candidates.sort((a,b) => {
-        const rank = name => /\\.mp3$/i.test(name) ? 0 : /\\.ogg$/i.test(name) ? 1 : /\\.m4a$/i.test(name) ? 2 : 3;
+        const rank = name => name.toLowerCase().endsWith('.mp3') ? 0 : name.toLowerCase().endsWith('.ogg') ? 1 : name.toLowerCase().endsWith('.m4a') ? 2 : 3;
         return rank(a.name)-rank(b.name);
       });
       const file = candidates[0];
@@ -2663,22 +2665,29 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
   function renderFreeMusicView() {
     const cards = freeMusicResults.map(item => {
       const creator = Array.isArray(item.creator) ? item.creator.join(', ') : (item.creator || 'Unbekannter Künstler');
-      return '<article class="album-card free-music-card">' +
-        '<div class="cover-wrapper"><div class="cover-art" style="background:linear-gradient(135deg,#0f766e,#6366f1);font-size:58px">♫</div></div>' +
-        '<div class="card-title">' + escapeWrappedText(item.title || 'Unbekannter Titel') + '</div>' +
-        '<div class="card-artist">' + escapeWrappedText(creator) + '</div>' +
-        '<span class="status-badge ready">CC0 · ohne Namensnennung</span>' +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' +
-        '<button class="btn-primary" type="button" onclick="playFreeMusic(\\'' + String(item.identifier).replace(/[^a-zA-Z0-9._-]/g,'') + '\\')">▶ Abspielen</button>' +
-        '<a class="btn-secondary" style="text-decoration:none" href="https://archive.org/details/' + encodeURIComponent(item.identifier) + '" target="_blank" rel="noopener noreferrer">Quelle & Lizenz</a></div></article>';
+      const identifier = String(item.identifier || '').replace(/[^a-zA-Z0-9._-]/g, '');
+      return `<article class="album-card free-music-card">
+        <div class="cover-wrapper"><div class="cover-art" style="background:linear-gradient(135deg,#0f766e,#6366f1);font-size:58px">♫</div></div>
+        <div class="card-title">${escapeWrappedText(item.title || 'Unbekannter Titel')}</div>
+        <div class="card-artist">${escapeWrappedText(creator)}</div>
+        <span class="status-badge ready">CC0 · ohne Namensnennung</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <button class="btn-primary" type="button" data-free-music="${identifier}">▶ Abspielen</button>
+          <a class="btn-secondary" style="text-decoration:none" href="https://archive.org/details/${encodeURIComponent(identifier)}" target="_blank" rel="noopener noreferrer">Quelle & Lizenz</a>
+        </div>
+      </article>`;
     }).join('');
-    return '<section class="queue-panel" style="margin-bottom:20px"><div class="queue-head"><div><span class="wave-v3-tag">FREE TO PLAY</span><h2 style="margin-top:12px">CC0 Music Library</h2><p style="color:#9ba8b7;font-size:13px;margin-top:5px">Kostenlos abspielbare Musik mit ausgewiesener CC0-Freigabe – keine Namensnennung erforderlich.</p></div>' +
-      '<button class="v3-action" type="button" onclick="searchFreeMusic(freeMusicQuery)">↻ Neu laden</button></div>' +
-      '<form onsubmit="event.preventDefault();searchFreeMusic(document.getElementById(\\'freeMusicSearch\\').value)" style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0">' +
-      '<input id="freeMusicSearch" value="' + escapeWrappedText(freeMusicQuery) + '" placeholder="Musik suchen …" style="flex:1;min-width:180px;padding:12px 15px;border-radius:999px;border:1px solid #ffffff25;background:#0d141d;color:#fff">' +
-      '<button class="btn-primary" type="button" onclick="searchFreeMusic(document.getElementById(\\\\'freeMusicSearch\\\\').value)">Suchen</button></div>' +
-      '<p style="color:#9ba8b7;font-size:12px;line-height:1.5">' + escapeWrappedText(freeMusicMessage || 'Durchsuche den Internet-Archive-Katalog nach CC0-Musik.') + '</p></section>' +
-      (freeMusicLoading ? '<div class="queue-empty">Freie Musik wird gesucht …</div>' : cards ? '<div class="cards-grid">' + cards + '</div>' : '<div class="queue-empty">Noch keine Titel geladen. Suche nach Musik oder lade den Katalog neu.</div>');
+    return `<section class="queue-panel" style="margin-bottom:20px">
+      <div class="queue-head"><div><span class="wave-v3-tag">FREE TO PLAY</span><h2 style="margin-top:12px">CC0 Music Library</h2>
+      <p style="color:#9ba8b7;font-size:13px;margin-top:5px">Kostenlos abspielbare Musik mit ausgewiesener CC0-Freigabe – keine Namensnennung erforderlich.</p></div>
+      <button class="v3-action" type="button" onclick="searchFreeMusic(freeMusicQuery)">↻ Neu laden</button></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0">
+        <input id="freeMusicSearch" value="${escapeWrappedText(freeMusicQuery)}" placeholder="Musik suchen …" style="flex:1;min-width:180px;padding:12px 15px;border-radius:999px;border:1px solid #ffffff25;background:#0d141d;color:#fff">
+        <button class="btn-primary" type="button" onclick="searchFreeMusic(document.getElementById('freeMusicSearch').value)">Suchen</button>
+      </div>
+      <p style="color:#9ba8b7;font-size:12px;line-height:1.5">${escapeWrappedText(freeMusicMessage || 'Durchsuche den Internet-Archive-Katalog nach CC0-Musik.')}</p>
+    </section>
+    ${freeMusicLoading ? '<div class="queue-empty">Freie Musik wird gesucht …</div>' : cards ? '<div class="cards-grid">' + cards + '</div>' : '<div class="queue-empty">Noch keine Titel geladen. Suche nach Musik oder lade den Katalog neu.</div>'}`;
   }
 
   // Navigation & Views
