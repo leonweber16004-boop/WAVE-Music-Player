@@ -52,7 +52,7 @@
       "artifactName": "WAVE-Setup-${version}.${ext}"
     },
     "releaseInfo": {
-      "releaseName": "WAVE ${version}",
+      "releaseName": "WAVE 1.2.0",
       "releaseNotes": "## WAVE 1.2.0 – Library & Control Update\n\n- Songs können direkt aus der Bibliothek gelöscht werden; der lokale Audiodatensatz wird ebenfalls entfernt.\n- Titel, Künstler und Album lassen sich nachträglich bearbeiten.\n- Änderungen an Songidentität werden mit den Wrapped-Statistiken synchronisiert.\n- Die Online-Musikerkennung sucht mit mehreren Suchbegriffen, gleicht Titel und Künstler ab und kann die gesamte Bibliothek erneut prüfen.\n- Erkennung von Titel, Künstler, Album und Cover mit strenger Trefferbewertung, damit falsche Zuordnungen reduziert werden.\n- Einstellungen deutlich erweitert: 16 Akzentfarben, eigene Farbe, Schriftgröße, Player-Blur, Glow, kompakte Karten, reduzierte Animationen, Dateinamenanzeige, Löschbestätigung, Katalogregion und automatische Cover-Suche.\n- Backup-Import und -Export direkt im Control Center.\n- Bestehende lokale Musikdatenbank und Benutzerprofil bleiben erhalten."
     }
   }
