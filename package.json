@@ -1,0 +1,42 @@
+{
+  "name": "wave-music-player",
+  "version": "1.0.2",
+  "description": "WAVE - Desktop Music Player mit Cover-Art, Vollbild und update-sicherem lokalem Speicher",
+  "main": "main.js",
+  "author": "WAVE",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^34.3.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "de.wave.musicplayer",
+    "productName": "WAVE Music Player",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "main.js",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "WAVE-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "WAVE-Setup-${version}.${ext}"
+    }
+  }
+}

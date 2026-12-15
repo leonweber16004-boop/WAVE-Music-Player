@@ -1,0 +1,41 @@
+WAVE 1.0.2 – Update-Hinweise
+
+NEU IN 1.0.2
+- Automatische Song-Cover-Suche über den iTunes-Suchdienst (Internet erforderlich).
+- Cover werden in Songkarten, Songliste, Player und Wrapped angezeigt.
+- Cover-URLs werden im bestehenden IndexedDB-Audiorecord unter meta.artwork mitgespeichert.
+- Import erkennt bereits bekannte Songs über SHA-256-Dateifingerprints und kann sie aktualisieren.
+- Beim erneuten Import einer umbenannten MP3 werden Titel/Künstler im Wrapped-Identitätsschlüssel nachgeführt.
+- Bereits gespeicherte MP3-Blobs werden nicht verschoben oder neu angelegt.
+- Vollbild für die gesamte App inklusive Player sowie separates Wrapped-Vollbild.
+- Desktop-Shortcuts: F11 = Vollbild, Ctrl+O = Musik importieren, Space = Play/Pause,
+  Pfeiltasten = vorheriger/nächster Titel, Ctrl+K = Suche.
+- Verbesserte Scrollleisten, Tastatur-Fokus und Desktop-Abstände.
+
+DATENBANK / UPDATE-SICHERHEIT
+Die Datenbank bleibt unverändert:
+- IndexedDB-Datenbank: wave-local-audio-v1
+- Object Store: audio
+- Electron-Benutzerdatenordner: %APPDATA%\\wave-music-player
+
+Es wurde keine Datenbankmigration und keine Änderung am Speicherpfad vorgenommen.
+Die Cover-Information wird nur als zusätzliches optionales Feld in den bereits
+gespeicherten meta-Daten abgelegt. Alte Datensätze bleiben kompatibel.
+
+Vor dem Update trotzdem vorsichtshalber über WAVE ein JSON-Backup exportieren.
+Der JSON-Backup-Export enthält weiterhin keine MP3-Dateien selbst.
+
+INSTALLATION / BUILD UNTER WINDOWS
+1. ZIP entpacken.
+2. Im Ordner WAVE_Desktop_App ein Terminal öffnen.
+3. npm install
+4. npm run dist:win
+5. Der Installer liegt danach im Ordner dist.
+
+WICHTIG
+- Cover-Suche benötigt eine Internetverbindung. Bereits geladene Cover bleiben lokal
+  im Cache und in den Song-Metadaten gespeichert.
+- Automatische Programmupdates sind weiterhin nicht aktiviert; dafür wird ein
+  erreichbarer Update-Server benötigt.
+- Beim normalen Installieren der neuen Version denselben Windows-Benutzer verwenden.
+  Den Ordner %APPDATA%\\wave-music-player nicht löschen.
