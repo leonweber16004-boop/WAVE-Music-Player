@@ -1,6 +1,6 @@
 {
   "name": "wave-music-player",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "WAVE - Desktop Music Player",
   "main": "main.js",
   "author": "WAVE",
@@ -25,6 +25,8 @@
     "files": [
       "index.html",
       "main.js",
+      "preload-update.js",
+      "update.html",
       "package.json"
     ],
     "publish": [
