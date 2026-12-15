@@ -8,6 +8,7 @@ app.setPath('userData', stableUserDataPath);
 let mainWindow = null;
 let updateWindow = null;
 let updateDownloaded = false;
+let updateDeferred = false;
 
 function createWindow() {
   mainWindow = new BrowserWindow({
@@ -88,6 +89,8 @@ ipcMain.on('wave-update-install', () => {
   if (updateDownloaded) autoUpdater.quitAndInstall();
 });
 ipcMain.on('wave-update-close', () => {
+  updateDeferred = true;
+  if (updateDownloaded) autoUpdater.autoInstallOnAppQuit = true;
   if (updateWindow && !updateWindow.isDestroyed()) updateWindow.close();
 });
 
@@ -127,6 +130,9 @@ function setupAutoUpdates() {
 
   autoUpdater.on('update-downloaded', (info) => {
     updateDownloaded = true;
+    if (updateDeferred || !updateWindow || updateWindow.isDestroyed()) {
+      autoUpdater.autoInstallOnAppQuit = true;
+    }
     sendUpdateState({
       status: 'downloaded',
       version: info.version,
