@@ -1029,6 +1029,11 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
 @media(max-width:850px){.wave-settings-grid{grid-template-columns:1fr}.player-bar{height:104px;flex-wrap:wrap;justify-content:center;padding:8px 10px}.player-left{display:none}.player-center{width:100%;max-width:none;min-width:0;order:1}.player-right{width:100%;min-width:0;justify-content:center;order:2}.player-right .volume-slider{width:70px}}
 @media(max-width:520px){.wave-settings-hero{padding:24px}.wave-settings-orb{width:58px;height:58px;flex-basis:58px;font-size:28px}.player-right{gap:5px}.player-right .lyrics-toggle{font-size:10px;padding:6px 8px}}
 
+
+/* WAVE 1.2.0 Control Center */
+.wave-edit-track{color:#7dd3fc!important}.wave-delete-track{color:#fb7185!important}.wave-edit-track:hover{background:#0ea5e922!important}.wave-delete-track:hover{background:#ef444422!important}.wave-file-name{display:block;color:#697586;font-size:10px;margin-top:3px}.wave-settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wave-settings-card{border:1px solid color-mix(in srgb,var(--green) 12%,#ffffff12)}.wave-color-swatches{gap:12px}.wave-color-swatch{width:30px;height:30px}.wave-no-blur .player-bar{backdrop-filter:none!important;background:var(--bg-player)!important}html[data-wave-font="small"] body{font-size:13px}html[data-wave-font="large"] body{font-size:16px}html[data-wave-font="large"] .track-row td{font-size:16px}html[data-wave-font="small"] .track-row td{font-size:12px}.track-table td:last-child{white-space:nowrap;min-width:145px}.track-table .icon-btn{width:30px;height:30px;font-size:15px}.wave-settings-card .wave-setting-toggle{border-top:1px solid #ffffff10}.wave-settings-card .wave-setting-field select{cursor:pointer}
+@media(max-width:900px){.wave-settings-grid{grid-template-columns:1fr}.track-table{min-width:740px}.main-view{overflow-x:auto}}
+
 </style>
 </head>
 <body>
@@ -1417,8 +1422,8 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
   }
 
   const wavePrefs = (() => {
-    try { return { language: 'de', accent: '#1db954', theme: 'dark', autoMetadata: true, compactCards: false, reduceMotion: false, glow: true, ...JSON.parse(localStorage.getItem('wave_preferences') || '{}') }; }
-    catch (_) { return { language: 'de', accent: '#1db954', theme: 'dark', autoMetadata: true, compactCards: false, reduceMotion: false, glow: true }; }
+    try { return { language: 'de', accent: '#1db954', theme: 'dark', autoMetadata: true, autoArtwork: true, confirmDelete: true, compactCards: false, reduceMotion: false, glow: true, showFileNames: false, playerBlur: true, fontSize: 'normal', recognitionRegion: 'de', ...JSON.parse(localStorage.getItem('wave_preferences') || '{}') }; }
+    catch (_) { return { language: 'de', accent: '#1db954', theme: 'dark', autoMetadata: true, autoArtwork: true, confirmDelete: true, compactCards: false, reduceMotion: false, glow: true, showFileNames: false, playerBlur: true, fontSize: 'normal', recognitionRegion: 'de' }; }
   })();
   const waveText = {
     de: {menu:'Menü',home:'Startseite',search:'Suche',library:'Deine Bibliothek',favorites:'Favoriten',queue:'Warteschlange',history:'Zuletzt gehört',wrapped:'WAVE Wrapped',settings:'Einstellungen',settingsTitle:'Einstellungen',settingsSubtitle:'Passe WAVE an deinen Geschmack an.',language:'Sprache',languageHelp:'Wähle die Sprache der Oberfläche.',german:'Deutsch',english:'Englisch',appearance:'Darstellung',accent:'Akzentfarbe',theme:'Design',dark:'Dunkel',amoled:'AMOLED Schwarz',saved:'Einstellungen gespeichert.',homeSongs:'Deine Songs',allTracks:'Alle Titel'},
@@ -1433,6 +1438,9 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
     document.body.classList.toggle('wave-compact-cards',!!wavePrefs.compactCards);
     document.body.classList.toggle('wave-reduce-motion',!!wavePrefs.reduceMotion);
     document.body.classList.toggle('wave-no-glow',!wavePrefs.glow);
+    document.body.classList.toggle('wave-no-blur',!wavePrefs.playerBlur);
+    document.body.classList.toggle('wave-show-filenames',!!wavePrefs.showFileNames);
+    document.documentElement.dataset.waveFont=wavePrefs.fontSize||'normal';
     root.style.setProperty('--bg-main',amoled?'#000000':'#09090b');
     root.style.setProperty('--bg-sidebar',amoled?'#000000':'#040406');
     root.style.setProperty('--bg-card',amoled?'#090909':'#121216');
@@ -1443,26 +1451,71 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
     const menu=document.querySelector('.nav-section .nav-label'); if(menu) menu.childNodes[0].textContent=wt('menu');
   }
   function setWavePreference(key,value) { wavePrefs[key]=value; localStorage.setItem('wave_preferences',JSON.stringify(wavePrefs)); applyWavePrefs(); if(currentView==='settings')renderView(); showToast(wt('saved')); }
+  async function saveTrackMetadata(track) {
+    const db=await openWaveAudioDB();
+    await new Promise((resolve,reject)=>{const tx=db.transaction('audio','readwrite');const store=tx.objectStore('audio');const req=store.get(track.id);req.onsuccess=()=>{if(req.result){req.result.meta={...(req.result.meta||{}),title:track.title,artist:track.artist,album:track.album,duration:track.duration,keywords:track.keywords||[],artwork:track.artwork||'',fileName:track.fileName||'',fileHash:track.fileHash||'',localFile:true};store.put(req.result);}};tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>{db.close();reject(tx.error);};});
+  }
+  async function editTrackInfo(id) {
+    const track=tracks.find(t=>t.id===id);if(!track)return;
+    const title=prompt('Songtitel bearbeiten:',track.title||'');if(title===null)return;
+    const artist=prompt('Künstler bearbeiten:',track.artist||'');if(artist===null)return;
+    const album=prompt('Album bearbeiten:',track.album||'');if(album===null)return;
+    if(!title.trim()||!artist.trim()){showToast('Titel und Künstler dürfen nicht leer sein.');return;}
+    const oldKey=artworkKey(track),oldLyrics=getTrackLyrics(track);
+    const changed=track.title!==title.trim()||track.artist!==artist.trim();
+    if(changed)syncWrappedTrackIdentity(track,{title:title.trim(),artist:artist.trim()},track.fileName);
+    track.title=title.trim();track.artist=artist.trim();track.album=album.trim()||'Unbekanntes Album';
+    track.keywords=[track.title.toLowerCase(),track.artist.toLowerCase()];
+    if(changed){track.artwork='';delete artworkCache['v2|'+oldKey];if(oldLyrics.length){lyricsByTrack[getLyricsKey(track)]=oldLyrics;saveLyricsStore();}}
+    try{await saveTrackMetadata(track);}catch(e){console.warn('WAVE metadata save',e);}
+    if(wavePrefs.autoArtwork&&!track.artwork)fetchTrackArtwork(track);
+    renderAll();showToast('Songinformationen gespeichert.');
+  }
+  async function deleteTrack(id) {
+    const track=tracks.find(t=>t.id===id);if(!track)return;
+    if(wavePrefs.confirmDelete&&!confirm('„'+track.title+'“ wirklich aus deiner WAVE-Bibliothek löschen?\\n\\nDie lokal gespeicherte Audiodatei wird ebenfalls entfernt. Deine allgemeinen Wrapped-Gesamtstatistiken bleiben erhalten.'))return;
+    const index=tracks.indexOf(track);
+    if(index===currentTrackIndex){audio.pause();audio.removeAttribute('src');audio.load();isPlaying=false;currentPlaySession=null;}
+    if(track.audioUrl&&track.audioUrl.startsWith('blob:'))URL.revokeObjectURL(track.audioUrl);
+    tracks.splice(index,1);
+    if(currentTrackIndex>index)currentTrackIndex--;else if(currentTrackIndex>=tracks.length)currentTrackIndex=Math.max(0,tracks.length-1);
+    favorites=favorites.filter(x=>x!==id);localStorage.setItem('wave_favorites',JSON.stringify(favorites));
+    playlists.forEach(pl=>pl.trackIds=pl.trackIds.filter(x=>x!==id));localStorage.setItem('wave_playlists',JSON.stringify(playlists));
+    playQueue=playQueue.filter(x=>x!==id);
+    playHistory=playHistory.filter(x=>x.id!==id);localStorage.setItem('wave_play_history',JSON.stringify(playHistory));
+    delete lyricsByTrack[id];delete lyricsByTrack[getLyricsKey(track)];saveLyricsStore();
+    try{const db=await openWaveAudioDB();await new Promise((resolve,reject)=>{const tx=db.transaction('audio','readwrite');tx.objectStore('audio').delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();}catch(e){console.warn('WAVE delete audio record',e);}
+    renderAll();showToast('Song aus deiner Bibliothek gelöscht.');
+  }
+  async function recognizeLibraryMetadata() {
+    if(!navigator.onLine){showToast('Für die Musikerkennung wird eine Internetverbindung benötigt.');return;}
+    const button=document.getElementById('recognizeAllBtn');if(button){button.disabled=true;button.textContent='Suche läuft…';}
+    let found=0,checked=0;
+    try{for(const track of tracks){if(!track.title)continue;checked++;if(await enrichTrackMetadata(track,{force:true}))found++;}}
+    finally{if(button){button.disabled=false;button.textContent='♫ Bibliothek jetzt erkennen';}}
+    renderAll();showToast('Musikerkennung fertig: '+found+' von '+checked+' Songs ergänzt.');
+  }
   function renderSettingsView(container) {
     const toggle=(key,title,desc)=>'<label class="wave-setting-toggle"><span><b>'+title+'</b><small>'+desc+'</small></span><input type="checkbox" '+(wavePrefs[key]?'checked':'')+' onchange="setWavePreference(\''+key+'\',this.checked)"><i></i></label>';
-    const colorChoices=['#1db954','#8b5cf6','#3b82f6','#f97316','#ec4899','#06b6d4','#eab308','#f43f5e'];
-    container.innerHTML = '<section class="wave-settings-page"><div class="wave-settings-hero"><div><span class="wave-v3-tag">WAVE PERSONAL STUDIO</span><h2>Dein WAVE. Dein Style.</h2><p>Gestalte Oberfläche, Wiedergabe und Musikerkennung ganz nach deinem Geschmack.</p></div><div class="wave-settings-orb">♫</div></div>'+
-      '<div class="wave-settings-grid">'+
-      '<article class="wave-settings-card"><div class="wave-settings-card-head"><span class="wave-settings-icon">✦</span><div><h3>Oberfläche</h3><p>Farben und Erscheinungsbild</p></div></div>'+
-      '<label class="wave-setting-field"><span>Design</span><select onchange="setWavePreference(\'theme\',this.value)"><option value="dark" '+(wavePrefs.theme==='dark'?'selected':'')+'>WAVE Dark</option><option value="amoled" '+(wavePrefs.theme==='amoled'?'selected':'')+'>AMOLED Black</option></select></label>'+
-      '<div class="wave-setting-field"><span>Akzentfarbe</span><div class="wave-color-swatches">'+colorChoices.map(c=>'<button class="wave-color-swatch '+(wavePrefs.accent===c?'selected':'')+'" style="--swatch:'+c+'" aria-label="Farbe '+c+'" onclick="setWavePreference(\'accent\',\''+c+'\')"></button>').join('')+'<input type="color" value="'+wavePrefs.accent+'" aria-label="Eigene Akzentfarbe" onchange="setWavePreference(\'accent\',this.value)"></div></div>'+
-      toggle('glow','Glow-Effekte','Leuchtende Akzente und sanfte Schatten')+
-      toggle('compactCards','Kompakte Song-Karten','Mehr Songs gleichzeitig anzeigen')+
-      toggle('reduceMotion','Animationen reduzieren','Weniger Bewegung und Übergänge')+'</article>'+
-      '<article class="wave-settings-card"><div class="wave-settings-card-head"><span class="wave-settings-icon">⚙</span><div><h3>Musik & Bibliothek</h3><p>Wie WAVE deine Songs verwaltet</p></div></div>'+
-      toggle('autoMetadata','Online-Musikerkennung','Ergänzt unbekannte Künstler und Albumdaten über iTunes Search, wenn Internet verfügbar ist.')+
-      '<div class="wave-settings-note">Deine Audiodateien bleiben lokal. Für die Musikerkennung werden nur Suchbegriffe aus Titel und Dateiname an den Musik-Katalog gesendet. Offline funktioniert der normale Import weiterhin.</div>'+
-      '<div class="wave-settings-stat"><span>Lokale Songs</span><b>'+tracks.length+'</b></div><div class="wave-settings-stat"><span>Favoriten</span><b>'+favorites.length+'</b></div></article>'+
-      '<article class="wave-settings-card"><div class="wave-settings-card-head"><span class="wave-settings-icon">文</span><div><h3>Sprache</h3><p>Sprache der Oberfläche</p></div></div>'+
-      '<label class="wave-setting-field"><span>Anzeigesprache</span><select onchange="setWavePreference(\'language\',this.value)"><option value="de" '+(wavePrefs.language==='de'?'selected':'')+'>Deutsch</option><option value="en" '+(wavePrefs.language==='en'?'selected':'')+'>English</option></select></label><div class="wave-settings-note">Die Übersetzung wird schrittweise auf weitere Bereiche ausgedehnt.</div></article>'+
-      '<article class="wave-settings-card"><div class="wave-settings-card-head"><span class="wave-settings-icon">⌁</span><div><h3>Komfort</h3><p>Shortcuts und praktische Funktionen</p></div></div>'+
-      '<div class="wave-settings-shortcuts"><span><kbd>Space</kbd> Wiedergabe / Pause</span><span><kbd>Ctrl</kbd> + <kbd>O</kbd> Musik importieren</span><span><kbd>Ctrl</kbd> + <kbd>K</kbd> Suche öffnen</span><span><kbd>F11</kbd> Vollbild</span></div><button class="btn-secondary wave-settings-backup" onclick="exportWaveBackup()">↧ WAVE-Backup exportieren</button></article>'+
-      '</div><div class="wave-settings-footer">WAVE MUSIC PLAYER · PERSONAL STUDIO · Einstellungen werden auf diesem Gerät gespeichert.</div></section>';
+    const colorChoices=['#1db954','#8b5cf6','#3b82f6','#f97316','#ec4899','#06b6d4','#eab308','#f43f5e','#14b8a6','#a855f7','#ef4444','#f8fafc','#64748b','#d946ef','#84cc16','#0ea5e9'];
+    container.innerHTML='<section class="wave-settings-page"><div class="wave-settings-hero"><div><span class="wave-v3-tag">WAVE CONTROL CENTER</span><h2>Dein WAVE. Deine Regeln.</h2><p>Verwalte deine Musik, passe das Design an und steuere, wie WAVE deine Songs erkennt.</p></div><div class="wave-settings-orb">♫</div></div>'+
+    '<div class="wave-settings-grid">'+
+    '<article class="wave-settings-card"><div class="wave-settings-card-head"><span class="wave-settings-icon">✦</span><div><h3>Design & Farben</h3><p>Mach WAVE zu deinem Player</p></div></div>'+
+    '<label class="wave-setting-field"><span>Farbschema</span><select onchange="setWavePreference(\'theme\',this.value)"><option value="dark" '+(wavePrefs.theme==='dark'?'selected':'')+'>WAVE Dark</option><option value="amoled" '+(wavePrefs.theme==='amoled'?'selected':'')+'>AMOLED Black</option></select></label>'+
+    '<div class="wave-setting-field"><span>Akzentfarben</span><div class="wave-color-swatches">'+colorChoices.map(c=>'<button class="wave-color-swatch '+(wavePrefs.accent===c?'selected':'')+'" style="--swatch:'+c+'" aria-label="Farbe '+c+'" onclick="setWavePreference(\'accent\',\''+c+'\')"></button>').join('')+'<input type="color" value="'+wavePrefs.accent+'" aria-label="Eigene Farbe" onchange="setWavePreference(\'accent\',this.value)"></div></div>'+
+    '<label class="wave-setting-field"><span>Schriftgröße</span><select onchange="setWavePreference(\'fontSize\',this.value)"><option value="small" '+(wavePrefs.fontSize==='small'?'selected':'')+'>Klein</option><option value="normal" '+(wavePrefs.fontSize==='normal'?'selected':'')+'>Normal</option><option value="large" '+(wavePrefs.fontSize==='large'?'selected':'')+'>Groß</option></select></label>'+
+    toggle('glow','Glow-Effekte','Leuchtende Akzente und Schatten')+toggle('playerBlur','Player-Glas-Effekt','Transparenz und Hintergrundunschärfe')+toggle('compactCards','Kompakte Song-Karten','Mehr Songs auf einmal anzeigen')+toggle('reduceMotion','Animationen reduzieren','Weniger Bewegung und Übergänge')+'</article>'+
+    '<article class="wave-settings-card"><div class="wave-settings-card-head"><span class="wave-settings-icon">♫</span><div><h3>Musikbibliothek</h3><p>Songverwaltung und Erkennung</p></div></div>'+
+    toggle('autoMetadata','Intelligente Musikerkennung','Sucht Titel, Künstler und Album online im Musikkatalog.')+toggle('autoArtwork','Cover automatisch suchen','Lädt passende Cover, wenn sie gefunden werden.')+toggle('confirmDelete','Vor dem Löschen nachfragen','Schützt vor versehentlichem Entfernen.')+toggle('showFileNames','Dateinamen anzeigen','Zeigt zusätzlich den lokalen Dateinamen in der Songliste.')+
+    '<label class="wave-setting-field"><span>Musik-Katalog Region</span><select onchange="setWavePreference(\'recognitionRegion\',this.value)"><option value="de" '+(wavePrefs.recognitionRegion==='de'?'selected':'')+'>Deutschland</option><option value="us" '+(wavePrefs.recognitionRegion==='us'?'selected':'')+'>USA</option><option value="gb" '+(wavePrefs.recognitionRegion==='gb'?'selected':'')+'>Großbritannien</option><option value="fr" '+(wavePrefs.recognitionRegion==='fr'?'selected':'')+'>Frankreich</option></select></label>'+
+    '<button class="btn-primary wave-settings-backup" id="recognizeAllBtn" onclick="recognizeLibraryMetadata()">♫ Bibliothek jetzt erkennen</button><div class="wave-settings-note">Suchbegriffe aus deinen Songinformationen werden an den gewählten Musikkatalog gesendet. Audiodateien selbst werden nicht hochgeladen. Treffer werden nur bei ausreichender Übereinstimmung übernommen.</div></article>'+
+    '<article class="wave-settings-card"><div class="wave-settings-card-head"><span class="wave-settings-icon">◉</span><div><h3>Wiedergabe</h3><p>Player und Bedienung</p></div></div>'+
+    '<div class="wave-settings-stat"><span>Gespeicherte Songs</span><b>'+tracks.length+'</b></div><div class="wave-settings-stat"><span>Favoriten</span><b>'+favorites.length+'</b></div><div class="wave-settings-stat"><span>Aktuelle Lautstärke</span><b>'+Math.round(audio.volume*100)+'%</b></div>'+
+    '<div class="wave-settings-note">Tastenkürzel: <b>Space</b> Wiedergabe/Pause · <b>Ctrl + O</b> Import · <b>Ctrl + K</b> Suche · <b>F11</b> Vollbild · Pfeiltasten zum Wechseln.</div></article>'+
+    '<article class="wave-settings-card"><div class="wave-settings-card-head"><span class="wave-settings-icon">⬇</span><div><h3>Backup & Daten</h3><p>Deine Sammlung absichern</p></div></div>'+
+    '<button class="btn-secondary wave-settings-backup" onclick="exportWaveBackup()">↧ WAVE-Backup exportieren</button><button class="btn-secondary wave-settings-backup" onclick="openBackupPicker()">↥ Backup importieren</button>'+
+    '<div class="wave-settings-note">Backups enthalten Bibliotheksinfos, Favoriten, Playlists, Wrapped und Lyrics. Die Audiodateien selbst bleiben lokal.</div></article>'+
+    '</div><div class="wave-settings-footer">WAVE MUSIC PLAYER · CONTROL CENTER · Einstellungen werden auf diesem Gerät gespeichert.</div></section>';
   }
   let currentTrackIndex = 0;
   let isPlaying = false;
@@ -1650,34 +1703,39 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
   }
 
 
-  async function enrichTrackMetadata(track) {
-    if (!track || !wavePrefs.autoMetadata || !navigator.onLine || track.artist !== 'Unbekannter Künstler') return false;
-    const query=String(track.title||'').replace(/\.(mp3|wav|m4a|ogg|aac|flac)$/i,'').trim();
-    if(query.length<2 || track._metadataLookup) return false;
+  async function enrichTrackMetadata(track, options={}) {
+    if(!track||!wavePrefs.autoMetadata||!navigator.onLine||track._metadataLookup)return false;
+    const clean=v=>String(v||'').replace(/\.(mp3|wav|m4a|ogg|aac|flac)$/i,'').replace(/[_]+/g,' ').trim();
+    const norm=v=>clean(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/\b(feat|featuring|ft|with)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim();
+    const parsed=getTrackInfoFromFilename(track.fileName||'');
+    const knownArtist=track.artist&&track.artist!=='Unbekannter Künstler'?track.artist:parsed.artist;
+    const wantedTitle=parsed.artist!=='Unbekannter Künstler'&&track.artist==='Unbekannter Künstler'?parsed.title:track.title;
+    const queries=[...new Set([(wantedTitle+' '+knownArtist),(track.title+' '+track.artist),track.title,(knownArtist+' '+wantedTitle)].map(x=>x.trim()).filter(x=>x.length>2))];
     track._metadataLookup=true;
-    try {
-      const response=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(query)+'&entity=song&limit=20&country=de');
-      if(!response.ok) return false;
-      const data=await response.json();
-      const norm=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-      const wanted=norm(query);
-      const similarity=(a,b)=>{if(!a||!b)return 0;if(a===b)return 1;const aa=new Set(a.split(' ')),bb=new Set(b.split(' '));const overlap=[...aa].filter(x=>bb.has(x)).length;return overlap/Math.max(aa.size,bb.size,1);};
-      const best=(data.results||[]).map(item=>({...item,_score:similarity(norm(item.trackName),wanted)})).sort((a,b)=>b._score-a._score)[0];
-      if(!best || best._score<0.72 || !best.artistName) return false;
-      const next={title:best.trackName||track.title,artist:best.artistName||track.artist};
-      syncWrappedTrackIdentity(track,next,track.fileName);
-      track.album=best.collectionName||track.album;
+    try{
+      const candidates=new Map();
+      for(const query of queries){
+        const response=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(query)+'&entity=song&limit=35&country='+(wavePrefs.recognitionRegion||'de'));
+        if(!response.ok)continue;
+        const data=await response.json();
+        for(const item of(data.results||[]))if(item.trackId)candidates.set(item.trackId,item);
+      }
+      const similarity=(left,right)=>{const x=norm(left),y=norm(right);if(!x||!y)return 0;if(x===y)return 1;if(x.includes(y)||y.includes(x))return .88;const xx=new Set(x.split(' ')),yy=new Set(y.split(' '));return [...xx].filter(t=>yy.has(t)).length/Math.max(xx.size,yy.size,1);};
+      const ranked=[...candidates.values()].map(item=>{const titleScore=Math.max(similarity(item.trackName,track.title),similarity(item.trackName,wantedTitle));const artistScore=knownArtist&&knownArtist!=='Unbekannter Künstler'?similarity(item.artistName,knownArtist):.45;const albumScore=similarity(item.collectionName,track.album);return {...item,_titleScore:titleScore,_artistScore:artistScore,_score:titleScore*.66+artistScore*.29+albumScore*.05};}).sort((x,y)=>y._score-x._score);
+      const best=ranked[0],known=knownArtist&&knownArtist!=='Unbekannter Künstler';
+      if(!best||best._titleScore<(known?.62:.70)||best._score<(known?.64:.70))return false;
+      if(track.artist!=='Unbekannter Künstler'&&best._artistScore<.55)return false;
+      const oldKey=artworkKey(track),nextTitle=best.trackName||track.title,nextArtist=best.artistName||track.artist;
+      if(nextTitle!==track.title||nextArtist!==track.artist)syncWrappedTrackIdentity(track,{title:nextTitle,artist:nextArtist},track.fileName);
+      track.title=nextTitle;track.artist=nextArtist;track.album=best.collectionName||track.album||'Unbekanntes Album';
       track.keywords=[track.title.toLowerCase(),track.artist.toLowerCase()];
-      if(best.artworkUrl100 && !track.artwork) track.artwork=best.artworkUrl100.replace(/100x100bb/g,'600x600bb').replace(/100x100/g,'600x600');
-      const db=await openWaveAudioDB();
-      await new Promise((resolve,reject)=>{const tx=db.transaction('audio','readwrite');const store=tx.objectStore('audio');const req=store.get(track.id);req.onsuccess=()=>{if(req.result){req.result.meta={...(req.result.meta||{}),title:track.title,artist:track.artist,album:track.album,keywords:track.keywords,artwork:track.artwork||''};store.put(req.result);}};tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
-      db.close();
-      renderAll();
-      return true;
-    } catch(error) { console.warn('WAVE: Online-Musikerkennung nicht verfügbar.',error); return false; }
-    finally { track._metadataLookup=false; }
+      if(best.artworkUrl100&&(!track.artwork||options.force))track.artwork=best.artworkUrl100.replace(/100x100bb/g,'600x600bb').replace(/100x100/g,'600x600');
+      if(oldKey!==artworkKey(track))delete artworkCache['v2|'+oldKey];
+      if(track.artwork){artworkCache['v2|'+artworkKey(track)]=track.artwork;try{localStorage.setItem('wave_artwork_cache',JSON.stringify(artworkCache));}catch(_){}}
+      await saveTrackMetadata(track);renderAll();return true;
+    }catch(error){console.warn('WAVE: Online-Musikerkennung fehlgeschlagen.',error);return false;}
+    finally{track._metadataLookup=false;}
   }
-
   async function getFileFingerprint(file) {
     try {
       if (window.crypto?.subtle && file.arrayBuffer) {
@@ -2304,12 +2362,13 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
                   <div class="track-info-cell">
                     <div class="mini-cover" style="background:${t.gradient};">${artworkMarkup(t, '')}</div>
                     <div>
-                      <div class="track-title-text">${t.title}</div>
-                      <div style="font-size:12px;color:var(--text-muted);">${t.artist}</div>
+                      <div class="track-title-text">${escapeWrappedText(t.title)}</div>
+                      <div style="font-size:12px;color:var(--text-muted);">${escapeWrappedText(t.artist)}</div>
+                      <small class="wave-file-name">${wavePrefs.showFileNames?escapeWrappedText(t.fileName||""):""}</small>
                     </div>
                   </div>
                 </td>
-                <td style="color:var(--text-muted);">${t.album}</td>
+                <td style="color:var(--text-muted);">${escapeWrappedText(t.album||"")}</td>
                 <td>
                   <span class="status-badge ${t.audioUrl ? 'ready' : ''}">
                     ${t.audioUrl ? 'MP3 bereit' : 'MP3 wählen'}
@@ -2322,6 +2381,8 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
                   </button>
                   <button class="icon-btn track-add-queue" onclick="enqueueTrack('${t.id}', event)" title="In Warteschlange">＋</button>
                   <button class="icon-btn" onclick="openAddModal('${t.id}')" title="Zu Playlist hinzufügen">+</button>
+                  <button class="icon-btn wave-edit-track" onclick="editTrackInfo('${t.id}')" title="Songinformationen bearbeiten">✎</button>
+                  <button class="icon-btn wave-delete-track" onclick="deleteTrack('${t.id}')" title="Song löschen">⌫</button>
                   ${playlistContextId ? `<button class="icon-btn" onclick="removeFromPlaylist('${playlistContextId}', '${t.id}')" title="Aus Playlist entfernen">✕</button>` : ''}
                 </td>
               </tr>
