@@ -1,7 +1,7 @@
 {
   "name": "wave-music-player",
-  "version": "1.0.3",
-  "description": "WAVE - Desktop Music Player mit automatischen Updates",
+  "version": "1.0.4",
+  "description": "WAVE - Desktop Music Player",
   "main": "main.js",
   "author": "WAVE",
   "license": "UNLICENSED",
