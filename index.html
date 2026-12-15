@@ -1024,6 +1024,10 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
         <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10h-2a8 8 0 1 1-8-8V2zm1 3v7l5 3 1-1.7-4-2.3V5h-2z"/></svg>
         <span>WAVE Wrapped</span>
       </button>
+      <button class="nav-btn" data-view="settings" onclick="switchView('settings')">
+        <svg viewBox="0 0 24 24"><path d="M19.14 12.94a7.5 7.5 0 0 0 .05-1 7.5 7.5 0 0 0-.05-1l2.03-1.58-2-3.46-2.39.96a7.2 7.2 0 0 0-1.73-1L14.69 3h-4l-.36 2.86a7.2 7.2 0 0 0-1.73 1l-2.39-.96-2 3.46 2.03 1.58a7.5 7.5 0 0 0-.05 1 7.5 7.5 0 0 0 .05 1l-2.03 1.58 2 3.46 2.39-.96a7.2 7.2 0 0 0 1.73 1L10.69 21h4l.36-2.86a7.2 7.2 0 0 0 1.73-1l2.39.96 2-3.46zM12.69 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+        <span>Einstellungen</span>
+      </button>
     </div>
 
     <div class="nav-section">
@@ -1307,7 +1311,8 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
     if (artworkCache[key]) {
       track.artwork = artworkCache[key];
       await saveTrackArtwork(track);
-      renderAll();
+      applyWavePrefs();
+  renderAll();
       return true;
     }
     if (!track.title || !track.artist || track.artist === 'Unbekannter Künstler') return false;
@@ -1360,6 +1365,33 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
     }
   }
 
+  const wavePrefs = (() => {
+    try { return { language: 'de', accent: '#1db954', theme: 'dark', ...JSON.parse(localStorage.getItem('wave_preferences') || '{}') }; }
+    catch (_) { return { language: 'de', accent: '#1db954', theme: 'dark' }; }
+  })();
+  const waveText = {
+    de: {menu:'Menü',home:'Startseite',search:'Suche',library:'Deine Bibliothek',favorites:'Favoriten',queue:'Warteschlange',history:'Zuletzt gehört',wrapped:'WAVE Wrapped',settings:'Einstellungen',settingsTitle:'Einstellungen',settingsSubtitle:'Passe WAVE an deinen Geschmack an.',language:'Sprache',languageHelp:'Wähle die Sprache der Oberfläche.',german:'Deutsch',english:'Englisch',appearance:'Darstellung',accent:'Akzentfarbe',theme:'Design',dark:'Dunkel',amoled:'AMOLED Schwarz',saved:'Einstellungen gespeichert.',homeSongs:'Deine Songs',allTracks:'Alle Titel'},
+    en: {menu:'Menu',home:'Home',search:'Search',library:'Your Library',favorites:'Favorites',queue:'Queue',history:'Recently Played',wrapped:'WAVE Wrapped',settings:'Settings',settingsTitle:'Settings',settingsSubtitle:'Make WAVE feel like yours.',language:'Language',languageHelp:'Choose the interface language.',german:'German',english:'English',appearance:'Appearance',accent:'Accent color',theme:'Theme',dark:'Dark',amoled:'AMOLED Black',saved:'Settings saved.',homeSongs:'Your songs',allTracks:'All tracks'}
+  };
+  function wt(key) { return (waveText[wavePrefs.language] || waveText.de)[key] || key; }
+  function applyWavePrefs() {
+    const root=document.documentElement;
+    root.style.setProperty('--green',wavePrefs.accent||'#1db954');
+    root.style.setProperty('--green-glow',(wavePrefs.accent||'#1db954')+'59');
+    const amoled=wavePrefs.theme==='amoled';
+    root.style.setProperty('--bg-main',amoled?'#000000':'#09090b');
+    root.style.setProperty('--bg-sidebar',amoled?'#000000':'#040406');
+    root.style.setProperty('--bg-card',amoled?'#090909':'#121216');
+    root.style.setProperty('--bg-card-hover',amoled?'#151515':'#1c1c22');
+    root.style.setProperty('--bg-player',amoled?'rgba(0,0,0,.96)':'rgba(14,14,18,.92)');
+    document.documentElement.lang=wavePrefs.language==='en'?'en':'de';
+    document.querySelectorAll('.nav-btn[data-view]').forEach(button=>{const span=button.querySelector('span');if(span)span.textContent=wt(button.dataset.view);});
+    const menu=document.querySelector('.nav-section .nav-label'); if(menu) menu.childNodes[0].textContent=wt('menu');
+  }
+  function setWavePreference(key,value) { wavePrefs[key]=value; localStorage.setItem('wave_preferences',JSON.stringify(wavePrefs)); applyWavePrefs(); if(currentView==='settings')renderView(); showToast(wt('saved')); }
+  function renderSettingsView(container) {
+    container.innerHTML = '<section class="queue-panel" style="max-width:900px"><div class="queue-head"><div><span class="wave-v3-tag">WAVE PERSONAL</span><h2 style="margin-top:12px">'+wt('settingsTitle')+'</h2><p style="color:#9ba8b7;font-size:13px;margin-top:5px">'+wt('settingsSubtitle')+'</p></div></div><div class="history-grid" style="margin-top:18px"><div class="history-card"><span>'+wt('language')+'</span><strong>'+wt('languageHelp')+'</strong><select aria-label="'+wt('language')+'" onchange="setWavePreference(\'language\',this.value)" style="margin-top:12px;background:#171b22;color:#fff;border:1px solid #ffffff25;border-radius:10px;padding:11px;width:100%"><option value="de" '+(wavePrefs.language==='de'?'selected':'')+'>'+wt('german')+'</option><option value="en" '+(wavePrefs.language==='en'?'selected':'')+'>'+wt('english')+'</option></select></div><div class="history-card"><span>'+wt('appearance')+'</span><strong>'+wt('theme')+'</strong><select aria-label="'+wt('theme')+'" onchange="setWavePreference(\'theme\',this.value)" style="margin-top:12px;background:#171b22;color:#fff;border:1px solid #ffffff25;border-radius:10px;padding:11px;width:100%"><option value="dark" '+(wavePrefs.theme==='dark'?'selected':'')+'>'+wt('dark')+'</option><option value="amoled" '+(wavePrefs.theme==='amoled'?'selected':'')+'>'+wt('amoled')+'</option></select><label style="display:block;margin-top:18px;color:#a1a1aa;font-size:12px">'+wt('accent')+'</label><input aria-label="'+wt('accent')+'" type="color" value="'+wavePrefs.accent+'" onchange="setWavePreference(\'accent\',this.value)" style="width:100%;height:42px;margin-top:8px;background:#171b22;border:1px solid #ffffff25;border-radius:10px;padding:5px;cursor:pointer"></div></div></section>';
+  }
   let currentTrackIndex = 0;
   let isPlaying = false;
   let isShuffle = false;
@@ -2467,7 +2499,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
     const loadedCount = tracks.filter(t => t.audioUrl).length;
 
     if (currentView === 'home') {
-      heading.textContent = 'Startseite';
+      heading.textContent = wt('home');
       const filtered = getFilteredTracks(tracks);
       container.innerHTML = `
         <div class="hero-banner">
@@ -2489,7 +2521,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
         <div class="wave-shortcuts"><button onclick="switchView('wrapped')">✨ Wrapped ansehen</button><button onclick="openMp3Picker()">＋ Musik importieren</button><button onclick="switchView('favorites')">♥ Favoriten öffnen</button><span style="color:#718091;font-size:11px;margin-left:auto">Shortcuts: <kbd>Space</kbd> Play/Pause · <kbd>←</kbd>/<kbd>→</kbd> Titel · <kbd>F11</kbd> Vollbild · <kbd>Ctrl+O</kbd> Import</span></div>
 
         <div class="section-header">
-          <h3>Deine Songs</h3>
+          <h3>${wt('homeSongs')}</h3>
         </div>
         <div class="cards-grid">
           ${filtered.map(t => {
@@ -2515,7 +2547,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
         </div>
 
         <div class="section-header">
-          <h3>Alle Titel</h3>
+          <h3>${wt('allTracks')}</h3>
         </div>
         ${renderTrackTable(filtered)}
       `;
@@ -2540,6 +2572,9 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
     } else if (currentView === 'wrapped') {
       heading.textContent = 'Dein WAVE Wrapped'; setTimeout(afterWrappedRender, 0);
       renderWrappedExperience(container);
+    } else if (currentView === 'settings') {
+      heading.textContent = wt('settings');
+      renderSettingsView(container);
     } else if (currentView === 'playlist') {
       const pl = playlists.find(p => p.id === activePlaylistId);
       if (!pl) return switchView('home');
