@@ -1,0 +1,18 @@
+{
+  "name": "wave-music-player-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android wrapper and build setup for WAVE Music Player",
+  "scripts": {
+    "copy-web": "node scripts/copy-web.js",
+    "sync": "npm run copy-web && cap sync android",
+    "build:apk": "npm run sync && cd android && gradlew.bat assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}
