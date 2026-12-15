@@ -1490,7 +1490,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
     if(currentTrackIndex>index)currentTrackIndex--;else if(currentTrackIndex>=tracks.length)currentTrackIndex=Math.max(0,tracks.length-1);
     favorites=favorites.filter(x=>x!==id);localStorage.setItem('wave_favorites',JSON.stringify(favorites));
     playlists.forEach(pl=>pl.trackIds=pl.trackIds.filter(x=>x!==id));localStorage.setItem('wave_playlists',JSON.stringify(playlists));
-    playQueue=playQueue.filter(x=>x!==id);
+    playQueue=playQueue.filter(x=>x!==id);persistPlayQueue();
     playHistory=playHistory.filter(x=>x.id!==id);localStorage.setItem('wave_play_history',JSON.stringify(playHistory));
     delete lyricsByTrack[id];delete lyricsByTrack[getLyricsKey(track)];saveLyricsStore();
     try{const db=await openWaveAudioDB();await new Promise((resolve,reject)=>{const tx=db.transaction('audio','readwrite');tx.objectStore('audio').delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();}catch(e){console.warn('WAVE delete audio record',e);}
@@ -1529,13 +1529,16 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
   let currentTrackIndex = 0;
   let isPlaying = false;
   let isShuffle = false;
-  let isRepeat = false;
+  let repeatMode = Math.max(0, Math.min(2, Number(localStorage.getItem('wave_repeat_mode') || 0)));
+  let isRepeat = repeatMode === 2;
   let currentView = 'home';
   let activePlaylistId = null;
   let searchQuery = '';
   let sortMode = 'default';
   let trackToAddToPlaylist = null;
   let playQueue = [];
+  try { const savedQueue = JSON.parse(localStorage.getItem('wave_play_queue') || '[]'); playQueue = Array.isArray(savedQueue) ? savedQueue.filter(id => typeof id === 'string') : []; } catch (_) { playQueue = []; }
+  function persistPlayQueue() { try { localStorage.setItem('wave_play_queue', JSON.stringify(playQueue)); } catch (_) { showToast('Warteschlange konnte nicht gespeichert werden.'); } }
   let playHistory = JSON.parse(localStorage.getItem('wave_play_history') || '[]');
   playHistory = Array.isArray(playHistory) ? playHistory : [];
 
@@ -1648,12 +1651,20 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
   audio.addEventListener('pause', () => { accountListeningTime(); isPlaying = false; updatePlayerUI(); });
 
   audio.addEventListener('ended', () => {
-    if (isRepeat) {
+    if (repeatMode === 2) {
       audio.currentTime = 0;
-      audio.play();
-    } else {
+      audio.play().catch(() => showToast('Song konnte nicht erneut gestartet werden.'));
+    } else if (playQueue.length || repeatMode === 1 || isShuffle || currentTrackIndex < tracks.length - 1) {
       nextTrack();
+    } else {
+      isPlaying = false;
+      updatePlayerUI();
+      showToast('Wiedergabe beendet. Aktiviere „Wiederholen“, um weiterzuhören.');
     }
+  });
+
+  audio.addEventListener('error', () => {
+    if (audio.error) showToast('Diese Audiodatei konnte nicht abgespielt werden. Bitte lade die MP3 erneut.');
   });
 
   // Öffnet den Dateidialog direkt aus dem Benutzer-Klick heraus.
@@ -1991,6 +2002,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
     if (!tracks.length) return;
     if (playQueue.length) {
       const queuedId = playQueue.shift();
+      persistPlayQueue();
       renderQueueIfVisible();
       playTrackById(queuedId);
       return;
@@ -2035,10 +2047,21 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
   }
 
   function toggleRepeat() {
-    isRepeat = !isRepeat;
-    document.getElementById('repeatBtn').classList.toggle('active', isRepeat);
-    showToast(isRepeat ? 'Wiederholung aktiviert' : 'Wiederholung deaktiviert');
+    repeatMode = (repeatMode + 1) % 3;
+    isRepeat = repeatMode === 2;
+    localStorage.setItem('wave_repeat_mode', String(repeatMode));
+    const button = document.getElementById('repeatBtn');
+    button.classList.toggle('active', repeatMode !== 0);
+    button.title = repeatMode === 0 ? 'Wiederholen: Aus' : repeatMode === 1 ? 'Wiederholen: Gesamte Warteschlange' : 'Wiederholen: Einzelner Song';
+    showToast(repeatMode === 0 ? 'Wiederholung ausgeschaltet' : repeatMode === 1 ? 'Wiederholung der Warteschlange aktiviert' : 'Einzelnen Song wiederholen aktiviert');
   }
+  function syncRepeatButton() {
+    const button = document.getElementById('repeatBtn');
+    if (!button) return;
+    button.classList.toggle('active', repeatMode !== 0);
+    button.title = repeatMode === 0 ? 'Wiederholen: Aus' : repeatMode === 1 ? 'Wiederholen: Gesamte Warteschlange' : 'Wiederholen: Einzelner Song';
+  }
+  syncRepeatButton();
 
   function toggleLike(id, e) {
     if (e) e.stopPropagation();
@@ -2814,21 +2837,22 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
     if (event) event.stopPropagation();
     if (!tracks.some(t=>t.id===id)) return;
     playQueue.push(id);
+    persistPlayQueue();
     showToast(`Zur Warteschlange hinzugefügt · ${playQueue.length} Titel warten`);
     renderQueueIfVisible();
   }
   function playNextInQueue(id,event) {
     if(event) event.stopPropagation();
     if(!tracks.some(t=>t.id===id)) return;
-    playQueue.unshift(id); showToast('Wird als Nächstes abgespielt'); renderQueueIfVisible();
+    playQueue.unshift(id); persistPlayQueue(); showToast('Wird als Nächstes abgespielt'); renderQueueIfVisible();
   }
-  function removeQueueItem(index) { playQueue.splice(index,1); renderQueueIfVisible(); }
-  function moveQueueItem(index,delta) { const to=index+delta; if(to<0||to>=playQueue.length)return; const [item]=playQueue.splice(index,1); playQueue.splice(to,0,item); renderQueueIfVisible(); }
-  function clearQueue() { playQueue=[]; renderQueueIfVisible(); showToast('Warteschlange geleert'); }
+  function removeQueueItem(index) { playQueue.splice(index,1); persistPlayQueue(); renderQueueIfVisible(); }
+  function moveQueueItem(index,delta) { const to=index+delta; if(to<0||to>=playQueue.length)return; const [item]=playQueue.splice(index,1); playQueue.splice(to,0,item); persistPlayQueue(); renderQueueIfVisible(); }
+  function clearQueue() { playQueue=[]; persistPlayQueue(); renderQueueIfVisible(); showToast('Warteschlange geleert'); }
   function renderQueueIfVisible(){ if(currentView==='queue') renderView(); }
   function renderQueueView(){
     const rows=playQueue.map((id,i)=>{const t=tracks.find(x=>x.id===id);if(!t)return '';return `<div class="queue-item"><div class="queue-index">${i+1}</div><div class="queue-track"><b>${escapeWrappedText(t.title)}</b><small>${escapeWrappedText(t.artist)}</small></div><div class="queue-actions"><button class="v3-action move-btn" onclick="moveQueueItem(${i},-1)" title="Nach oben">↑</button><button class="v3-action move-btn" onclick="moveQueueItem(${i},1)" title="Nach unten">↓</button><button class="v3-action" onclick="playNextInQueue('${t.id}',event)" title="Als Nächstes">▶</button><button class="v3-action" onclick="removeQueueItem(${i})" title="Entfernen">×</button></div></div>`}).join('');
-    return `<section class="queue-panel"><div class="queue-head"><div><span class="wave-v3-tag">▶ PLAY NEXT</span><h2 style="margin-top:12px">${playQueue.length} ${playQueue.length===1?'Song':'Songs'} in der Warteschlange</h2><p style="color:#9ba8b7;font-size:13px;margin-top:5px">Die Titel werden nach dem aktuellen Song abgespielt.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="v3-action" onclick="switchView('library')">＋ Songs finden</button><button class="v3-action" onclick="clearQueue()" ${playQueue.length?'':'disabled'}>Leeren</button></div></div>${rows?`<div class="queue-list">${rows}</div>`:'<div class="queue-empty"><div style="font-size:34px;margin-bottom:10px">♫</div><b>Deine Warteschlange ist noch leer</b><p style="margin-top:7px">Füge Songs über das ＋ in deiner Songliste hinzu.</p></div>'}</section><div class="history-grid"><div class="history-card"><span>AKTUELLER TITEL</span><strong>${escapeWrappedText(tracks[currentTrackIndex]?.title||'Noch nichts läuft')}</strong><span>${escapeWrappedText(tracks[currentTrackIndex]?.artist||'Wähle einen Song')}</span></div><div class="history-card"><span>WIEDERGABEMODUS</span><strong>${isShuffle?'Zufall':'Reihenfolge'}</strong><span>${isRepeat?'Wiederholung aktiv':'Wiederholung aus'}</span></div></div>`;
+    return `<section class="queue-panel"><div class="queue-head"><div><span class="wave-v3-tag">▶ PLAY NEXT</span><h2 style="margin-top:12px">${playQueue.length} ${playQueue.length===1?'Song':'Songs'} in der Warteschlange</h2><p style="color:#9ba8b7;font-size:13px;margin-top:5px">Die Titel werden nach dem aktuellen Song abgespielt.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="v3-action" onclick="switchView('library')">＋ Songs finden</button><button class="v3-action" onclick="clearQueue()" ${playQueue.length?'':'disabled'}>Leeren</button></div></div>${rows?`<div class="queue-list">${rows}</div>`:'<div class="queue-empty"><div style="font-size:34px;margin-bottom:10px">♫</div><b>Deine Warteschlange ist noch leer</b><p style="margin-top:7px">Füge Songs über das ＋ in deiner Songliste hinzu.</p></div>'}</section><div class="history-grid"><div class="history-card"><span>AKTUELLER TITEL</span><strong>${escapeWrappedText(tracks[currentTrackIndex]?.title||'Noch nichts läuft')}</strong><span>${escapeWrappedText(tracks[currentTrackIndex]?.artist||'Wähle einen Song')}</span></div><div class="history-card"><span>WIEDERGABEMODUS</span><strong>${isShuffle?'Zufall':'Reihenfolge'}</strong><span>${repeatMode===2?'Einzelnen Song wiederholen':repeatMode===1?'Warteschlange wiederholen':'Wiederholung aus'}</span></div></div>`;
   }
   function renderHistoryView(){
     const rows=playHistory.map((h,i)=>{const t=tracks.find(x=>x.id===h.id);return `<div class="queue-item"><div class="queue-index">${i+1}</div><div class="queue-track"><b>${escapeWrappedText(h.title||t?.title||'Unbekannter Song')}</b><small>${escapeWrappedText(h.artist||t?.artist||'Unbekannter Artist')} · ${new Date(h.at).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})}</small></div><div class="queue-actions">${t?`<button class="v3-action" onclick="playTrackById('${t.id}')">▶</button><button class="v3-action" onclick="enqueueTrack('${t.id}',event)">＋</button>`:''}</div></div>`}).join('');
