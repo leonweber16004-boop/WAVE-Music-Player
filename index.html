@@ -2134,7 +2134,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
   function nextTrack(manual) {
     if (manual) { wrappedStats.skips = (wrappedStats.skips || 0) + 1; saveWrappedStats(); }
     if (!tracks.length) return;
-    if (djModeEnabled) { startDjTransition(Boolean(manual)); return; }
+    if (djModeEnabled) { if (isPlaying) startDjTransition(Boolean(manual)); else { const smartNext=getNextDjTrack(); if(smartNext) playTrackById(smartNext.id); } return; }
     if (playQueue.length) {
       const queuedId = playQueue.shift();
       persistPlayQueue();
@@ -3209,7 +3209,9 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
         djIncomingAudio.addEventListener('error',()=>{clearTimeout(timer);reject(new Error('Audiodatei nicht lesbar.'));},{once:true});
         djIncomingAudio.load();if(djIncomingAudio.readyState>=3)ready();
       });
-      await djIncomingAudio.play();recordPlay(next);showToast('Beatmatch-Crossfade zu „'+next.title+'“');
+      await djIncomingAudio.play();
+      const crossfader=document.getElementById('djCrossfader');if(crossfader)crossfader.disabled=false;
+      showToast('Beatmatch-Crossfade zu „'+next.title+'“');
       const started=performance.now();
       await new Promise(resolve=>{
         const frame=now=>{const p=Math.min(1,(now-started)/fadeMs);if(!djCrossfadeOverride)djApplyCrossfade(p,base);if(p<1)requestAnimationFrame(frame);else resolve();};
@@ -3226,7 +3228,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
       audio.currentTime=Math.min(position,Math.max(0,audio.duration-0.2));audio.playbackRate=rate;
       if('preservesPitch'in audio)audio.preservesPitch=true;if('webkitPreservesPitch'in audio)audio.webkitPreservesPitch=true;
       if(vocalAudioContext?.state==='suspended')await vocalAudioContext.resume();
-      await audio.play();currentTrackIndex=nextIndex;djIncomingAudio.volume=base;
+      await audio.play();currentTrackIndex=nextIndex;recordPlay(next);djIncomingAudio.volume=base;
       await new Promise(resolve=>{
         const startedAt=performance.now(),duration=260;
         const frame=now=>{const p=Math.min(1,(now-startedAt)/duration);audio.volume=base*p;djIncomingAudio.volume=base*(1-p);if(p<1)requestAnimationFrame(frame);else resolve();};
@@ -3234,10 +3236,13 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
       });
       djIncomingAudio.pause();djIncomingAudio.removeAttribute('src');djIncomingAudio.load();
       audio.volume=base;djCrossfadeValue=0;djCrossfadeOverride=false;djActiveNextTrack=null;isPlaying=true;
+      const finishedSlider=document.getElementById('djCrossfader');if(finishedSlider)finishedSlider.disabled=true;
       saveDjState();updatePlayerUI();renderView();
     } catch(error) {
       console.warn('WAVE DJ crossfade failed:',error);djIncomingAudio.pause();djIncomingAudio.removeAttribute('src');djIncomingAudio.load();
       audio.volume=base;djIncomingAudio.volume=0;djCrossfadeOverride=false;djActiveNextTrack=null;
+      const failedSlider=document.getElementById('djCrossfader');if(failedSlider)failedSlider.disabled=true;
+      if(audio.paused&&audio.src)audio.play().then(()=>{isPlaying=true;updatePlayerUI();}).catch(()=>{});
       showToast('Crossfade nicht möglich: '+(error.message||'Audio konnte nicht geladen werden.'));
     } finally {djTransitioning=false;if(currentView==='dj')renderView();}
   }
