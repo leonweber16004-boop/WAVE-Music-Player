@@ -2171,8 +2171,10 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
   }
 
   function setVolume(val) {
-    audio.volume = Math.max(0,Math.min(1,parseFloat(val)||0));
-    localStorage.setItem('wave_volume',String(audio.volume));
+    const volume = Math.max(0,Math.min(1,parseFloat(val)||0));
+    localStorage.setItem('wave_volume',String(volume));
+    if (djTransitioning) djApplyCrossfade(djCrossfadeValue, volume);
+    else audio.volume = volume;
   }
 
   // Gentle automatic gain control + peak compression keeps tracks at a more even perceived level.
@@ -3201,7 +3203,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
       if(bpmA&&bpmB)djIncomingAudio.playbackRate=Math.max(0.90,Math.min(1.10,bpmA/bpmB));
       if('preservesPitch'in djIncomingAudio)djIncomingAudio.preservesPitch=true;
       if('webkitPreservesPitch'in djIncomingAudio)djIncomingAudio.webkitPreservesPitch=true;
-      djIncomingAudio.currentTime=0;djIncomingAudio.volume=0;
+      djIncomingAudio.volume=0;
       await new Promise((resolve,reject)=>{
         const timer=setTimeout(()=>reject(new Error('Der nächste Song konnte nicht geladen werden.')),12000);
         const ready=()=>{clearTimeout(timer);djIncomingAudio.removeEventListener('canplay',ready);resolve();};
@@ -3220,11 +3222,11 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
       const position=djIncomingAudio.currentTime,rate=djIncomingAudio.playbackRate,nextIndex=tracks.findIndex(t=>t.id===next.id);
       if(nextIndex<0)throw new Error('Der nächste Song ist nicht mehr in der Bibliothek.');
       currentTrackIndex=nextIndex;
-      audio.pause();audio.volume=0;audio.src=next.audioUrl;audio.load();
+      audio.pause();audio.volume=0;audio.src=next.audioUrl;
       await new Promise((resolve,reject)=>{
         const timer=setTimeout(()=>reject(new Error('Deck-Wechsel hat zu lange gedauert.')),8000);
         const ready=()=>{clearTimeout(timer);audio.removeEventListener('loadedmetadata',ready);resolve();};
-        audio.addEventListener('loadedmetadata',ready,{once:true});if(audio.readyState>=1)ready();
+        audio.addEventListener('loadedmetadata',ready,{once:true});audio.load();if(audio.readyState>=1)ready();
       });
       audio.currentTime=Math.min(position,Math.max(0,audio.duration-0.2));audio.playbackRate=rate;
       if('preservesPitch'in audio)audio.preservesPitch=true;if('webkitPreservesPitch'in audio)audio.webkitPreservesPitch=true;
