@@ -1,5 +1,13 @@
 # WAVE Changelog
 
+## 1.3.0 – Playback & Queue Update
+- The play queue is now saved locally and restored after restarting WAVE.
+- Added three repeat modes: off, repeat queue and repeat one.
+- Playback now stops at the end of the library when repeat is disabled.
+- Added clearer feedback when an audio file cannot be played.
+- Queue changes are saved immediately, and deleted songs are removed from the saved queue.
+- Preserved the existing local music database, audio files, Wrapped statistics and preferences.
+
 ## 1.2.0 – Library & Control Update
 - Added song deletion directly from the library, including removal of its local audio record.
 - Added editing for title, artist and album.
