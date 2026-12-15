@@ -1,5 +1,14 @@
 # WAVE Changelog
 
+## 1.3.1 – Karaoke Update
+- Replaced the Live Lyrics presentation with a dedicated Karaoke Studio.
+- Added playback speed control (75%–125%) with pitch preservation where supported.
+- Added experimental center-channel vocal reduction; results depend on the audio mix and may also reduce centered instruments.
+- Added automatic synchronized lyrics lookup through LRCLIB, with exact matching and a conservative search fallback.
+- Lyrics remain saved locally per track; manual .lrc import and backups are still supported.
+- Improved lyric-line transition animation and fixed the home-page card play button.
+- Preserved the existing local music library, audio files, Wrapped statistics and preferences.
+
 ## 1.3.0 – Playback & Queue Update
 - The play queue is now saved locally and restored after restarting WAVE.
 - Added three repeat modes: off, repeat queue and repeat one.
