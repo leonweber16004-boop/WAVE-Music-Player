@@ -2601,7 +2601,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
       if (!response.ok) throw new Error('Katalog nicht erreichbar (' + response.status + ')');
       const data = await response.json();
       freeMusicResults = (data.response?.docs || []).filter(item =>
-        item.identifier && freeMusicLicensePattern.test(String(item.licenseurl || ''))
+        item.identifier && isCC0License(item.licenseurl)
       );
       freeMusicMessage = freeMusicResults.length
         ? 'Nur Treffer mit ausgewiesener CC0-Freigabe. Bitte Lizenzangabe auf der Quellseite vor einer Weiterverwendung prüfen.'
@@ -2624,7 +2624,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
       if (!response.ok) throw new Error('Song-Metadaten nicht erreichbar');
       const metadata = await response.json();
       const license = String(metadata.metadata?.licenseurl || item.licenseurl || '');
-      if (!freeMusicLicensePattern.test(license)) throw new Error('Für diesen Titel konnte keine CC0-Freigabe bestätigt werden.');
+      if (!isCC0License(license)) throw new Error('Für diesen Titel konnte keine CC0-Freigabe bestätigt werden.');
       const candidates = (metadata.files || []).filter(file =>
         file.source === 'original' && /\\.(mp3|ogg|wav|flac|m4a)$/i.test(file.name || '') &&
         !/_(meta|files)\\./i.test(file.name || '') && Number(file.size || 0) < 150000000
@@ -2676,7 +2676,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
       '<button class="v3-action" type="button" onclick="searchFreeMusic(freeMusicQuery)">↻ Neu laden</button></div>' +
       '<form onsubmit="event.preventDefault();searchFreeMusic(document.getElementById(\\'freeMusicSearch\\').value)" style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0">' +
       '<input id="freeMusicSearch" value="' + escapeWrappedText(freeMusicQuery) + '" placeholder="Musik suchen …" style="flex:1;min-width:180px;padding:12px 15px;border-radius:999px;border:1px solid #ffffff25;background:#0d141d;color:#fff">' +
-      '<button class="btn-primary" type="submit">Suchen</button></form>' +
+      '<button class="btn-primary" type="button" onclick="searchFreeMusic(document.getElementById(\\\\'freeMusicSearch\\\\').value)">Suchen</button></div>' +
       '<p style="color:#9ba8b7;font-size:12px;line-height:1.5">' + escapeWrappedText(freeMusicMessage || 'Durchsuche den Internet-Archive-Katalog nach CC0-Musik.') + '</p></section>' +
       (freeMusicLoading ? '<div class="queue-empty">Freie Musik wird gesucht …</div>' : cards ? '<div class="cards-grid">' + cards + '</div>' : '<div class="queue-empty">Noch keine Titel geladen. Suche nach Musik oder lade den Katalog neu.</div>');
   }
@@ -3333,6 +3333,8 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
 
   // Delegated click handling avoids fragile inline event references in dynamically rendered home cards.
   document.addEventListener('click', event => {
+    const freeTarget = event.target.closest('[data-free-music]');
+    if (freeTarget) { event.preventDefault(); event.stopPropagation(); playFreeMusic(freeTarget.getAttribute('data-free-music')); return; }
     const playTarget = event.target.closest('[data-wave-play]');
     if (!playTarget) return;
     event.preventDefault();
