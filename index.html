@@ -2080,6 +2080,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
       recordPlay(track);
     }
     ensureVocalProcessing();
+    if (loudnessGainNode && vocalAudioContext) loudnessGainNode.gain.setTargetAtTime(1, vocalAudioContext.currentTime, 0.12);
     if (vocalAudioContext && vocalAudioContext.state === 'suspended') vocalAudioContext.resume().catch(() => {});
     if (vocalReductionValue > 0) setVocalReduction(vocalReductionValue);
     audio.play().then(() => {
