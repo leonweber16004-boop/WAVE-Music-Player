@@ -50,6 +50,10 @@
       "createStartMenuShortcut": true,
       "deleteAppDataOnUninstall": false,
       "artifactName": "WAVE-Setup-${version}.${ext}"
+    },
+    "releaseInfo": {
+      "releaseName": "WAVE ${version}",
+      "releaseNotes": "## WAVE 1.0.5 – Update-Center\n\n- Eigenes Update-Fenster direkt in WAVE.\n- Live-Downloadfortschritt mit Prozentanzeige, Downloadmenge und Geschwindigkeit.\n- Versionshinweise werden im Update-Fenster angezeigt.\n- Installation erst nach abgeschlossenem Download und mit ausdrücklicher Bestätigung.\n- Lokale Musikbibliothek und Wrapped-Daten bleiben im bestehenden Benutzerprofil erhalten."
     }
   }
 }
