@@ -2061,6 +2061,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
     } else if (audio.paused) {
       recordPlay(track);
     }
+    if (vocalReductionValue > 0) setVocalReduction(vocalReductionValue);
     audio.play().then(() => {
       isPlaying = true;
       updatePlayerUI();
@@ -2321,6 +2322,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
     renderLiveLyrics();
     const track = tracks[currentTrackIndex];
     if (track && !getTrackLyrics(track).length) autoFetchLyricsForCurrentTrack(false);
+    if (audio.src && vocalReductionValue > 0) setVocalReduction(vocalReductionValue);
   }
 
   function closeLyrics() {
