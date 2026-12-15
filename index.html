@@ -3319,7 +3319,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
     const choices = document.getElementById('playlistChoices');
     choices.innerHTML = playlists.map(pl => `
       <button class="btn-secondary" style="text-align:left;" onclick="addTrackToPlaylist('${pl.id}')">
-        + ${pl.name} (${pl.trackIds.length} Songs)
+        + ${escapeWrappedText(pl.name)} (${pl.trackIds.length} Songs)
       </button>
     `).join('');
     document.getElementById('addToPlaylistModal').classList.add('open');
