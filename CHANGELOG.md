@@ -1,5 +1,14 @@
 # WAVE Changelog
 
+## 1.4.1 – DJ Studio Crossfade Upgrade
+- Replaced sequential fade-out/fade-in with a true two-deck overlapping crossfade.
+- Added equal-power crossfade curves for smoother perceived loudness during transitions.
+- Added beat-aware transition timing using estimated bar positions.
+- Added pitch-preserving tempo matching, limited to a conservative adjustment range.
+- Rebuilt the DJ Studio interface with dual virtual decks, waveform displays, BPM metrics, a mixer and a redesigned setlist.
+- Added manual crossfader override during automatic transitions.
+- Preserved the existing IndexedDB audio library, Electron user data path, Wrapped statistics and local settings.
+
 ## 1.4.0 – MEGA DJ UPDATE
 - Added AI DJ Studio with offline BPM and energy analysis for locally imported songs.
 - Added Smart DJ set generation that orders tracks by tempo, energy and metadata similarity.
