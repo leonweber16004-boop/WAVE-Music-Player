@@ -1473,7 +1473,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
   }
   async function deleteTrack(id) {
     const track=tracks.find(t=>t.id===id);if(!track)return;
-    if(wavePrefs.confirmDelete&&!confirm('„'+track.title+'“ wirklich aus deiner WAVE-Bibliothek löschen?\\n\\nDie lokal gespeicherte Audiodatei wird ebenfalls entfernt. Deine allgemeinen Wrapped-Gesamtstatistiken bleiben erhalten.'))return;
+    if(wavePrefs.confirmDelete&&!confirm('„'+track.title+'“ wirklich aus deiner WAVE-Bibliothek löschen?\n\nDie lokal gespeicherte Audiodatei wird ebenfalls entfernt. Deine allgemeinen Wrapped-Gesamtstatistiken bleiben erhalten.'))return;
     const index=tracks.indexOf(track);
     if(index===currentTrackIndex){audio.pause();audio.removeAttribute('src');audio.load();isPlaying=false;currentPlaySession=null;}
     if(track.audioUrl&&track.audioUrl.startsWith('blob:'))URL.revokeObjectURL(track.audioUrl);
