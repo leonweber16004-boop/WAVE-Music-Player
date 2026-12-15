@@ -1045,6 +1045,10 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
 .wave-edit-track{color:#7dd3fc!important}.wave-delete-track{color:#fb7185!important}.wave-edit-track:hover{background:#0ea5e922!important}.wave-delete-track:hover{background:#ef444422!important}.wave-file-name{display:block;color:#697586;font-size:10px;margin-top:3px}.wave-settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wave-settings-card{border:1px solid color-mix(in srgb,var(--green) 12%,#ffffff12)}.wave-color-swatches{gap:12px}.wave-color-swatch{width:30px;height:30px}.wave-no-blur .player-bar{backdrop-filter:none!important;background:var(--bg-player)!important}html[data-wave-font="small"] body{font-size:13px}html[data-wave-font="large"] body{font-size:16px}html[data-wave-font="large"] .track-row td{font-size:16px}html[data-wave-font="small"] .track-row td{font-size:12px}.track-table td:last-child{white-space:nowrap;min-width:145px}.track-table .icon-btn{width:30px;height:30px;font-size:15px}.wave-settings-card .wave-setting-toggle{border-top:1px solid #ffffff10}.wave-settings-card .wave-setting-field select{cursor:pointer}
 @media(max-width:900px){.wave-settings-grid{grid-template-columns:1fr}.track-table{min-width:740px}.main-view{overflow-x:auto}}
 
+
+/* WAVE MEGA UPDATE — AI DJ Studio */
+.dj-hero{padding:30px;border:1px solid #8b5cf655;border-radius:24px;background:radial-gradient(circle at 85% 20%,#1db95433,transparent 30%),linear-gradient(125deg,#171329,#10151d 65%,#10231d);margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}.dj-kicker{font-size:11px;font-weight:800;letter-spacing:2px;color:#b9a2ff;text-transform:uppercase}.dj-hero h2{font-size:clamp(25px,3vw,38px);margin:9px 0}.dj-hero p{color:#aeb8c7;max-width:620px;line-height:1.6;font-size:14px}.dj-live{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#ffffff0d;border:1px solid #ffffff16;font-size:12px;color:#cbd5e1}.dj-live:before{content:'';width:8px;height:8px;border-radius:50%;background:#64748b}.dj-live.active:before{background:#1db954;box-shadow:0 0 12px #1db954}.dj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}.dj-card{background:linear-gradient(145deg,#171a22,#101218);border:1px solid #ffffff12;border-radius:17px;padding:18px;min-width:0}.dj-card span{display:block;color:#8f9bad;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}.dj-card strong{display:block;font-size:25px;margin:8px 0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dj-card small{color:#a1a1aa;font-size:12px}.dj-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}.dj-control{background:#151922;border:1px solid #ffffff16;border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;color:#e5e7eb}.dj-control input{accent-color:#8b5cf6}.dj-setlist{display:flex;flex-direction:column;gap:8px;margin-top:12px}.dj-set-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #ffffff10;border-radius:12px;background:#ffffff05}.dj-set-index{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#8b5cf626;color:#c4b5fd;font-weight:800;font-size:12px}.dj-set-info{min-width:0;flex:1}.dj-set-info b,.dj-set-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dj-set-info small{color:#929bab;margin-top:3px;font-size:11px}.dj-empty{padding:24px;border:1px dashed #ffffff22;border-radius:14px;color:#a1a1aa;text-align:center;line-height:1.6}.dj-note{color:#8993a3;font-size:11px;line-height:1.6;margin-top:14px}@media(max-width:850px){.dj-grid{grid-template-columns:1fr}.dj-hero{padding:22px}.dj-card strong{font-size:22px}}
+
 </style>
 </head>
 <body>
@@ -1075,6 +1079,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
         <svg viewBox="0 0 24 24"><path d="M12 3v10.2a3.5 3.5 0 1 0 2 3.16V7h6V3h-8z"/></svg>
         <span>Free Music</span>
       </button>
+      <button class="nav-btn" data-view="dj" onclick="switchView('dj')"><svg viewBox="0 0 24 24"><path d="M12 3v10.2a3.5 3.5 0 1 0 2 3.16V7h6V3h-8zM4 5h2v14H4zm14 7h2v7h-2z"/></svg><span>AI DJ Studio</span></button>
       <button class="nav-btn" data-view="library" onclick="switchView('library')">
         <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8 12.5v-9l6 4.5-6 4.5z"/></svg>
         <span>Deine Bibliothek</span>
@@ -3076,6 +3081,90 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
     rerenderWrapped();
   }
 
+
+  // WAVE AI DJ Studio: local audio analysis and automatic, volume-safe fade transitions.
+  let djModeEnabled = localStorage.getItem('wave_dj_enabled') === 'true';
+  let djTransitionWindow = Math.max(4, Math.min(20, Number(localStorage.getItem('wave_dj_window') || 10)));
+  let djSetlist = [];
+  try { const saved = JSON.parse(localStorage.getItem('wave_dj_setlist') || '[]'); djSetlist = Array.isArray(saved) ? saved.filter(id => typeof id === 'string') : []; } catch (_) { djSetlist = []; }
+  let djAnalysisCache = {};
+  try { djAnalysisCache = JSON.parse(localStorage.getItem('wave_dj_analysis') || '{}') || {}; } catch (_) { djAnalysisCache = {}; }
+  let djTransitioning = false, djAnalysisBusy = false;
+  function djLocalTracks() { return tracks.filter(track => track.audioUrl && !track.isFreeCatalogTrack); }
+  function saveDjState() {
+    try { localStorage.setItem('wave_dj_enabled', String(djModeEnabled)); localStorage.setItem('wave_dj_window', String(djTransitionWindow)); localStorage.setItem('wave_dj_setlist', JSON.stringify(djSetlist)); localStorage.setItem('wave_dj_analysis', JSON.stringify(djAnalysisCache)); }
+    catch (_) { showToast('DJ-Einstellungen konnten nicht gespeichert werden.'); }
+  }
+  function setDjEnabled(enabled) { djModeEnabled=Boolean(enabled); saveDjState(); renderView(); showToast(djModeEnabled?'AI DJ aktiviert · automatische Übergänge bereit':'AI DJ deaktiviert'); }
+  function setDjTransitionWindow(value) { djTransitionWindow=Math.max(4,Math.min(20,Number(value)||10)); saveDjState(); const label=document.getElementById('djWindowValue'); if(label) label.textContent=djTransitionWindow+' s'; }
+  function djTrackScore(from,to) {
+    const a=djAnalysisCache[from.id]||{}, b=djAnalysisCache[to.id]||{}; let score=0;
+    if(a.bpm&&b.bpm) score+=Math.abs(a.bpm-b.bpm)*1.25; else score+=18;
+    if(Number.isFinite(a.energy)&&Number.isFinite(b.energy)) score+=Math.abs(a.energy-b.energy)*90;
+    if(from.artist&&to.artist&&from.artist.toLowerCase()===to.artist.toLowerCase()) score-=8;
+    const words=v=>String(v||'').toLowerCase().split(/[^a-z0-9äöüß]+/).filter(x=>x.length>3);
+    const aa=new Set([...(from.keywords||[]),...words(from.title),...words(from.album)]), bb=[...(to.keywords||[]),...words(to.title),...words(to.album)];
+    let overlap=0; bb.forEach(word=>{if(aa.has(word))overlap++;}); return score-Math.min(8,overlap*2);
+  }
+  async function analyzeDjTrack(track) {
+    if(djAnalysisCache[track.id]?.bpm) return djAnalysisCache[track.id];
+    if(!track.audioUrl||track.isFreeCatalogTrack) return null;
+    const Ctx=window.AudioContext||window.webkitAudioContext; if(!Ctx) return null;
+    let ctx;
+    try {
+      ctx=new Ctx(); const response=await fetch(track.audioUrl); if(!response.ok) throw new Error('Audio nicht lesbar');
+      const buffer=await ctx.decodeAudioData(await response.arrayBuffer()), channel=buffer.getChannelData(0), frameSize=1024, frameRate=buffer.sampleRate/frameSize;
+      const frames=Math.min(Math.floor(channel.length/frameSize),Math.floor(frameRate*45)), env=new Float32Array(frames);
+      let prev=0, energy=0;
+      for(let f=0;f<frames;f++){let sum=0,start=f*frameSize;for(let j=0;j<frameSize;j++){const v=channel[start+j]||0;sum+=v*v;}const rms=Math.sqrt(sum/frameSize);energy+=rms;env[f]=Math.max(0,rms-prev);prev=rms;}
+      let mean=0;for(let i=0;i<frames;i++)mean+=env[i];mean/=Math.max(1,frames);for(let i=0;i<frames;i++)env[i]-=mean;
+      let bestLag=0,best=-Infinity;const min=Math.max(1,Math.floor(frameRate*60/180)),max=Math.max(min+1,Math.ceil(frameRate*60/70));
+      for(let lag=min;lag<=max;lag++){let score=0;for(let i=lag;i<frames;i++)score+=env[i]*env[i-lag];if(score>best){best=score;bestLag=lag;}}
+      const raw=bestLag?Math.round(frameRate*60/bestLag*10)/10:null, result={bpm:raw&&raw>=70&&raw<=180?raw:null,energy:energy/Math.max(1,frames),duration:buffer.duration,analyzedAt:Date.now()};
+      djAnalysisCache[track.id]=result;track.djBpm=result.bpm;saveDjState();return result;
+    } catch(error){console.warn('WAVE DJ analysis skipped:',track.title,error);return null;}
+    finally{if(ctx&&ctx.state!=='closed')ctx.close().catch(()=>{});}
+  }
+  async function buildDjSet() {
+    if(djAnalysisBusy)return;const pool=djLocalTracks();if(pool.length<2){showToast('Für einen DJ-Mix brauchst du mindestens zwei lokal verfügbare Songs.');return;}
+    djAnalysisBusy=true;const button=document.getElementById('djBuildBtn');if(button){button.disabled=true;button.textContent='Analysiere Songs …';}
+    try{
+      for(let i=0;i<pool.length;i++){await analyzeDjTrack(pool[i]);if(button)button.textContent='Analysiere '+(i+1)+' / '+pool.length;}
+      let current=pool.find(t=>t.id===tracks[currentTrackIndex]?.id)||pool[0];const remaining=pool.filter(t=>t.id!==current.id),ordered=[];
+      while(remaining.length){remaining.sort((a,b)=>djTrackScore(current,a)-djTrackScore(current,b));const next=remaining.shift();ordered.push(next.id);current=next;}
+      djSetlist=ordered;saveDjState();renderView();showToast('Smart DJ Set erstellt · '+ordered.length+' passende Übergänge geplant');
+    } finally {djAnalysisBusy=false;const b=document.getElementById('djBuildBtn');if(b){b.disabled=false;b.textContent='✦ Smart DJ Set erstellen';}}
+  }
+  function getNextDjTrack() {
+    while(djSetlist.length){const id=djSetlist.shift(),found=tracks.find(t=>t.id===id&&t.audioUrl&&!t.isFreeCatalogTrack);if(found&&found.id!==tracks[currentTrackIndex]?.id){saveDjState();return found;}}
+    const current=tracks[currentTrackIndex], candidates=djLocalTracks().filter(t=>t.id!==current?.id);candidates.sort((a,b)=>djTrackScore(current||{},a)-djTrackScore(current||{},b));return candidates[0]||null;
+  }
+  function djFadeVolume(from,to,duration) {
+    return new Promise(resolve=>{const started=performance.now();const step=now=>{const p=Math.min(1,(now-started)/duration);audio.volume=Math.max(0,Math.min(1,from+(to-from)*p));if(p<1)requestAnimationFrame(step);else resolve();};requestAnimationFrame(step);});
+  }
+  async function startDjTransition() {
+    if(!djModeEnabled||djTransitioning||!isPlaying)return;const next=getNextDjTrack();if(!next){showToast('Keine weiteren lokalen Songs für den DJ-Mix gefunden.');return;}
+    djTransitioning=true;const base=Math.max(0,Math.min(1,Number(localStorage.getItem('wave_volume')??audio.volume))),fade=Math.max(900,Math.min(2600,djTransitionWindow*180));
+    showToast('AI DJ mixt jetzt zu „'+next.title+'“');
+    try{
+      await djFadeVolume(audio.volume,0,fade);audio.pause();audio.volume=0;playTrackById(next.id);
+      await new Promise(resolve=>{if(!audio.paused)return resolve();const done=()=>resolve();audio.addEventListener('playing',done,{once:true});setTimeout(done,1800);});
+      if(!audio.paused)await djFadeVolume(0,base,fade);audio.volume=base;saveDjState();
+    }catch(error){audio.volume=base;showToast('DJ-Übergang konnte nicht abgeschlossen werden.');console.warn('WAVE DJ transition failed:',error);}
+    finally{djTransitioning=false;if(currentView==='dj')renderView();}
+  }
+  audio.addEventListener('timeupdate',()=>{if(djModeEnabled&&isPlaying&&Number.isFinite(audio.duration)&&audio.duration>0&&audio.duration-audio.currentTime<=djTransitionWindow)startDjTransition();});
+  function renderDjView() {
+    const current=tracks[currentTrackIndex], next=djSetlist.map(id=>tracks.find(t=>t.id===id)).find(Boolean), ca=current?djAnalysisCache[current.id]:null, na=next?djAnalysisCache[next.id]:null, count=djLocalTracks().length;
+    const status=djModeEnabled?'AUTO DJ AKTIV':'AUTO DJ BEREIT', toggle=djModeEnabled?'DJ Mode stoppen':'▶ DJ Mode starten';
+    let list=djSetlist.map((id,i)=>{const t=tracks.find(x=>x.id===id);if(!t)return '';const a=djAnalysisCache[id];return '<div class="dj-set-item"><div class="dj-set-index">'+(i+1)+'</div><div class="dj-set-info"><b>'+escapeWrappedText(t.title)+'</b><small>'+escapeWrappedText(t.artist)+(a?.bpm?' · '+a.bpm+' BPM':'')+'</small></div></div>';}).join('');
+    return `<section class="dj-hero"><div><div class="dj-kicker">WAVE SMART MIX ENGINE</div><h2>Dein Sound. Dein Mix. Dein DJ.</h2><p>WAVE analysiert deine lokal gespeicherten Songs, vergleicht Tempo, Energie und musikalische Metadaten und plant daraus passende Übergänge. Die Analyse läuft offline auf deinem PC – keine Cloud-KI und kein Upload deiner Musik.</p><div class="dj-controls"><span class="dj-live ${djModeEnabled?'active':''}">${status}</span><button class="btn-primary" onclick="setDjEnabled(!djModeEnabled)">${toggle}</button><button class="btn-secondary" id="djBuildBtn" onclick="buildDjSet()">✦ Smart DJ Set erstellen</button></div></div><div style="font-size:76px">🎧</div></section>
+    <div class="dj-grid"><article class="dj-card"><span>Lokale Songs</span><strong>${count}</strong><small>Verfügbare Titel für den Mix</small></article><article class="dj-card"><span>Geplante Übergänge</span><strong>${djSetlist.length}</strong><small>In deinem Smart DJ Set</small></article><article class="dj-card"><span>Aktueller BPM-Wert</span><strong>${ca?.bpm?ca.bpm+' BPM':'—'}</strong><small>${current?escapeWrappedText(current.title):'Noch kein Song ausgewählt'}</small></article></div>
+    <section class="dj-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap"><div><span>ÜBERGANGS-EINSTELLUNGEN</span><h3 style="margin-top:7px">Automatische Mix-Steuerung</h3></div><b id="djWindowValue">${djTransitionWindow} s</b></div><div class="dj-controls"><label class="dj-control">Übergangsfenster <input type="range" min="4" max="20" step="1" value="${djTransitionWindow}" oninput="setDjTransitionWindow(this.value)"></label><span class="dj-note">WAVE startet den weichen Lautstärke-Übergang so viele Sekunden vor Songende.</span></div></section>
+    <section class="dj-card" style="margin-top:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><span>SMART SETLIST</span><h3 style="margin-top:7px">Deine nächste DJ-Session</h3></div><button class="btn-secondary" onclick="switchView('library')">Bibliothek öffnen</button></div>${next?'<div class="dj-set-item" style="margin-top:14px"><div class="dj-set-index">NEXT</div><div class="dj-set-info"><b>'+escapeWrappedText(next.title)+'</b><small>'+escapeWrappedText(next.artist)+(na?.bpm?' · '+na.bpm+' BPM':'')+'</small></div><span class="dj-live">GEPLANT</span></div>':''}${list?'<div class="dj-setlist">'+list+'</div>':'<div class="dj-empty" style="margin-top:14px">Noch kein Smart Set erstellt.<br>Starte die lokale Analyse, damit WAVE passende Songs zusammenstellen kann.</div>'}</section>
+    <p class="dj-note">Hinweis: Dies ist eine lokale, signalbasierte Smart-DJ-Analyse und kein verbundenes generatives KI-Modell. Die Übergänge verwenden einen automatischen Fade zwischen Songs; echtes Beatmatching und getrennte Stem-Mixes sind noch nicht enthalten. Die Analyse funktioniert am zuverlässigsten mit lokal importierten Audiodateien.</p>`;
+  }
+
   function renderView() {
     const container = document.getElementById('dynamicContent');
     const heading = document.getElementById('viewHeading');
@@ -3134,6 +3223,9 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
         </div>
         ${renderTrackTable(filtered)}
       `;
+    } else if (currentView === 'dj') {
+      heading.textContent = 'AI DJ Studio';
+      container.innerHTML = renderDjView();
     } else if (currentView === 'freeMusic') {
       heading.textContent = 'Free Music';
       container.innerHTML = renderFreeMusicView();
