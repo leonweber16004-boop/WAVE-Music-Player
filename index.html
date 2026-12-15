@@ -2065,6 +2065,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
       isPlaying = true;
       updatePlayerUI();
       renderView();
+      if (lyricsPanelOpen) { renderLiveLyrics(); if (!getTrackLyrics(track).length) autoFetchLyricsForCurrentTrack(false); }
     }).catch(() => {
       showToast('Wiedergabe konnte nicht gestartet werden.');
     });
@@ -2242,10 +2243,84 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
     catch (_) { showToast('Speicher voll – exportiere bitte ein Lyrics-Backup.'); }
   }
 
+  const lyricsLookupInFlight = new Set();
+  const lyricsLookupMisses = (() => { try { return JSON.parse(localStorage.getItem('wave_lyrics_lookup_misses') || '{}'); } catch (_) { return {}; } })();
+  function normalizeLyricsMatch(value) {
+    return String(value || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+  function lyricsMatchScore(track, result) {
+    const titleA = normalizeLyricsMatch(track.title), titleB = normalizeLyricsMatch(result.trackName || result.name);
+    const artistA = normalizeLyricsMatch(track.artist), artistB = normalizeLyricsMatch(result.artistName);
+    const titleScore = titleA === titleB ? 1 : (titleA && titleB && (titleA.includes(titleB) || titleB.includes(titleA)) ? .86 : 0);
+    const artistScore = artistA === artistB ? 1 : (artistA && artistB && (artistA.includes(artistB) || artistB.includes(artistA)) ? .82 : 0);
+    return titleScore * .62 + artistScore * .38;
+  }
+  async function autoFetchLyricsForCurrentTrack(force = false) {
+    const track = tracks[currentTrackIndex];
+    if (!track) { showToast('Wähle zuerst einen Song aus.'); return; }
+    if (!navigator.onLine) { if (force) showToast('Für die automatische Lyrics-Suche wird Internet benötigt.'); return; }
+    if (getTrackLyrics(track).length) { if (force) showToast('Für diesen Song sind bereits Lyrics gespeichert.'); return; }
+    const key = getLyricsKey(track);
+    if (lyricsLookupInFlight.has(key)) return;
+    const missAt = Number(lyricsLookupMisses[key] || 0);
+    if (!force && missAt && Date.now() - missAt < 7 * 86400000) return;
+    lyricsLookupInFlight.add(key);
+    const button = document.getElementById('autoLyricsButton');
+    if (button) { button.disabled = true; button.textContent = 'Suche läuft…'; }
+    try {
+      const params = new URLSearchParams({track_name:track.title, artist_name:track.artist});
+      if (track.album && track.album !== 'Unbekanntes Album') params.set('album_name', track.album);
+      const durationSeconds = Number.isFinite(audio.duration) && audio.duration > 0
+        ? Math.round(audio.duration)
+        : (() => { const m = String(track.duration || '').match(/^(\d+):(\d{1,2})$/); return m ? Number(m[1]) * 60 + Number(m[2]) : 0; })();
+      if (durationSeconds > 0) params.set('duration', String(durationSeconds));
+      const headers = {'X-User-Agent':'WAVE Music Player/1.3.1 (https://github.com/leonweber16004-boop/WAVE-Music-Player)'};
+      let record = null;
+      const exactResponse = await fetch('https://lrclib.net/api/get?' + params.toString(), {headers});
+      if (exactResponse.ok) record = await exactResponse.json();
+      else if (exactResponse.status === 429) throw new Error('Lyrics-Dienst ist gerade ausgelastet. Bitte später erneut versuchen.');
+      if (!record || !record.syncedLyrics) {
+        await new Promise(resolve => setTimeout(resolve, 350));
+        const searchParams = new URLSearchParams({track_name:track.title, artist_name:track.artist});
+        const searchResponse = await fetch('https://lrclib.net/api/search?' + searchParams.toString(), {headers});
+        if (searchResponse.status === 429) throw new Error('Lyrics-Dienst ist gerade ausgelastet. Bitte später erneut versuchen.');
+        if (searchResponse.ok) {
+          const candidates = await searchResponse.json();
+          record = (Array.isArray(candidates) ? candidates : [])
+            .filter(item => item.syncedLyrics && lyricsMatchScore(track, item) >= .9)
+            .sort((a,b) => lyricsMatchScore(track,b) - lyricsMatchScore(track,a))[0] || null;
+        }
+      }
+      if (!record || !record.syncedLyrics) {
+        lyricsLookupMisses[key] = Date.now();
+        localStorage.setItem('wave_lyrics_lookup_misses', JSON.stringify(lyricsLookupMisses));
+        if (force) showToast('Keine passenden synchronisierten Lyrics gefunden.');
+        return;
+      }
+      const parsed = parseLrc(record.syncedLyrics);
+      if (!parsed.length) { if (force) showToast('Der Online-Treffer enthielt keine gültigen Zeitmarken.'); return; }
+      lyricsByTrack[key] = parsed;
+      lyricsByTrack[track.id] = parsed;
+      saveLyricsStore();
+      lyricsRenderedKey = '';
+      activeLyricIndex = -1;
+      if (tracks[currentTrackIndex] && tracks[currentTrackIndex].id === track.id && lyricsPanelOpen) renderLiveLyrics();
+      showToast('Synchronisierte Lyrics für "' + track.title + '" hinzugefügt.');
+    } catch (error) {
+      console.warn('WAVE LRCLIB lookup', error);
+      if (force) showToast(error.message || 'Lyrics konnten gerade nicht online gesucht werden.');
+    } finally {
+      lyricsLookupInFlight.delete(key);
+      if (button) { button.disabled = false; button.textContent = '♫ Lyrics online suchen'; }
+    }
+  }
+
   function openLyrics() {
     lyricsPanelOpen = true;
     document.getElementById('lyricsOverlay').classList.add('open');
     renderLiveLyrics();
+    const track = tracks[currentTrackIndex];
+    if (track && !getTrackLyrics(track).length) autoFetchLyricsForCurrentTrack(false);
   }
 
   function closeLyrics() {
@@ -2873,7 +2948,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
               <div class="album-card ${isCurrent ? 'playing' : ''}" onclick="playTrackById('${t.id}')">
                 <div class="cover-wrapper">
                   <div class="cover-art" style="background:${t.gradient};">${artworkMarkup(t, '')}</div>
-                  <button class="card-play-btn" type="button">
+                  <button class="card-play-btn" type="button" aria-label="Song abspielen" title="Song abspielen" onclick="event.stopPropagation(); playTrackById('${t.id}')">
                     ${isCurrent
                       ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="#000"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>'
                       : '<svg width="20" height="20" viewBox="0 0 24 24" fill="#000"><path d="M8 5v14l11-7z"/></svg>'}
