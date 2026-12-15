@@ -7,9 +7,13 @@ new Function(match[1]);
 const required = [
   'data-view="dj"',
   'function renderDjView()',
+  'const djIncomingAudio = new Audio()',
+  'function djApplyCrossfade(progress, baseVolume)',
+  'Math.cos(angle)',
+  'dj-deck-grid',
   'function analyzeDjTrack(track)',
   'function buildDjSet()',
-  'function startDjTransition()',
+  'function startDjTransition(force=false)',
   "const WAVE_AUDIO_DB = 'wave-local-audio-v1'",
   "createObjectStore('audio'"
 ];
