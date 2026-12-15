@@ -1717,7 +1717,8 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
       return;
     }
 
-    let added = 0, replaced = 0, skipped = 0;\n    const metadataTargets = [];
+    let added = 0, replaced = 0, skipped = 0;
+    const metadataTargets = [];
     for (const file of files) {
       const info = getTrackInfoFromFilename(file.name);
       const fingerprint = await getFileFingerprint(file);
@@ -1755,6 +1756,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
           try { localStorage.setItem('wave_artwork_cache', JSON.stringify(artworkCache)); } catch (_) {}
         }
         await persistLocalAudio(existing, file);
+        metadataTargets.push(existing);
         replaced++;
         const probe = new Audio();
         probe.preload = 'metadata';
@@ -1779,6 +1781,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
       };
       tracks.push(track);
       await persistLocalAudio(track, file);
+      metadataTargets.push(track);
       added++;
 
       const probe = new Audio();
@@ -1793,6 +1796,9 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
       }, { once: true });
     }
 
+    if (wavePrefs.autoMetadata && navigator.onLine) {
+      for (const track of metadataTargets) await enrichTrackMetadata(track);
+    }
     renderAll();
     tracks.forEach(track => { if (!track.artwork) fetchTrackArtwork(track); });
     const parts = [];
