@@ -1,41 +1,31 @@
-WAVE 1.0.3 – Update-Hinweise
+WAVE 1.0.4 – Bugfix-Update
 
-NEU IN 1.0.3
-- Automatische Update-Prüfung beim Start der installierten Desktop-App.
-- Neue Versionen werden über GitHub Releases gefunden und im Hintergrund geladen.
-- Nach dem Download fragt WAVE, ob es sofort neu gestartet werden soll.
-- Bei „Später“ wird das Update beim nächsten Beenden/Start installiert.
-- Update-Fehler verhindern nicht den Start des Musikplayers.
+VERBESSERTES COVER-SYSTEM
+- Cover-Suche nutzt mehrere Suchanfragen und bewertet Titel- und Künstlerähnlichkeit.
+- Mehr Suchtreffer und bessere Auswahl sollen falsche oder fehlende Cover reduzieren.
+- Cover werden weiterhin lokal im bestehenden Cache und in den Audiodaten-Metadaten gespeichert.
+- Wenn ein Cover nicht geladen werden kann, erscheint ein sauberer Musik-Icon-Platzhalter statt eines kaputten Bildes.
+- Neue Cache-Version verhindert, dass alte Suchcache-Einträge die verbesserte Suche blockieren.
 
-GITHUB-RELEASES
-- Repository: https://github.com/leonweber16004-boop/WAVE-Music-Player
-- GitHub Actions Workflow: .github/workflows/release.yml
-- Der Workflow baut den Windows-Installer und veröffentlicht ihn als GitHub Release.
-- Der Workflow kann manuell unter GitHub > Actions gestartet werden oder durch einen v*-Tag.
-- Für jede neue Version muss die Versionsnummer in package.json erhöht werden.
+BEDIENUNG / SICHTBARKEIT
+- Play-Schaltflächen auf Song-Karten sind jetzt dauerhaft sichtbar und nicht mehr nur beim Darüberfahren mit der Maus.
+- Icon-Schaltflächen haben größere Klickflächen und besseren Kontrast.
+- Tastatur-Fokus ist deutlicher sichtbar.
+- Tabellen behalten eine Mindestbreite, damit Aktionen und Spalten nicht ineinander rutschen.
+- Kleine Layout- und Responsive-Korrekturen.
 
 DATENBANK / UPDATE-SICHERHEIT
-Die Datenbank bleibt unverändert:
+Unverändert:
 - IndexedDB-Datenbank: wave-local-audio-v1
 - Object Store: audio
 - Electron-Benutzerdatenordner: %APPDATA%\\wave-music-player
+- Keine MP3-Dateien oder persönlichen Musikdaten werden in GitHub hochgeladen.
+- Normales Update über den Installer erhält die lokale Musikbibliothek und Wrapped-Daten.
 
-Der Speicherpfad wurde nicht geändert. Bereits importierte MP3-Dateien und Wrapped-Daten
-bleiben bei einem normalen Update erhalten. Die NSIS-Konfiguration löscht App-Daten
-bei der Deinstallation nicht.
+INSTALLATION
+- Bei aktivierten automatischen Updates lädt WAVE die neue Version beim Start herunter.
+- Alternativ kann der Installer aus GitHub Releases manuell installiert werden.
+- Vor größeren Updates vorsichtshalber ein WAVE-JSON-Backup exportieren.
+- Den Ordner %APPDATA%\\wave-music-player niemals manuell löschen, wenn die Musikdaten erhalten bleiben sollen.
 
-INSTALLATION / BUILD UNTER WINDOWS
-1. Projektordner öffnen.
-2. Terminal im Projektordner öffnen.
-3. npm install
-4. npm run dist:win
-5. Der Installer liegt danach im Ordner dist.
-
-WICHTIG
-- Automatische Updates funktionieren erst, wenn ein GitHub Release mit Installer und
-  latest.yml veröffentlicht wurde.
-- Die erste Veröffentlichung muss über GitHub Actions erfolgen.
-- Vor einem Update vorsichtshalber ein JSON-Backup aus WAVE exportieren.
-- Der JSON-Backup-Export enthält weiterhin keine MP3-Dateien selbst.
-- Den Ordner %APPDATA%\\wave-music-player niemals manuell löschen, wenn die Musikdaten
-  erhalten bleiben sollen.
+GitHub: https://github.com/leonweber16004-boop/WAVE-Music-Player
