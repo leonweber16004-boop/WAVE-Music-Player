@@ -4,18 +4,18 @@
 - Added song deletion directly from the library, including removal of its local audio record.
 - Added editing for title, artist and album.
 - Kept Wrapped identity statistics synchronized when metadata changes.
+- Added offline MP3 ID3-tag reading for title, artist and album, including a scan of existing local files at startup.
 - Reworked online music recognition with multiple search terms and title/artist matching.
 - Added a manual full-library recognition action.
-- Expanded settings: 16 accent presets, custom color, font size, player blur, glow, compact cards, reduced motion, filename display, delete confirmation, catalog region and automatic artwork lookup.
+- Expanded settings: 16 accent presets, custom color, font size, player blur, glow, compact cards, reduced motion, filename display, delete confirmation, ID3-tag reading, catalog region and automatic artwork lookup.
 - Added backup import and export shortcuts in the Control Center.
 - Preserved the existing local music database and user profile.
 
 ## 1.1.0 – Big Glow-Up
 - Redesigned Personal Studio settings with color presets and custom accent color.
 - Added AMOLED theme, glow toggle, compact song cards and reduced-motion preference.
-- Added online metadata lookup for unknown artists using the iTunes Search catalog when online.
+- Added online metadata lookup through the iTunes Search catalog.
 - Improved filename parsing and catalog-based album/artwork enrichment.
-- Kept Lyrics and Sleep Timer controls visible at narrower widths.
 - Preserved local audio storage, Wrapped, favorites, playlists and lyrics.
 
 ## 1.0.5 – Update-Center & Personalisierung
