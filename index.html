@@ -3188,7 +3188,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
     if(!next){if(!djNoNextNotified){showToast('Keine weiteren lokalen Songs für den DJ-Mix gefunden.');djNoNextNotified=true;}return;}
     djTransitioning=true;djCrossfadeOverride=false;djActiveNextTrack=next;
     const base=Math.max(0,Math.min(1,Number(localStorage.getItem('wave_volume')??0.85)));
-    const fadeMs=Math.max(6000,Math.min(14000,(djTransitionWindow-2)*850));
+    const fadeMs=Math.max(3000,Math.min(14000,(djTransitionWindow-2)*850,Math.max(3000,(remaining-0.8)*1000)));
     const current=tracks[currentTrackIndex], currentAnalysis=current?djAnalysisCache[current.id]:null;
     let nextAnalysis=djAnalysisCache[next.id];
     try {
@@ -3219,6 +3219,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
       });
       const position=djIncomingAudio.currentTime,rate=djIncomingAudio.playbackRate,nextIndex=tracks.findIndex(t=>t.id===next.id);
       if(nextIndex<0)throw new Error('Der nächste Song ist nicht mehr in der Bibliothek.');
+      currentTrackIndex=nextIndex;
       audio.pause();audio.volume=0;audio.src=next.audioUrl;audio.load();
       await new Promise((resolve,reject)=>{
         const timer=setTimeout(()=>reject(new Error('Deck-Wechsel hat zu lange gedauert.')),8000);
@@ -3228,7 +3229,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
       audio.currentTime=Math.min(position,Math.max(0,audio.duration-0.2));audio.playbackRate=rate;
       if('preservesPitch'in audio)audio.preservesPitch=true;if('webkitPreservesPitch'in audio)audio.webkitPreservesPitch=true;
       if(vocalAudioContext?.state==='suspended')await vocalAudioContext.resume();
-      await audio.play();currentTrackIndex=nextIndex;recordPlay(next);djIncomingAudio.volume=base;
+      await audio.play();recordPlay(next);djIncomingAudio.volume=base;
       await new Promise(resolve=>{
         const startedAt=performance.now(),duration=260;
         const frame=now=>{const p=Math.min(1,(now-startedAt)/duration);audio.volume=base*p;djIncomingAudio.volume=base*(1-p);if(p<1)requestAnimationFrame(frame);else resolve();};
