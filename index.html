@@ -1704,7 +1704,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
 
 
   async function enrichTrackMetadata(track, options={}) {
-    if(!track||!wavePrefs.autoMetadata||!navigator.onLine||track._metadataLookup)return false;
+    if(!track||(!wavePrefs.autoMetadata&&!options.force)||!navigator.onLine||track._metadataLookup)return false;
     const clean=v=>String(v||'').replace(/\.(mp3|wav|m4a|ogg|aac|flac)$/i,'').replace(/[_]+/g,' ').trim();
     const norm=v=>clean(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/\b(feat|featuring|ft|with)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim();
     const parsed=getTrackInfoFromFilename(track.fileName||'');
