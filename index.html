@@ -1046,9 +1046,15 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
 @media(max-width:900px){.wave-settings-grid{grid-template-columns:1fr}.track-table{min-width:740px}.main-view{overflow-x:auto}}
 
 
-/* WAVE MEGA UPDATE — AI DJ Studio */
-.dj-hero{padding:30px;border:1px solid #8b5cf655;border-radius:24px;background:radial-gradient(circle at 85% 20%,#1db95433,transparent 30%),linear-gradient(125deg,#171329,#10151d 65%,#10231d);margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}.dj-kicker{font-size:11px;font-weight:800;letter-spacing:2px;color:#b9a2ff;text-transform:uppercase}.dj-hero h2{font-size:clamp(25px,3vw,38px);margin:9px 0}.dj-hero p{color:#aeb8c7;max-width:620px;line-height:1.6;font-size:14px}.dj-live{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#ffffff0d;border:1px solid #ffffff16;font-size:12px;color:#cbd5e1}.dj-live:before{content:'';width:8px;height:8px;border-radius:50%;background:#64748b}.dj-live.active:before{background:#1db954;box-shadow:0 0 12px #1db954}.dj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}.dj-card{background:linear-gradient(145deg,#171a22,#101218);border:1px solid #ffffff12;border-radius:17px;padding:18px;min-width:0}.dj-card span{display:block;color:#8f9bad;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}.dj-card strong{display:block;font-size:25px;margin:8px 0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dj-card small{color:#a1a1aa;font-size:12px}.dj-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}.dj-control{background:#151922;border:1px solid #ffffff16;border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;color:#e5e7eb}.dj-control input{accent-color:#8b5cf6}.dj-setlist{display:flex;flex-direction:column;gap:8px;margin-top:12px}.dj-set-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #ffffff10;border-radius:12px;background:#ffffff05}.dj-set-index{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#8b5cf626;color:#c4b5fd;font-weight:800;font-size:12px}.dj-set-info{min-width:0;flex:1}.dj-set-info b,.dj-set-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dj-set-info small{color:#929bab;margin-top:3px;font-size:11px}.dj-empty{padding:24px;border:1px dashed #ffffff22;border-radius:14px;color:#a1a1aa;text-align:center;line-height:1.6}.dj-note{color:#8993a3;font-size:11px;line-height:1.6;margin-top:14px}@media(max-width:850px){.dj-grid{grid-template-columns:1fr}.dj-hero{padding:22px}.dj-card strong{font-size:22px}}
 
+/* WAVE 1.4.1 — redesigned DJ console */
+.dj-console{position:relative;isolation:isolate;overflow:hidden;padding:clamp(22px,3vw,38px);border:1px solid rgba(139,92,246,.32);border-radius:28px;background:radial-gradient(ellipse at 8% 0%,rgba(124,58,237,.25),transparent 38%),radial-gradient(ellipse at 95% 15%,rgba(16,185,129,.16),transparent 32%),linear-gradient(135deg,#0b0d16 0%,#151326 48%,#0b1718 100%);box-shadow:0 24px 80px #0005;margin-bottom:22px}
+.dj-console:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.12;background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(to bottom,black,transparent)}
+.dj-console-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}.dj-console-brand{font-size:10px;font-weight:900;letter-spacing:3px;color:#c4b5fd}.dj-console h2{font-size:clamp(30px,4vw,48px);letter-spacing:-1.7px;margin:10px 0 8px;color:#fff}.dj-console-sub{max-width:680px;color:#a8afc2;font-size:13px;line-height:1.65}.dj-console-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:19px}.dj-engine-pill{display:flex;align-items:center;gap:9px;padding:10px 13px;border:1px solid #ffffff20;background:#ffffff0b;border-radius:999px;color:#dbe4f3;font-size:11px;font-weight:800;letter-spacing:1px}.dj-engine-dot{width:8px;height:8px;border-radius:50%;background:#64748b}.dj-engine-pill.on .dj-engine-dot{background:#34d399;box-shadow:0 0 13px #34d399}
+.dj-deck-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:18px 0}.dj-deck{position:relative;overflow:hidden;border:1px solid #ffffff19;border-radius:22px;padding:20px;background:linear-gradient(145deg,#191c29,#10131c 75%);box-shadow:0 12px 35px #0003}.dj-deck.deck-b{background:linear-gradient(145deg,#14251f,#10171a 75%);border-color:#34d39933}.dj-deck-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.dj-deck-tag{font-size:10px;font-weight:900;letter-spacing:2px;color:#c4b5fd}.deck-b .dj-deck-tag{color:#6ee7b7}.dj-deck-state{font-size:9px;letter-spacing:1.2px;font-weight:800;padding:6px 9px;border-radius:999px;background:#ffffff0c;color:#aeb8c9}.dj-deck-art{height:108px;display:flex;align-items:center;justify-content:center;margin:15px 0 13px;border-radius:16px;background:radial-gradient(circle at 50% 50%,#8b5cf644,transparent 55%),#ffffff08;position:relative;overflow:hidden}.deck-b .dj-deck-art{background:radial-gradient(circle at 50% 50%,#10b98144,transparent 55%),#ffffff08}.dj-vinyl{width:88px;height:88px;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 3px,#292936 4px 5px);border:5px solid #ffffff14;display:grid;place-items:center;box-shadow:0 0 28px #8b5cf644}.deck-b .dj-vinyl{box-shadow:0 0 28px #10b98144}.dj-vinyl:after{content:"";width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#4c1d95);border:3px solid #15151f}.deck-b .dj-vinyl:after{background:linear-gradient(135deg,#6ee7b7,#047857)}.dj-deck-title{font-size:18px;font-weight:850;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dj-deck-artist{font-size:12px;color:#98a3b6;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dj-deck-metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}.dj-metric{padding:10px 12px;border:1px solid #ffffff10;border-radius:12px;background:#ffffff05}.dj-metric small{display:block;color:#8f9bae;font-size:9px;font-weight:800;letter-spacing:1.3px}.dj-metric b{display:block;color:#f8fafc;font-size:22px;margin-top:3px}.dj-wave{height:58px;display:flex;align-items:center;gap:3px;padding:8px 10px;border-radius:12px;background:#05070c88;overflow:hidden}.dj-wave i{display:block;flex:1;min-width:2px;border-radius:4px;background:linear-gradient(to top,#8b5cf6,#c4b5fd);opacity:.85}.deck-b .dj-wave i{background:linear-gradient(to top,#059669,#6ee7b7)}.dj-deck-foot{display:flex;justify-content:space-between;gap:10px;margin-top:9px;color:#8994a8;font-size:10px}
+.dj-mixer{padding:20px;border:1px solid #ffffff18;border-radius:22px;background:linear-gradient(145deg,#171923,#10131a);box-shadow:0 15px 40px #0003}.dj-mixer-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.dj-mixer-title{font-size:10px;font-weight:900;letter-spacing:2px;color:#a5b4fc}.dj-mixer-sub{font-size:12px;color:#8e99ab;margin-top:5px}.dj-crossfader-wrap{margin:18px 0 8px}.dj-crossfader-labels{display:flex;justify-content:space-between;color:#aeb7c8;font-size:10px;font-weight:900;letter-spacing:1px}.dj-crossfader{width:100%;margin:12px 0;accent-color:#a78bfa;cursor:pointer}.dj-crossfader:disabled{opacity:.55;cursor:not-allowed}.dj-mix-readout{text-align:center;color:#c4b5fd;font-size:11px;font-weight:900;letter-spacing:1.5px}.dj-mixer-footer{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;color:#8792a5;font-size:11px}.dj-setting-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}.dj-setting-row label{display:flex;align-items:center;gap:10px;color:#cbd5e1;font-size:12px}.dj-setting-row input{accent-color:#a78bfa}
+.dj-set-panel{margin-top:18px;padding:20px;border:1px solid #ffffff18;border-radius:22px;background:#12151d}.dj-set-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.dj-set-heading h3{margin:6px 0 0;color:#f8fafc;font-size:18px}.dj-set-heading small{font-size:10px;color:#929db0;letter-spacing:1.5px;font-weight:800}.dj-setlist{display:flex;flex-direction:column;gap:8px;margin-top:14px}.dj-set-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #ffffff10;border-radius:13px;background:#ffffff05}.dj-set-index{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#8b5cf626;color:#c4b5fd;font-weight:900;font-size:11px}.dj-set-info{min-width:0;flex:1}.dj-set-info b,.dj-set-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dj-set-info b{font-size:12px;color:#edf2f7}.dj-set-info small{color:#929bab;margin-top:4px;font-size:10px}.dj-empty{padding:25px;border:1px dashed #ffffff22;border-radius:14px;color:#a1a1aa;text-align:center;line-height:1.7;font-size:12px}.dj-note{color:#8993a3;font-size:10px;line-height:1.7;margin-top:14px}
+@media(max-width:850px){.dj-deck-grid{grid-template-columns:1fr}.dj-console{padding:21px}.dj-console h2{font-size:30px}}
 </style>
 </head>
 <body>
@@ -1771,6 +1777,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
   audio.addEventListener('pause', () => { accountListeningTime(); isPlaying = false; updatePlayerUI(); });
 
   audio.addEventListener('ended', () => {
+    if (djModeEnabled && djTransitioning) return;
     if (repeatMode === 2) {
       audio.currentTime = 0;
       audio.play().catch(() => showToast('Song konnte nicht erneut gestartet werden.'));
@@ -2127,7 +2134,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
   function nextTrack(manual) {
     if (manual) { wrappedStats.skips = (wrappedStats.skips || 0) + 1; saveWrappedStats(); }
     if (!tracks.length) return;
-    if (djModeEnabled) { const smartNext = getNextDjTrack(); if (smartNext) { playTrackById(smartNext.id); return; } }
+    if (djModeEnabled) { startDjTransition(Boolean(manual)); return; }
     if (playQueue.length) {
       const queuedId = playQueue.shift();
       persistPlayQueue();
@@ -3085,7 +3092,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
 
   // WAVE AI DJ Studio: local audio analysis and automatic, volume-safe fade transitions.
   let djModeEnabled = localStorage.getItem('wave_dj_enabled') === 'true';
-  let djTransitionWindow = Math.max(4, Math.min(20, Number(localStorage.getItem('wave_dj_window') || 10)));
+  let djTransitionWindow = Math.max(8, Math.min(24, Number(localStorage.getItem('wave_dj_window') || 16)));
   let djSetlist = [];
   try { const saved = JSON.parse(localStorage.getItem('wave_dj_setlist') || '[]'); djSetlist = Array.isArray(saved) ? saved.filter(id => typeof id === 'string') : []; } catch (_) { djSetlist = []; }
   let djAnalysisCache = {};
@@ -3097,7 +3104,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
     catch (_) { showToast('DJ-Einstellungen konnten nicht gespeichert werden.'); }
   }
   function setDjEnabled(enabled) { djModeEnabled=Boolean(enabled); saveDjState(); renderView(); showToast(djModeEnabled?'AI DJ aktiviert · automatische Übergänge bereit':'AI DJ deaktiviert'); if(djModeEnabled&&!djSetlist.length) setTimeout(buildDjSet,120); }
-  function setDjTransitionWindow(value) { djTransitionWindow=Math.max(4,Math.min(20,Number(value)||10)); saveDjState(); const label=document.getElementById('djWindowValue'); if(label) label.textContent=djTransitionWindow+' s'; }
+  function setDjTransitionWindow(value) { djTransitionWindow=Math.max(8,Math.min(24,Number(value)||16)); saveDjState(); const label=document.getElementById('djWindowValue'); if(label) label.textContent=djTransitionWindow+' s'; }
   function djTrackScore(from,to) {
     const a=djAnalysisCache[from.id]||{}, b=djAnalysisCache[to.id]||{}; let score=0;
     if(a.bpm&&b.bpm) score+=Math.abs(a.bpm-b.bpm)*1.25; else score+=18;
@@ -3108,7 +3115,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
     let overlap=0; bb.forEach(word=>{if(aa.has(word))overlap++;}); return score-Math.min(8,overlap*2);
   }
   async function analyzeDjTrack(track) {
-    if(djAnalysisCache[track.id]?.bpm) return djAnalysisCache[track.id];
+    if(djAnalysisCache[track.id]?.bpm && djAnalysisCache[track.id]?.waveform?.length) return djAnalysisCache[track.id];
     if(!track.audioUrl||track.isFreeCatalogTrack) return null;
     const Ctx=window.AudioContext||window.webkitAudioContext; if(!Ctx) return null;
     let ctx;
@@ -3121,7 +3128,11 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
       let mean=0;for(let i=0;i<frames;i++)mean+=env[i];mean/=Math.max(1,frames);for(let i=0;i<frames;i++)env[i]-=mean;
       let bestLag=0,best=-Infinity;const min=Math.max(1,Math.floor(frameRate*60/180)),max=Math.max(min+1,Math.ceil(frameRate*60/70));
       for(let lag=min;lag<=max;lag++){let score=0;for(let i=lag;i<frames;i++)score+=env[i]*env[i-lag];if(score>best){best=score;bestLag=lag;}}
-      const raw=bestLag?Math.round(frameRate*60/bestLag*10)/10:null, result={bpm:raw&&raw>=70&&raw<=180?raw:null,energy:energy/Math.max(1,frames),duration:buffer.duration,analyzedAt:Date.now()};
+      const raw=bestLag?Math.round(frameRate*60/bestLag*10)/10:null;
+      const waveform=[],buckets=64,bucketSize=Math.max(1,Math.floor(channel.length/buckets));
+      for(let bucket=0;bucket<buckets;bucket++){let square=0,count=0;const start=bucket*bucketSize,end=Math.min(channel.length,start+bucketSize),step=Math.max(1,Math.floor((end-start)/220));for(let i=start;i<end;i+=step){const sample=channel[i]||0;square+=sample*sample;count++;}waveform.push(count?Math.sqrt(square/count):0);}
+      const peak=Math.max(0.0001,...waveform),normalizedWaveform=waveform.map(v=>Math.max(0.04,Math.min(1,v/peak)));
+      const result={bpm:raw&&raw>=70&&raw<=180?raw:null,energy:energy/Math.max(1,frames),duration:buffer.duration,waveform:normalizedWaveform,analyzedAt:Date.now()};
       djAnalysisCache[track.id]=result;track.djBpm=result.bpm;saveDjState();return result;
     } catch(error){console.warn('WAVE DJ analysis skipped:',track.title,error);return null;}
     finally{if(ctx&&ctx.state!=='closed')ctx.close().catch(()=>{});}
@@ -3140,30 +3151,116 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
     while(djSetlist.length){const id=djSetlist.shift(),found=tracks.find(t=>t.id===id&&t.audioUrl&&!t.isFreeCatalogTrack);if(found&&found.id!==tracks[currentTrackIndex]?.id){saveDjState();return found;}}
     const current=tracks[currentTrackIndex], candidates=djLocalTracks().filter(t=>t.id!==current?.id);candidates.sort((a,b)=>djTrackScore(current||{},a)-djTrackScore(current||{},b));return candidates[0]||null;
   }
-  function djFadeVolume(from,to,duration) {
-    return new Promise(resolve=>{const started=performance.now();const step=now=>{const p=Math.min(1,(now-started)/duration);audio.volume=Math.max(0,Math.min(1,from+(to-from)*p));if(p<1)requestAnimationFrame(step);else resolve();};requestAnimationFrame(step);});
+
+  const djIncomingAudio = new Audio();
+  djIncomingAudio.crossOrigin = 'anonymous'; djIncomingAudio.preload = 'auto';
+  let djIncomingSource = null, djCrossfadeValue = 0, djCrossfadeOverride = false, djActiveNextTrack = null;
+  function connectDjIncomingDeck() {
+    if (djIncomingSource) return true;
+    if (!ensureVocalProcessing() || !vocalAudioContext || !loudnessAnalyser) return false;
+    try { djIncomingSource = vocalAudioContext.createMediaElementSource(djIncomingAudio); djIncomingSource.connect(loudnessAnalyser); return true; }
+    catch (error) { console.warn('WAVE second DJ deck could not join audio graph:', error); return false; }
   }
-  async function startDjTransition() {
-    if(!djModeEnabled||djTransitioning||!isPlaying)return;const next=getNextDjTrack();if(!next){showToast('Keine weiteren lokalen Songs für den DJ-Mix gefunden.');return;}
-    djTransitioning=true;const base=Math.max(0,Math.min(1,Number(localStorage.getItem('wave_volume')??audio.volume))),fade=Math.max(900,Math.min(2600,djTransitionWindow*180));
-    showToast('AI DJ mixt jetzt zu „'+next.title+'“');
-    try{
-      await djFadeVolume(audio.volume,0,fade);audio.pause();audio.volume=0;playTrackById(next.id);
-      await new Promise(resolve=>{if(!audio.paused)return resolve();const done=()=>resolve();audio.addEventListener('playing',done,{once:true});setTimeout(done,1800);});
-      if(!audio.paused)await djFadeVolume(0,base,fade);audio.volume=base;saveDjState();
-    }catch(error){audio.volume=base;showToast('DJ-Übergang konnte nicht abgeschlossen werden.');console.warn('WAVE DJ transition failed:',error);}
-    finally{djTransitioning=false;if(currentView==='dj')renderView();}
+  function djApplyCrossfade(progress, baseVolume) {
+    const p=Math.max(0,Math.min(1,progress)), angle=p*Math.PI/2; djCrossfadeValue=p;
+    audio.volume=Math.max(0,Math.min(1,baseVolume*Math.cos(angle)));
+    djIncomingAudio.volume=Math.max(0,Math.min(1,baseVolume*Math.sin(angle)));
+    const slider=document.getElementById('djCrossfader'); if(slider&&!djCrossfadeOverride)slider.value=Math.round(p*100);
+    const label=document.getElementById('djMixPercent'); if(label)label.textContent=Math.round(p*100)+'% DECK B';
   }
-  audio.addEventListener('timeupdate',()=>{if(djModeEnabled&&isPlaying&&Number.isFinite(audio.duration)&&audio.duration>0&&audio.duration-audio.currentTime<=djTransitionWindow)startDjTransition();});
+  function setDjCrossfader(value) {
+    if(!djTransitioning)return; djCrossfadeOverride=true;
+    const base=Math.max(0,Math.min(1,Number(localStorage.getItem('wave_volume')??0.85)));
+    djApplyCrossfade(Number(value)/100,base);
+  }
+  function djWaitForBarBoundary() {
+    const bpm=Number(djAnalysisCache[tracks[currentTrackIndex]?.id]?.bpm)*(Number(audio.playbackRate)||1);
+    if(!bpm||bpm<50||bpm>220)return Promise.resolve();
+    const bar=240/bpm, remainder=audio.currentTime%bar, wait=remainder<0.08?0:bar-remainder, remaining=audio.duration-audio.currentTime;
+    if(wait>0.08&&wait<1.6&&remaining>wait+7)return new Promise(resolve=>setTimeout(resolve,wait*1000));
+    return Promise.resolve();
+  }
+  async function startDjTransition(force=false) {
+    if(!djModeEnabled||djTransitioning||!isPlaying||!audio.src)return;
+    const remaining=Number.isFinite(audio.duration)?audio.duration-audio.currentTime:Infinity;
+    if(!force&&remaining>djTransitionWindow)return;
+    const next=getNextDjTrack();
+    if(!next){if(!djNoNextNotified){showToast('Keine weiteren lokalen Songs für den DJ-Mix gefunden.');djNoNextNotified=true;}return;}
+    djTransitioning=true;djCrossfadeOverride=false;djActiveNextTrack=next;
+    const base=Math.max(0,Math.min(1,Number(localStorage.getItem('wave_volume')??0.85)));
+    const fadeMs=Math.max(6000,Math.min(14000,(djTransitionWindow-2)*850));
+    const current=tracks[currentTrackIndex], currentAnalysis=current?djAnalysisCache[current.id]:null;
+    let nextAnalysis=djAnalysisCache[next.id];
+    try {
+      if(!nextAnalysis?.bpm)nextAnalysis=await analyzeDjTrack(next);
+      await djWaitForBarBoundary();
+      connectDjIncomingDeck();
+      if(vocalAudioContext?.state==='suspended')await vocalAudioContext.resume();
+      djIncomingAudio.pause();djIncomingAudio.src=next.audioUrl;djIncomingAudio.playbackRate=1;
+      const bpmA=Number(currentAnalysis?.bpm)*(Number(audio.playbackRate)||1),bpmB=Number(nextAnalysis?.bpm);
+      if(bpmA&&bpmB)djIncomingAudio.playbackRate=Math.max(0.90,Math.min(1.10,bpmA/bpmB));
+      if('preservesPitch'in djIncomingAudio)djIncomingAudio.preservesPitch=true;
+      if('webkitPreservesPitch'in djIncomingAudio)djIncomingAudio.webkitPreservesPitch=true;
+      djIncomingAudio.currentTime=0;djIncomingAudio.volume=0;
+      await new Promise((resolve,reject)=>{
+        const timer=setTimeout(()=>reject(new Error('Der nächste Song konnte nicht geladen werden.')),12000);
+        const ready=()=>{clearTimeout(timer);djIncomingAudio.removeEventListener('canplay',ready);resolve();};
+        djIncomingAudio.addEventListener('canplay',ready,{once:true});
+        djIncomingAudio.addEventListener('error',()=>{clearTimeout(timer);reject(new Error('Audiodatei nicht lesbar.'));},{once:true});
+        djIncomingAudio.load();if(djIncomingAudio.readyState>=3)ready();
+      });
+      await djIncomingAudio.play();recordPlay(next);showToast('Beatmatch-Crossfade zu „'+next.title+'“');
+      const started=performance.now();
+      await new Promise(resolve=>{
+        const frame=now=>{const p=Math.min(1,(now-started)/fadeMs);if(!djCrossfadeOverride)djApplyCrossfade(p,base);if(p<1)requestAnimationFrame(frame);else resolve();};
+        requestAnimationFrame(frame);
+      });
+      const position=djIncomingAudio.currentTime,rate=djIncomingAudio.playbackRate,nextIndex=tracks.findIndex(t=>t.id===next.id);
+      if(nextIndex<0)throw new Error('Der nächste Song ist nicht mehr in der Bibliothek.');
+      audio.pause();audio.volume=0;audio.src=next.audioUrl;audio.load();
+      await new Promise((resolve,reject)=>{
+        const timer=setTimeout(()=>reject(new Error('Deck-Wechsel hat zu lange gedauert.')),8000);
+        const ready=()=>{clearTimeout(timer);audio.removeEventListener('loadedmetadata',ready);resolve();};
+        audio.addEventListener('loadedmetadata',ready,{once:true});if(audio.readyState>=1)ready();
+      });
+      audio.currentTime=Math.min(position,Math.max(0,audio.duration-0.2));audio.playbackRate=rate;
+      if('preservesPitch'in audio)audio.preservesPitch=true;if('webkitPreservesPitch'in audio)audio.webkitPreservesPitch=true;
+      if(vocalAudioContext?.state==='suspended')await vocalAudioContext.resume();
+      await audio.play();currentTrackIndex=nextIndex;djIncomingAudio.volume=base;
+      await new Promise(resolve=>{
+        const startedAt=performance.now(),duration=260;
+        const frame=now=>{const p=Math.min(1,(now-startedAt)/duration);audio.volume=base*p;djIncomingAudio.volume=base*(1-p);if(p<1)requestAnimationFrame(frame);else resolve();};
+        requestAnimationFrame(frame);
+      });
+      djIncomingAudio.pause();djIncomingAudio.removeAttribute('src');djIncomingAudio.load();
+      audio.volume=base;djCrossfadeValue=0;djCrossfadeOverride=false;djActiveNextTrack=null;isPlaying=true;
+      saveDjState();updatePlayerUI();renderView();
+    } catch(error) {
+      console.warn('WAVE DJ crossfade failed:',error);djIncomingAudio.pause();djIncomingAudio.removeAttribute('src');djIncomingAudio.load();
+      audio.volume=base;djIncomingAudio.volume=0;djCrossfadeOverride=false;djActiveNextTrack=null;
+      showToast('Crossfade nicht möglich: '+(error.message||'Audio konnte nicht geladen werden.'));
+    } finally {djTransitioning=false;if(currentView==='dj')renderView();}
+  }
+  djIncomingAudio.addEventListener('error',()=>{if(djTransitioning)console.warn('WAVE incoming DJ deck error',djIncomingAudio.error);});
+  audio.addEventListener('timeupdate',()=>{if(djModeEnabled&&isPlaying&&Number.isFinite(audio.duration)&&audio.duration>0&&audio.duration-audio.currentTime<=djTransitionWindow)startDjTransition(false);});
+  function djWaveMarkup(track) {
+    const bars=djAnalysisCache[track?.id]?.waveform||[];
+    return '<div class="dj-wave" aria-label="Audio waveform">'+Array.from({length:64},(_,i)=>'<i style="height:'+Math.max(4,Math.round((bars[i]||0.08)*42))+'px"></i>').join('')+'</div>';
+  }
   function renderDjView() {
-    const current=tracks[currentTrackIndex], next=djSetlist.map(id=>tracks.find(t=>t.id===id)).find(Boolean), ca=current?djAnalysisCache[current.id]:null, na=next?djAnalysisCache[next.id]:null, count=djLocalTracks().length;
-    const status=djModeEnabled?'AUTO DJ AKTIV':'AUTO DJ BEREIT', toggle=djModeEnabled?'DJ Mode stoppen':'▶ DJ Mode starten';
-    let list=djSetlist.slice(1).map((id,i)=>{const t=tracks.find(x=>x.id===id);if(!t)return '';const a=djAnalysisCache[id];return '<div class="dj-set-item"><div class="dj-set-index">'+(i+1)+'</div><div class="dj-set-info"><b>'+escapeWrappedText(t.title)+'</b><small>'+escapeWrappedText(t.artist)+(a?.bpm?' · '+a.bpm+' BPM':'')+'</small></div></div>';}).join('');
-    return `<section class="dj-hero"><div><div class="dj-kicker">WAVE SMART MIX ENGINE</div><h2>Dein Sound. Dein Mix. Dein DJ.</h2><p>WAVE analysiert deine lokal gespeicherten Songs, vergleicht Tempo, Energie und musikalische Metadaten und plant daraus passende Übergänge. Die Analyse läuft offline auf deinem PC – keine Cloud-KI und kein Upload deiner Musik.</p><div class="dj-controls"><span class="dj-live ${djModeEnabled?'active':''}">${status}</span><button class="btn-primary" onclick="setDjEnabled(!djModeEnabled)">${toggle}</button><button class="btn-secondary" id="djBuildBtn" onclick="buildDjSet()">✦ Smart DJ Set erstellen</button></div></div><div style="font-size:76px">🎧</div></section>
-    <div class="dj-grid"><article class="dj-card"><span>Lokale Songs</span><strong>${count}</strong><small>Verfügbare Titel für den Mix</small></article><article class="dj-card"><span>Geplante Übergänge</span><strong>${djSetlist.length}</strong><small>In deinem Smart DJ Set</small></article><article class="dj-card"><span>Aktueller BPM-Wert</span><strong>${ca?.bpm?ca.bpm+' BPM':'—'}</strong><small>${current?escapeWrappedText(current.title):'Noch kein Song ausgewählt'}</small></article></div>
-    <section class="dj-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap"><div><span>ÜBERGANGS-EINSTELLUNGEN</span><h3 style="margin-top:7px">Automatische Mix-Steuerung</h3></div><b id="djWindowValue">${djTransitionWindow} s</b></div><div class="dj-controls"><label class="dj-control">Übergangsfenster <input type="range" min="4" max="20" step="1" value="${djTransitionWindow}" oninput="setDjTransitionWindow(this.value)"></label><span class="dj-note">WAVE startet den weichen Lautstärke-Übergang so viele Sekunden vor Songende.</span></div></section>
-    <section class="dj-card" style="margin-top:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><span>SMART SETLIST</span><h3 style="margin-top:7px">Deine nächste DJ-Session</h3></div><button class="btn-secondary" onclick="switchView('library')">Bibliothek öffnen</button></div>${next?'<div class="dj-set-item" style="margin-top:14px"><div class="dj-set-index">NEXT</div><div class="dj-set-info"><b>'+escapeWrappedText(next.title)+'</b><small>'+escapeWrappedText(next.artist)+(na?.bpm?' · '+na.bpm+' BPM':'')+'</small></div><span class="dj-live">GEPLANT</span></div>':''}${list?'<div class="dj-setlist">'+list+'</div>':'<div class="dj-empty" style="margin-top:14px">Noch kein Smart Set erstellt.<br>Starte die lokale Analyse, damit WAVE passende Songs zusammenstellen kann.</div>'}</section>
-    <p class="dj-note">Hinweis: Dies ist eine lokale, signalbasierte Smart-DJ-Analyse und kein verbundenes generatives KI-Modell. Die Übergänge verwenden einen automatischen Fade zwischen Songs; echtes Beatmatching und getrennte Stem-Mixes sind noch nicht enthalten. Die Analyse funktioniert am zuverlässigsten mit lokal importierten Audiodateien.</p>`;
+    const current=tracks[currentTrackIndex],next=djActiveNextTrack||djSetlist.map(id=>tracks.find(t=>t.id===id)).find(Boolean);
+    const ca=current?djAnalysisCache[current.id]:null,na=next?djAnalysisCache[next.id]:null,count=djLocalTracks().length;
+    const status=djTransitioning?'LIVE MIXING':djModeEnabled?'AUTO DJ ON':'STANDBY';
+    const currentTitle=current?escapeWrappedText(current.title):'Kein Deck geladen',currentArtist=current?escapeWrappedText(current.artist):'Wähle einen Song aus deiner Bibliothek';
+    const nextTitle=next?escapeWrappedText(next.title):'Nächster Track wartet',nextArtist=next?escapeWrappedText(next.artist):'Erstelle zuerst ein Smart DJ Set';
+    const bpmA=ca?.bpm?Math.round(ca.bpm*(audio.playbackRate||1)):'—',bpmB=na?.bpm?Math.round(na.bpm):'—';
+    const list=djSetlist.map((id,i)=>{const t=tracks.find(x=>x.id===id);if(!t)return '';const a=djAnalysisCache[id];return '<div class="dj-set-item"><div class="dj-set-index">'+String(i+1).padStart(2,'0')+'</div><div class="dj-set-info"><b>'+escapeWrappedText(t.title)+'</b><small>'+escapeWrappedText(t.artist)+(a?.bpm?' · '+a.bpm+' BPM':'')+'</small></div><span class="dj-deck-state">QUEUED</span></div>';}).join('');
+    return `<section class="dj-console"><div class="dj-console-head"><div><div class="dj-console-brand">W A V E &nbsp; / &nbsp; PERFORMANCE MODE</div><h2>DJ Studio<span style="color:#a78bfa">.</span></h2><p class="dj-console-sub">Zwei Decks. Ein Flow. WAVE analysiert deine lokalen Tracks und mixt sie mit Tempoanpassung und überlappenden Equal-Power-Übergängen ineinander.</p><div class="dj-console-actions"><span class="dj-engine-pill ${djModeEnabled?'on':''}"><i class="dj-engine-dot"></i>${status}</span><button class="btn-primary" onclick="setDjEnabled(!djModeEnabled)">${djModeEnabled?'DJ Mode stoppen':'▶ Auto DJ starten'}</button><button class="btn-secondary" id="djBuildBtn" onclick="buildDjSet()">✦ Smart Set generieren</button></div></div><div style="font-size:66px;filter:drop-shadow(0 0 28px #8b5cf688)">🎚️</div></div></section>
+    <div class="dj-deck-grid"><article class="dj-deck"><div class="dj-deck-top"><span class="dj-deck-tag">DECK A / ON AIR</span><span class="dj-deck-state">${current?'PLAYING':'EMPTY'}</span></div><div class="dj-deck-art"><div class="dj-vinyl"></div></div><div class="dj-deck-title">${currentTitle}</div><div class="dj-deck-artist">${currentArtist}</div><div class="dj-deck-metrics"><div class="dj-metric"><small>DETECTED BPM</small><b>${bpmA}</b></div><div class="dj-metric"><small>TRACK LENGTH</small><b>${current&&Number.isFinite(audio.duration)?formatTime(audio.duration):'—'}</b></div></div>${djWaveMarkup(current||{})}<div class="dj-deck-foot"><span>MAIN OUTPUT</span><span>${current&&Number.isFinite(audio.currentTime)?formatTime(audio.currentTime):'0:00'} / ${current&&Number.isFinite(audio.duration)?formatTime(audio.duration):'0:00'}</span></div></article>
+    <article class="dj-deck deck-b"><div class="dj-deck-top"><span class="dj-deck-tag">DECK B / NEXT IN MIX</span><span class="dj-deck-state">${djTransitioning?'CROSSFADING':next?'READY':'STANDBY'}</span></div><div class="dj-deck-art"><div class="dj-vinyl"></div></div><div class="dj-deck-title">${nextTitle}</div><div class="dj-deck-artist">${nextArtist}</div><div class="dj-deck-metrics"><div class="dj-metric"><small>DETECTED BPM</small><b>${bpmB}</b></div><div class="dj-metric"><small>TEMPO MATCH</small><b>${ca?.bpm&&na?.bpm?Math.round(Math.max(.9,Math.min(1.1,(ca.bpm*(audio.playbackRate||1))/na.bpm))*100)+'%':'AUTO'}</b></div></div>${djWaveMarkup(next||{})}<div class="dj-deck-foot"><span>INCOMING DECK</span><span>${djTransitioning?Math.round(djCrossfadeValue*100)+'% MIXED':'WAITING'}</span></div></article></div>
+    <section class="dj-mixer"><div class="dj-mixer-head"><div><div class="dj-mixer-title">MASTER MIXER / CROSSFADER</div><div class="dj-mixer-sub">Der Crossfader zeigt den laufenden Übergang zwischen Deck A und Deck B.</div></div><span class="dj-engine-pill ${djTransitioning?'on':''}">${djTransitioning?'BLENDING':'AUTO MIX READY'}</span></div><div class="dj-crossfader-wrap"><div class="dj-crossfader-labels"><span>DECK A</span><span>DECK B</span></div><input id="djCrossfader" class="dj-crossfader" type="range" min="0" max="100" value="${Math.round(djCrossfadeValue*100)}" disabled><div class="dj-mix-readout" id="djMixPercent">${Math.round(djCrossfadeValue*100)}% DECK B</div></div><div class="dj-mixer-footer"><span>Equal-power blend · beat-aware start · pitch-preserving tempo match</span><span>${djTransitioning?'LIVE TRANSITION':'AUTOMATIC'}</span></div><div class="dj-setting-row"><label>Mix-Startfenster <input type="range" min="8" max="24" step="1" value="${djTransitionWindow}" oninput="setDjTransitionWindow(this.value)"><b id="djWindowValue">${djTransitionWindow}s</b></label><span class="dj-note">Längere Fenster geben WAVE mehr Zeit für einen längeren Mix.</span></div></section>
+    <section class="dj-set-panel"><div class="dj-set-heading"><div><small>YOUR NEXT SESSION</small><h3>Smart DJ Setlist</h3></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn-secondary" onclick="clearDjSet()">Setlist leeren</button><button class="btn-secondary" onclick="switchView('library')">Bibliothek</button></div></div>${list||'<div class="dj-empty" style="margin-top:14px">Deine Setlist ist noch leer.<br>Erstelle ein Smart Set, um passende Tracks zu sortieren und automatisch zu mixen.</div>'}</section>
+    <p class="dj-note">Die BPM-Erkennung und Taktposition sind Schätzungen aus dem Audiosignal. Das Beatmatching passt das Tempo innerhalb von ±10 % an und erhält nach Möglichkeit die Tonhöhe. Nicht jeder Song hat einen klaren Beat oder einen passenden musikalischen Einstieg; bei solchen Tracks kann WAVE keinen perfekten Club-Mix garantieren.</p>`;
   }
 
   function renderView() {
