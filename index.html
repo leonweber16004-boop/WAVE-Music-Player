@@ -1774,7 +1774,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
     if (repeatMode === 2) {
       audio.currentTime = 0;
       audio.play().catch(() => showToast('Song konnte nicht erneut gestartet werden.'));
-    } else if (playQueue.length || repeatMode === 1 || isShuffle || currentTrackIndex < tracks.length - 1) {
+    } else if (djModeEnabled || playQueue.length || repeatMode === 1 || isShuffle || currentTrackIndex < tracks.length - 1) {
       nextTrack();
     } else {
       isPlaying = false;
@@ -2127,6 +2127,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
   function nextTrack(manual) {
     if (manual) { wrappedStats.skips = (wrappedStats.skips || 0) + 1; saveWrappedStats(); }
     if (!tracks.length) return;
+    if (djModeEnabled && !manual) { const smartNext = getNextDjTrack(); if (smartNext) { playTrackById(smartNext.id); return; } }
     if (playQueue.length) {
       const queuedId = playQueue.shift();
       persistPlayQueue();
@@ -2746,7 +2747,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
       <button class="nav-btn ${currentView === 'playlist' && activePlaylistId === pl.id ? 'active' : ''}"
               onclick="switchView('playlist', '${pl.id}')">
         <svg viewBox="0 0 24 24"><path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z"/></svg>
-        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${pl.name}</span>
+        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeWrappedText(pl.name)}</span>
       </button>
     `).join('');
   }
@@ -3157,7 +3158,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
   function renderDjView() {
     const current=tracks[currentTrackIndex], next=djSetlist.map(id=>tracks.find(t=>t.id===id)).find(Boolean), ca=current?djAnalysisCache[current.id]:null, na=next?djAnalysisCache[next.id]:null, count=djLocalTracks().length;
     const status=djModeEnabled?'AUTO DJ AKTIV':'AUTO DJ BEREIT', toggle=djModeEnabled?'DJ Mode stoppen':'▶ DJ Mode starten';
-    let list=djSetlist.map((id,i)=>{const t=tracks.find(x=>x.id===id);if(!t)return '';const a=djAnalysisCache[id];return '<div class="dj-set-item"><div class="dj-set-index">'+(i+1)+'</div><div class="dj-set-info"><b>'+escapeWrappedText(t.title)+'</b><small>'+escapeWrappedText(t.artist)+(a?.bpm?' · '+a.bpm+' BPM':'')+'</small></div></div>';}).join('');
+    let list=djSetlist.slice(1).map((id,i)=>{const t=tracks.find(x=>x.id===id);if(!t)return '';const a=djAnalysisCache[id];return '<div class="dj-set-item"><div class="dj-set-index">'+(i+1)+'</div><div class="dj-set-info"><b>'+escapeWrappedText(t.title)+'</b><small>'+escapeWrappedText(t.artist)+(a?.bpm?' · '+a.bpm+' BPM':'')+'</small></div></div>';}).join('');
     return `<section class="dj-hero"><div><div class="dj-kicker">WAVE SMART MIX ENGINE</div><h2>Dein Sound. Dein Mix. Dein DJ.</h2><p>WAVE analysiert deine lokal gespeicherten Songs, vergleicht Tempo, Energie und musikalische Metadaten und plant daraus passende Übergänge. Die Analyse läuft offline auf deinem PC – keine Cloud-KI und kein Upload deiner Musik.</p><div class="dj-controls"><span class="dj-live ${djModeEnabled?'active':''}">${status}</span><button class="btn-primary" onclick="setDjEnabled(!djModeEnabled)">${toggle}</button><button class="btn-secondary" id="djBuildBtn" onclick="buildDjSet()">✦ Smart DJ Set erstellen</button></div></div><div style="font-size:76px">🎧</div></section>
     <div class="dj-grid"><article class="dj-card"><span>Lokale Songs</span><strong>${count}</strong><small>Verfügbare Titel für den Mix</small></article><article class="dj-card"><span>Geplante Übergänge</span><strong>${djSetlist.length}</strong><small>In deinem Smart DJ Set</small></article><article class="dj-card"><span>Aktueller BPM-Wert</span><strong>${ca?.bpm?ca.bpm+' BPM':'—'}</strong><small>${current?escapeWrappedText(current.title):'Noch kein Song ausgewählt'}</small></article></div>
     <section class="dj-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap"><div><span>ÜBERGANGS-EINSTELLUNGEN</span><h3 style="margin-top:7px">Automatische Mix-Steuerung</h3></div><b id="djWindowValue">${djTransitionWindow} s</b></div><div class="dj-controls"><label class="dj-control">Übergangsfenster <input type="range" min="4" max="20" step="1" value="${djTransitionWindow}" oninput="setDjTransitionWindow(this.value)"></label><span class="dj-note">WAVE startet den weichen Lautstärke-Übergang so viele Sekunden vor Songende.</span></div></section>
@@ -3208,8 +3209,8 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
                       : '<svg width="20" height="20" viewBox="0 0 24 24" fill="#000"><path d="M8 5v14l11-7z"/></svg>'}
                   </button>
                 </div>
-                <div class="card-title">${t.title}</div>
-                <div class="card-artist">${t.artist}</div>
+                <div class="card-title">${escapeWrappedText(t.title)}</div>
+                <div class="card-artist">${escapeWrappedText(t.artist)}</div>
                 <span class="status-badge ${t.audioUrl ? 'ready' : ''}">
                   ${t.audioUrl ? '● Bereit zum Abspielen' : '○ MP3 auswählen'}
                 </span>
