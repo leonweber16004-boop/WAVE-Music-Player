@@ -1,11 +1,22 @@
+# WAVE Changelog
+
+## 1.4.0 – MEGA DJ UPDATE
+- Added AI DJ Studio with offline BPM and energy analysis for locally imported songs.
+- Added Smart DJ set generation that orders tracks by tempo, energy and metadata similarity.
+- Added automatic fade transitions with configurable transition timing.
+- DJ mode prioritizes the saved playback queue and falls back to compatible local tracks.
+- DJ preferences, analysis results and generated setlists are stored locally.
+- Improved escaping of user-provided track and playlist metadata in rendered views.
+- Added a release-time JavaScript syntax and data-preservation validation step.
+- Preserved the existing IndexedDB audio database, local MP3 files, Wrapped statistics and user preferences.
+
 ## 1.3.2 – Free Music & Audio Update
 - Added a Free Music tab powered by the Internet Archive, restricted to entries marked CC0 / Public Domain.
 - Free catalog tracks stream directly and are not copied into the local MP3 database.
 - Reworked home-card playback using delegated click handling to avoid fragile inline event references.
-- Added adaptive loudness stabilization and peak compression for a more consistent listening level.
+- Added adaptive loudness stabilization and peak compression.
 - Preserved the existing local music library, IndexedDB database, Wrapped statistics and preferences.
 
-# WAVE Changelog
 
 ## 1.3.1 – Karaoke Update
 - Replaced the Live Lyrics presentation with a dedicated Karaoke Studio.
