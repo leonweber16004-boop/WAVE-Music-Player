@@ -751,7 +751,7 @@
       padding: 20px 18px 120px 18px;
     }
     .player-right {
-      display: none;
+      display: flex;
     }
     .player-left {
       width: 42%;
@@ -977,6 +977,57 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
 .track-table{min-width:680px}
 @media(max-width:1050px){.player-bar{padding-left:16px;padding-right:16px}.player-left{min-width:150px}.player-controls{gap:12px}.player-right{gap:7px}.volume-slider{width:72px}}
 @media(hover:none){.card-play-btn{opacity:1;transform:none}}
+
+
+/* WAVE 1.1.0 — Personal Studio, desktop polish and persistent controls */
+.wave-settings-page{max-width:1120px;margin:0 auto 34px}
+.wave-settings-hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:34px 38px;margin-bottom:22px;border:1px solid #ffffff18;border-radius:26px;background:radial-gradient(circle at 85% 20%,color-mix(in srgb,var(--green) 28%,transparent),transparent 34%),linear-gradient(125deg,#151b24,#10111a 60%,#171126);box-shadow:0 20px 60px #0005}
+.wave-settings-hero h2{font-size:clamp(25px,4vw,38px);font-weight:900;letter-spacing:-1.3px;margin:12px 0 8px}
+.wave-settings-hero p{color:#aab4c2;line-height:1.55;max-width:620px}
+.wave-settings-orb{width:88px;height:88px;flex:0 0 88px;border-radius:26px;display:grid;place-items:center;font-size:42px;color:white;background:linear-gradient(145deg,var(--green),#7654d9);box-shadow:0 0 55px var(--green-glow)}
+.wave-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.wave-settings-card{min-width:0;padding:23px;border:1px solid #ffffff12;border-radius:20px;background:linear-gradient(145deg,var(--bg-card),color-mix(in srgb,var(--bg-card) 75%,#25243a));box-shadow:0 12px 32px #0002}
+.wave-settings-card-head{display:flex;align-items:center;gap:13px;margin-bottom:20px}
+.wave-settings-card-head h3{font-size:17px;font-weight:850;margin-bottom:3px}
+.wave-settings-card-head p{font-size:12px;color:var(--text-muted)}
+.wave-settings-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;color:var(--green);font-size:20px;background:var(--green-glow)}
+.wave-setting-field{display:flex;flex-direction:column;gap:9px;margin:14px 0;color:#dfe4ec;font-size:13px;font-weight:700}
+.wave-setting-field select{width:100%;padding:12px 14px;border:1px solid #ffffff20;border-radius:12px;background:#111720;color:#fff;outline:none}
+.wave-color-swatches{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wave-color-swatch{width:27px;height:27px;border-radius:50%;border:3px solid transparent;background:var(--swatch);cursor:pointer;box-shadow:0 0 0 1px #ffffff30}
+.wave-color-swatch.selected{outline:2px solid white;outline-offset:3px}
+.wave-color-swatches input{width:34px;height:34px;border:0;background:transparent;cursor:pointer}
+.wave-setting-toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-top:1px solid #ffffff10;cursor:pointer}
+.wave-setting-toggle span{display:flex;flex-direction:column;gap:4px}
+.wave-setting-toggle b{font-size:13px;color:#f2f4f8}
+.wave-setting-toggle small{font-size:11px;line-height:1.45;color:#929eae;max-width:390px}
+.wave-setting-toggle input{position:absolute;opacity:0;pointer-events:none}
+.wave-setting-toggle i{width:44px;height:25px;flex:0 0 44px;border-radius:99px;background:#414752;position:relative;transition:.2s}
+.wave-setting-toggle i:after{content:"";position:absolute;width:19px;height:19px;left:3px;top:3px;border-radius:50%;background:white;transition:.2s}
+.wave-setting-toggle input:checked+i{background:var(--green);box-shadow:0 0 18px var(--green-glow)}
+.wave-setting-toggle input:checked+i:after{transform:translateX(19px)}
+.wave-settings-note{font-size:11px;line-height:1.55;color:#8e9aaa;padding:12px 13px;border-radius:12px;background:#ffffff08;margin-top:12px}
+.wave-settings-stat{display:flex;justify-content:space-between;padding:11px 2px;border-top:1px solid #ffffff10;font-size:13px;color:#aab4c2}
+.wave-settings-stat b{color:#fff;font-size:15px}
+.wave-settings-shortcuts{display:grid;gap:12px;font-size:12px;color:#b8c2d0}
+.wave-settings-shortcuts span{display:flex;align-items:center;gap:5px}
+.wave-settings-shortcuts kbd{padding:4px 7px;border-radius:6px;border:1px solid #ffffff24;background:#ffffff0b;color:#fff;font:600 11px inherit}
+.wave-settings-backup{margin-top:20px}
+.wave-settings-footer{text-align:center;color:#687587;font-size:10px;letter-spacing:1.6px;padding:22px 0}
+.wave-compact-cards .cards-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.wave-compact-cards .album-card{padding:11px}
+.wave-no-glow .logo-icon,.wave-no-glow .wave-settings-orb{box-shadow:none}
+.wave-reduce-motion *, .wave-reduce-motion *:before, .wave-reduce-motion *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+.player-right{display:flex!important;min-width:245px;flex:0 1 30%;gap:clamp(5px,1vw,12px)}
+.player-right .lyrics-toggle{display:inline-flex!important;align-items:center;justify-content:center;white-space:nowrap;min-height:36px;padding:8px 11px;border:1px solid #ffffff20;border-radius:999px;background:#ffffff0b;color:#f3f5f8;font-size:12px;font-weight:750;cursor:pointer;visibility:visible;opacity:1;position:relative;z-index:2}
+.player-right .lyrics-toggle:hover{border-color:var(--green);background:var(--green-glow);color:#fff}
+.player-bar{gap:12px;padding-left:clamp(10px,2vw,24px);padding-right:clamp(10px,2vw,24px)}
+.player-left{min-width:150px;flex:1 1 27%}
+.player-center{min-width:260px;flex:1 1 42%}
+.volume-slider{width:clamp(55px,7vw,95px)}
+@media(max-width:1100px){.player-right{min-width:205px}.player-right .lyrics-toggle{padding:7px 8px;font-size:11px}.player-left{min-width:125px}.player-center{min-width:230px}.player-controls{gap:10px}}
+@media(max-width:850px){.wave-settings-grid{grid-template-columns:1fr}.player-bar{height:104px;flex-wrap:wrap;justify-content:center;padding:8px 10px}.player-left{display:none}.player-center{width:100%;max-width:none;min-width:0;order:1}.player-right{width:100%;min-width:0;justify-content:center;order:2}.player-right .volume-slider{width:70px}}
+@media(max-width:520px){.wave-settings-hero{padding:24px}.wave-settings-orb{width:58px;height:58px;flex-basis:58px;font-size:28px}.player-right{gap:5px}.player-right .lyrics-toggle{font-size:10px;padding:6px 8px}}
 
 </style>
 </head>
@@ -1366,8 +1417,8 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
   }
 
   const wavePrefs = (() => {
-    try { return { language: 'de', accent: '#1db954', theme: 'dark', ...JSON.parse(localStorage.getItem('wave_preferences') || '{}') }; }
-    catch (_) { return { language: 'de', accent: '#1db954', theme: 'dark' }; }
+    try { return { language: 'de', accent: '#1db954', theme: 'dark', autoMetadata: true, compactCards: false, reduceMotion: false, glow: true, ...JSON.parse(localStorage.getItem('wave_preferences') || '{}') }; }
+    catch (_) { return { language: 'de', accent: '#1db954', theme: 'dark', autoMetadata: true, compactCards: false, reduceMotion: false, glow: true }; }
   })();
   const waveText = {
     de: {menu:'Menü',home:'Startseite',search:'Suche',library:'Deine Bibliothek',favorites:'Favoriten',queue:'Warteschlange',history:'Zuletzt gehört',wrapped:'WAVE Wrapped',settings:'Einstellungen',settingsTitle:'Einstellungen',settingsSubtitle:'Passe WAVE an deinen Geschmack an.',language:'Sprache',languageHelp:'Wähle die Sprache der Oberfläche.',german:'Deutsch',english:'Englisch',appearance:'Darstellung',accent:'Akzentfarbe',theme:'Design',dark:'Dunkel',amoled:'AMOLED Schwarz',saved:'Einstellungen gespeichert.',homeSongs:'Deine Songs',allTracks:'Alle Titel'},
@@ -1379,6 +1430,9 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
     root.style.setProperty('--green',wavePrefs.accent||'#1db954');
     root.style.setProperty('--green-glow',(wavePrefs.accent||'#1db954')+'59');
     const amoled=wavePrefs.theme==='amoled';
+    document.body.classList.toggle('wave-compact-cards',!!wavePrefs.compactCards);
+    document.body.classList.toggle('wave-reduce-motion',!!wavePrefs.reduceMotion);
+    document.body.classList.toggle('wave-no-glow',!wavePrefs.glow);
     root.style.setProperty('--bg-main',amoled?'#000000':'#09090b');
     root.style.setProperty('--bg-sidebar',amoled?'#000000':'#040406');
     root.style.setProperty('--bg-card',amoled?'#090909':'#121216');
@@ -1390,7 +1444,25 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
   }
   function setWavePreference(key,value) { wavePrefs[key]=value; localStorage.setItem('wave_preferences',JSON.stringify(wavePrefs)); applyWavePrefs(); if(currentView==='settings')renderView(); showToast(wt('saved')); }
   function renderSettingsView(container) {
-    container.innerHTML = '<section class="queue-panel" style="max-width:900px"><div class="queue-head"><div><span class="wave-v3-tag">WAVE PERSONAL</span><h2 style="margin-top:12px">'+wt('settingsTitle')+'</h2><p style="color:#9ba8b7;font-size:13px;margin-top:5px">'+wt('settingsSubtitle')+'</p></div></div><div class="history-grid" style="margin-top:18px"><div class="history-card"><span>'+wt('language')+'</span><strong>'+wt('languageHelp')+'</strong><select aria-label="'+wt('language')+'" onchange="setWavePreference(\'language\',this.value)" style="margin-top:12px;background:#171b22;color:#fff;border:1px solid #ffffff25;border-radius:10px;padding:11px;width:100%"><option value="de" '+(wavePrefs.language==='de'?'selected':'')+'>'+wt('german')+'</option><option value="en" '+(wavePrefs.language==='en'?'selected':'')+'>'+wt('english')+'</option></select></div><div class="history-card"><span>'+wt('appearance')+'</span><strong>'+wt('theme')+'</strong><select aria-label="'+wt('theme')+'" onchange="setWavePreference(\'theme\',this.value)" style="margin-top:12px;background:#171b22;color:#fff;border:1px solid #ffffff25;border-radius:10px;padding:11px;width:100%"><option value="dark" '+(wavePrefs.theme==='dark'?'selected':'')+'>'+wt('dark')+'</option><option value="amoled" '+(wavePrefs.theme==='amoled'?'selected':'')+'>'+wt('amoled')+'</option></select><label style="display:block;margin-top:18px;color:#a1a1aa;font-size:12px">'+wt('accent')+'</label><input aria-label="'+wt('accent')+'" type="color" value="'+wavePrefs.accent+'" onchange="setWavePreference(\'accent\',this.value)" style="width:100%;height:42px;margin-top:8px;background:#171b22;border:1px solid #ffffff25;border-radius:10px;padding:5px;cursor:pointer"></div></div></section>';
+    const toggle=(key,title,desc)=>'<label class="wave-setting-toggle"><span><b>'+title+'</b><small>'+desc+'</small></span><input type="checkbox" '+(wavePrefs[key]?'checked':'')+' onchange="setWavePreference(\''+key+'\',this.checked)"><i></i></label>';
+    const colorChoices=['#1db954','#8b5cf6','#3b82f6','#f97316','#ec4899','#06b6d4','#eab308','#f43f5e'];
+    container.innerHTML = '<section class="wave-settings-page"><div class="wave-settings-hero"><div><span class="wave-v3-tag">WAVE PERSONAL STUDIO</span><h2>Dein WAVE. Dein Style.</h2><p>Gestalte Oberfläche, Wiedergabe und Musikerkennung ganz nach deinem Geschmack.</p></div><div class="wave-settings-orb">♫</div></div>'+
+      '<div class="wave-settings-grid">'+
+      '<article class="wave-settings-card"><div class="wave-settings-card-head"><span class="wave-settings-icon">✦</span><div><h3>Oberfläche</h3><p>Farben und Erscheinungsbild</p></div></div>'+
+      '<label class="wave-setting-field"><span>Design</span><select onchange="setWavePreference(\'theme\',this.value)"><option value="dark" '+(wavePrefs.theme==='dark'?'selected':'')+'>WAVE Dark</option><option value="amoled" '+(wavePrefs.theme==='amoled'?'selected':'')+'>AMOLED Black</option></select></label>'+
+      '<div class="wave-setting-field"><span>Akzentfarbe</span><div class="wave-color-swatches">'+colorChoices.map(c=>'<button class="wave-color-swatch '+(wavePrefs.accent===c?'selected':'')+'" style="--swatch:'+c+'" aria-label="Farbe '+c+'" onclick="setWavePreference(\'accent\',\''+c+'\')"></button>').join('')+'<input type="color" value="'+wavePrefs.accent+'" aria-label="Eigene Akzentfarbe" onchange="setWavePreference(\'accent\',this.value)"></div></div>'+
+      toggle('glow','Glow-Effekte','Leuchtende Akzente und sanfte Schatten')+
+      toggle('compactCards','Kompakte Song-Karten','Mehr Songs gleichzeitig anzeigen')+
+      toggle('reduceMotion','Animationen reduzieren','Weniger Bewegung und Übergänge')+'</article>'+
+      '<article class="wave-settings-card"><div class="wave-settings-card-head"><span class="wave-settings-icon">⚙</span><div><h3>Musik & Bibliothek</h3><p>Wie WAVE deine Songs verwaltet</p></div></div>'+
+      toggle('autoMetadata','Online-Musikerkennung','Ergänzt unbekannte Künstler und Albumdaten über iTunes Search, wenn Internet verfügbar ist.')+
+      '<div class="wave-settings-note">Deine Audiodateien bleiben lokal. Für die Musikerkennung werden nur Suchbegriffe aus Titel und Dateiname an den Musik-Katalog gesendet. Offline funktioniert der normale Import weiterhin.</div>'+
+      '<div class="wave-settings-stat"><span>Lokale Songs</span><b>'+tracks.length+'</b></div><div class="wave-settings-stat"><span>Favoriten</span><b>'+favorites.length+'</b></div></article>'+
+      '<article class="wave-settings-card"><div class="wave-settings-card-head"><span class="wave-settings-icon">文</span><div><h3>Sprache</h3><p>Sprache der Oberfläche</p></div></div>'+
+      '<label class="wave-setting-field"><span>Anzeigesprache</span><select onchange="setWavePreference(\'language\',this.value)"><option value="de" '+(wavePrefs.language==='de'?'selected':'')+'>Deutsch</option><option value="en" '+(wavePrefs.language==='en'?'selected':'')+'>English</option></select></label><div class="wave-settings-note">Die Übersetzung wird schrittweise auf weitere Bereiche ausgedehnt.</div></article>'+
+      '<article class="wave-settings-card"><div class="wave-settings-card-head"><span class="wave-settings-icon">⌁</span><div><h3>Komfort</h3><p>Shortcuts und praktische Funktionen</p></div></div>'+
+      '<div class="wave-settings-shortcuts"><span><kbd>Space</kbd> Wiedergabe / Pause</span><span><kbd>Ctrl</kbd> + <kbd>O</kbd> Musik importieren</span><span><kbd>Ctrl</kbd> + <kbd>K</kbd> Suche öffnen</span><span><kbd>F11</kbd> Vollbild</span></div><button class="btn-secondary wave-settings-backup" onclick="exportWaveBackup()">↧ WAVE-Backup exportieren</button></article>'+
+      '</div><div class="wave-settings-footer">WAVE MUSIC PLAYER · PERSONAL STUDIO · Einstellungen werden auf diesem Gerät gespeichert.</div></section>';
   }
   let currentTrackIndex = 0;
   let isPlaying = false;
@@ -1566,17 +1638,45 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
   }
 
   function getTrackInfoFromFilename(fileName) {
-    const base = cleanFilePart(fileName);
-    const separators = [' - ', ' – ', ' — '];
+    let base = cleanFilePart(fileName).replace(/[_]+/g,' ').replace(/^\s*\d{1,3}[ ._-]+/,'').trim();
+    const separators = [' - ', ' – ', ' — ', ' | ', ' _-_ '];
     for (const sep of separators) {
       if (base.includes(sep)) {
-        const parts = base.split(sep);
-        return { artist: parts.shift().trim() || 'Unbekannter Künstler', title: parts.join(sep).trim() || base };
+        const parts = base.split(sep).map(x=>x.trim()).filter(Boolean);
+        if (parts.length >= 2) return { artist: parts.shift() || 'Unbekannter Künstler', title: parts.join(' - ') || base };
       }
     }
     return { title: base || 'Unbekannter Song', artist: 'Unbekannter Künstler' };
   }
 
+
+  async function enrichTrackMetadata(track) {
+    if (!track || !wavePrefs.autoMetadata || !navigator.onLine || track.artist !== 'Unbekannter Künstler') return false;
+    const query=String(track.title||'').replace(/\.(mp3|wav|m4a|ogg|aac|flac)$/i,'').trim();
+    if(query.length<2 || track._metadataLookup) return false;
+    track._metadataLookup=true;
+    try {
+      const response=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(query)+'&entity=song&limit=20&country=de');
+      if(!response.ok) return false;
+      const data=await response.json();
+      const norm=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+      const wanted=norm(query);
+      const similarity=(a,b)=>{if(!a||!b)return 0;if(a===b)return 1;const aa=new Set(a.split(' ')),bb=new Set(b.split(' '));const overlap=[...aa].filter(x=>bb.has(x)).length;return overlap/Math.max(aa.size,bb.size,1);};
+      const best=(data.results||[]).map(item=>({...item,_score:similarity(norm(item.trackName),wanted)})).sort((a,b)=>b._score-a._score)[0];
+      if(!best || best._score<0.72 || !best.artistName) return false;
+      const next={title:best.trackName||track.title,artist:best.artistName||track.artist};
+      syncWrappedTrackIdentity(track,next,track.fileName);
+      track.album=best.collectionName||track.album;
+      track.keywords=[track.title.toLowerCase(),track.artist.toLowerCase()];
+      if(best.artworkUrl100 && !track.artwork) track.artwork=best.artworkUrl100.replace(/100x100bb/g,'600x600bb').replace(/100x100/g,'600x600');
+      const db=await openWaveAudioDB();
+      await new Promise((resolve,reject)=>{const tx=db.transaction('audio','readwrite');const store=tx.objectStore('audio');const req=store.get(track.id);req.onsuccess=()=>{if(req.result){req.result.meta={...(req.result.meta||{}),title:track.title,artist:track.artist,album:track.album,keywords:track.keywords,artwork:track.artwork||''};store.put(req.result);}};tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
+      db.close();
+      renderAll();
+      return true;
+    } catch(error) { console.warn('WAVE: Online-Musikerkennung nicht verfügbar.',error); return false; }
+    finally { track._metadataLookup=false; }
+  }
 
   async function getFileFingerprint(file) {
     try {
@@ -1617,7 +1717,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
       return;
     }
 
-    let added = 0, replaced = 0, skipped = 0;
+    let added = 0, replaced = 0, skipped = 0;\n    const metadataTargets = [];
     for (const file of files) {
       const info = getTrackInfoFromFilename(file.name);
       const fingerprint = await getFileFingerprint(file);
