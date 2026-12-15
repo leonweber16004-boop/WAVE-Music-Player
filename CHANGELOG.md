@@ -1,5 +1,3 @@
-# WAVE Changelog
-
 ## 1.3.2 – Free Music & Audio Update
 - Added a Free Music tab powered by the Internet Archive, restricted to entries marked CC0 / Public Domain.
 - Free catalog tracks stream directly and are not copied into the local MP3 database.
