@@ -1,22 +1,27 @@
-WAVE 1.3.0 – PLAYBACK & QUEUE UPDATE
+WAVE 1.3.1 – KARAOKE UPDATE
 
-WARTESCHLANGE
-- Die Warteschlange wird automatisch lokal gespeichert.
-- Nach einem Neustart ist die Warteschlange wieder verfügbar.
-- Hinzufügen, Entfernen, Umsortieren und „Als Nächstes“ werden sofort gespeichert.
-- Gelöschte Songs werden automatisch aus der Warteschlange entfernt.
+KARAOKE STUDIO
+- Der bisherige Live-Lyrics-Bildschirm wurde zum Karaoke Studio umgestaltet.
+- Wiedergabegeschwindigkeit von 75 % bis 125 % einstellbar.
+- Tonhöhe bleibt nach Möglichkeit beim Ändern des Tempos erhalten.
+- Flüssigere, deutlichere Animationen beim Wechsel der Lyrics-Zeilen.
 
-WIEDERGABEMODI
-- Wiederholen-Button hat jetzt drei Modi: Aus, gesamte Warteschlange und einzelner Song.
-- Der aktuelle Modus wird gespeichert und bleibt nach einem Neustart erhalten.
-- Ist Wiederholen ausgeschaltet, stoppt WAVE nach dem letzten Song der Bibliothek.
+STIMMENREDUZIERUNG
+- Experimentelle Stimmenreduzierung über Web Audio.
+- Die Wirkung hängt vom Stereo-Mix des Songs ab. Mittig platzierte Instrumente können ebenfalls leiser werden; eine vollständige Entfernung der Stimme ist nicht garantiert.
 
-ZUVERLÄSSIGKEIT
-- Verständlichere Hinweise, wenn eine Audiodatei nicht abgespielt werden kann.
-- Fehler beim erneuten Starten eines wiederholten Songs werden abgefangen.
+AUTOMATISCHE LYRICS-SUCHE
+- WAVE sucht online nach synchronisierten Lyrics über LRCLIB.
+- Es werden Titel und Künstler abgeglichen; unpassende Treffer werden möglichst vermieden.
+- Gefundene Lyrics werden lokal pro Song gespeichert.
+- Manuelles Laden von .lrc-Dateien und Lyrics-Backups bleibt verfügbar.
+- Für die automatische Suche wird eine Internetverbindung benötigt.
+
+BUGFIX
+- Der Playbutton auf den Songkarten der Startseite hat jetzt einen eigenen Klick-Handler.
 
 DATENERHALT
 - Electron-Benutzerdatenordner bleibt %APPDATA%\\wave-music-player.
 - IndexedDB bleibt wave-local-audio-v1, Object Store audio.
-- Lokale Musikdateien, Bibliothek, Wrapped-Statistiken und Einstellungen bleiben bei normalen Updates erhalten.
+- Lokale MP3-Dateien, Musikbibliothek, Wrapped-Statistiken und Einstellungen bleiben bei normalen Updates erhalten.
 - Keine MP3-Dateien werden zu GitHub hochgeladen.
