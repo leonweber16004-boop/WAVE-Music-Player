@@ -2584,7 +2584,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
   let freeMusicLoading = false;
   let freeMusicQuery = '';
   let freeMusicMessage = '';
-  const freeMusicLicensePattern = /publicdomain\\/zero\\/1\\.0/i;
+  const isCC0License = value => String(value || '').toLowerCase().includes('publicdomain/zero/1.0');
 
   async function searchFreeMusic(query = '') {
     freeMusicQuery = String(query || '').trim();
@@ -2593,7 +2593,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
     if (currentView === 'freeMusic') renderView();
     try {
       const base = 'mediatype:audio AND licenseurl:http*publicdomain*zero*';
-      const safeTerm = freeMusicQuery.replace(/[\\\\"]/g, ' ').replace(/[^\\p{L}\\p{N}\\s-]/gu, ' ').trim();
+      const safeTerm = freeMusicQuery.replace(/[^a-zA-Z0-9\u00C0-\u024F\s-]/g, ' ').trim();
       const q = base + (safeTerm ? ' AND (title:(' + safeTerm + ') OR creator:(' + safeTerm + '))' : '');
       const url = 'https://archive.org/advancedsearch.php?q=' + encodeURIComponent(q) +
         '&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=licenseurl&fl[]=year&rows=30&page=1&output=json&sort[]=downloads+desc';
