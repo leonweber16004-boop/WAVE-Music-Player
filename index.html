@@ -2127,7 +2127,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
   function nextTrack(manual) {
     if (manual) { wrappedStats.skips = (wrappedStats.skips || 0) + 1; saveWrappedStats(); }
     if (!tracks.length) return;
-    if (djModeEnabled && !manual) { const smartNext = getNextDjTrack(); if (smartNext) { playTrackById(smartNext.id); return; } }
+    if (djModeEnabled) { const smartNext = getNextDjTrack(); if (smartNext) { playTrackById(smartNext.id); return; } }
     if (playQueue.length) {
       const queuedId = playQueue.shift();
       persistPlayQueue();
@@ -3133,7 +3133,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
       for(let i=0;i<pool.length;i++){await analyzeDjTrack(pool[i]);if(button)button.textContent='Analysiere '+(i+1)+' / '+pool.length;}
       let current=pool.find(t=>t.id===tracks[currentTrackIndex]?.id)||pool[0];const remaining=pool.filter(t=>t.id!==current.id),ordered=[];
       while(remaining.length){remaining.sort((a,b)=>djTrackScore(current,a)-djTrackScore(current,b));const next=remaining.shift();ordered.push(next.id);current=next;}
-      djSetlist=ordered;saveDjState();renderView();showToast('Smart DJ Set erstellt · '+ordered.length+' passende Übergänge geplant');
+      djSetlist=ordered;djNoNextNotified=false;saveDjState();renderView();showToast('Smart DJ Set erstellt · '+ordered.length+' passende Übergänge geplant');
     } finally {djAnalysisBusy=false;const b=document.getElementById('djBuildBtn');if(b){b.disabled=false;b.textContent='✦ Smart DJ Set erstellen';}}
   }
   function getNextDjTrack() {
