@@ -1,7 +1,7 @@
 'use strict';
 const fs = require('node:fs');
 const html = fs.readFileSync('index.html', 'utf8');
-const match = html.match(/<script>([\\s\\S]*?)<\\/script>/i);
+const match = html.match(/<script>([\s\S]*?)<\/script>/i);
 if (!match) throw new Error('No embedded application script found.');
 new Function(match[1]);
 const required = [
