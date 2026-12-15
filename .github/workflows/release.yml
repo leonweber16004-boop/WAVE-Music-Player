@@ -25,6 +25,7 @@ jobs:
       - name: Ensure version tag exists
         shell: bash
         run: |
+          git fetch --tags --force
           VERSION=$(node -p "require('./package.json').version")
           if ! git rev-parse "v$VERSION" >/dev/null 2>&1; then
             git tag "v$VERSION"
