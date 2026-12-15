@@ -1790,7 +1790,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
           let id,size,headerSize;
           if(version===2){id=String.fromCharCode(...bytes.slice(offset,offset+3));size=(bytes[offset+3]<<16)|(bytes[offset+4]<<8)|bytes[offset+5];headerSize=6;}
           else{id=String.fromCharCode(...bytes.slice(offset,offset+4));size=version>=4?((bytes[offset+4]<<21)|(bytes[offset+5]<<14)|(bytes[offset+6]<<7)|bytes[offset+7]):((bytes[offset+4]<<24)|(bytes[offset+5]<<16)|(bytes[offset+6]<<8)|bytes[offset+7]);headerSize=10;}
-          if(!id.trim()||/^\\x00+$/.test(id)||!Number.isFinite(size)||size<=0||offset+headerSize+size>bytes.length)break;
+          if(!id.trim()||/^\x00+$/.test(id)||!Number.isFinite(size)||size<=0||offset+headerSize+size>bytes.length)break;
           const frame=bytes.slice(offset+headerSize,offset+headerSize+size);
           const map=version===2?{TT2:'title',TP1:'artist',TAL:'album'}:{TIT2:'title',TPE1:'artist',TALB:'album'};
           const field=map[id];
@@ -1804,7 +1804,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
         if(file.size>=128){
           const tail=new Uint8Array(await file.slice(file.size-128).arrayBuffer());
           if(String.fromCharCode(...tail.slice(0,3))==='TAG'){
-            const read=(a,b)=>new TextDecoder('windows-1252').decode(tail.slice(a,b)).replace(/\\0/g,'').trim();
+            const read=(a,b)=>new TextDecoder('windows-1252').decode(tail.slice(a,b)).replace(/\0/g,'').trim();
             result.title ||= read(3,33);result.artist ||= read(33,63);result.album ||= read(63,93);
           }
         }
@@ -1825,7 +1825,9 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
     let added = 0, replaced = 0, skipped = 0;
     const metadataTargets = [];
     for (const file of files) {
-      const filenameInfo = getTrackInfoFromFilename(file.name);\n      const embedded = wavePrefs.readId3Tags ? await readMp3Id3Metadata(file) : {};\n      const info = { title: embedded.title || filenameInfo.title, artist: embedded.artist || filenameInfo.artist, album: embedded.album || 'Lokale Musik' };
+      const filenameInfo = getTrackInfoFromFilename(file.name);
+      const embedded = wavePrefs.readId3Tags ? await readMp3Id3Metadata(file) : {};
+      const info = { title: embedded.title || filenameInfo.title, artist: embedded.artist || filenameInfo.artist, album: embedded.album || 'Lokale Musik' };
       const fingerprint = await getFileFingerprint(file);
       const normalized = value => String(value || '').toLowerCase()
         .replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
