@@ -1,25 +1,29 @@
-# WAVE for Android
+# WAVE for Android — Preview
 
-This folder contains the separate Capacitor-based Android build setup. The Windows Electron app remains in the repository root and is not changed by Android builds.
+This folder contains the separate Capacitor-based Android preview. The Windows Electron app remains in the repository root and is not changed by Android builds.
 
-## Architecture
+## What this preview includes
 
-- The Android app reuses the existing WAVE web interface from the repository root.
-- Capacitor packages that interface into an Android application.
-- Android-specific UI, file access and background audio support are added here without replacing the Windows Electron main process.
-- User music and app databases must remain on the device. Never commit personal audio files or app-data folders.
+- A dedicated smartphone-first WAVE design with bottom navigation, Home, Discover, Library, Profile and a player screen.
+- Sample preview tracks and clickable navigation so the app can already be explored.
+- No personal music import, playlists, settings, Wrapped history or persistent app data yet. The sample player is a visual prototype and does not play audio.
+- The Android build packages `mobile.html`; it does not change or replace the Windows `index.html`.
 
-## Local build (Windows)
+## Build an APK locally (Windows)
 
 1. Install Node.js LTS and Android Studio with the Android SDK.
 2. Open a terminal in this folder.
 3. Run `npm install`.
 4. Run `npx cap add android` once.
 5. Run `npm run sync`.
-6. Open the generated `android` folder in Android Studio, or run `cd android && gradlew.bat assembleDebug`.
+6. Open the generated `android` folder in Android Studio and build a debug APK, or run `cd android && gradlew.bat assembleDebug`.
 
 The debug APK is generated at `android/app/build/outputs/apk/debug/app-debug.apk`.
 
-## Current limitations
+## GitHub Actions
 
-This is the packaging foundation, not a finished mobile release. The current WAVE player uses browser IndexedDB and desktop-oriented controls. Android file picking, persistent audio storage, mobile navigation, lock-screen controls and reliable background playback still need dedicated implementation and device testing before release.
+The workflow `.github/workflows/android-apk.yml` builds a debug APK for this branch. After a successful run, download the `WAVE-Android-debug` artifact from the workflow run.
+
+## Next steps before a real music-player release
+
+Android file picking, persistent audio storage, playback, lock-screen controls, reliable background playback, mobile-specific settings and device testing will be implemented in later versions. Do not add personal audio files or app-data folders to Git.
