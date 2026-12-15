@@ -1362,7 +1362,7 @@ button:focus-visible,.icon-btn:focus-visible,.card-play-btn:focus-visible{outlin
     }
   }
   async function fetchTrackArtwork(track) {
-    if (!track || track.artwork || track._artworkLoading) return !!(track && track.artwork);
+    if (!wavePrefs.autoArtwork || !track || track.artwork || track._artworkLoading) return !!(track && track.artwork);
     const key = 'v2|' + artworkKey(track);
     if (artworkCache[key]) {
       track.artwork = artworkCache[key];
