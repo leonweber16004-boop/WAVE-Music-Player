@@ -19,6 +19,12 @@ jobs:
           node-version: 20
           cache: npm
 
+      - name: Validate application source and data preservation
+        run: node scripts/validate.js
+
+      - name: Install dependencies
+        run: npm install --no-package-lock
+
       - name: Ensure version tag exists
         shell: bash
         run: |
@@ -28,9 +34,6 @@ jobs:
             git tag "v$VERSION"
             git push origin "v$VERSION"
           fi
-
-      - name: Install dependencies
-        run: npm install --no-package-lock
 
       - name: Build Windows installer and publish GitHub Release
         run: npx electron-builder --win nsis --publish always
