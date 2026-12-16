@@ -1,6 +1,6 @@
 {
   "name": "wave-music-player",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "description": "WAVE - Desktop Music Player",
   "main": "main.js",
   "author": "WAVE",
@@ -10,11 +10,11 @@
     "dist:win": "electron-builder --win nsis"
   },
   "dependencies": {
-    "electron-updater": "^6.6.2"
+    "electron-updater": "6.8.11"
   },
   "devDependencies": {
-    "electron": "^34.3.0",
-    "electron-builder": "^26.0.12"
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
   },
   "build": {
     "appId": "de.wave.musicplayer",
@@ -27,7 +27,9 @@
       "main.js",
       "preload-update.js",
       "update.html",
-      "package.json"
+      "package.json",
+      "styles.css",
+      "renderer.js"
     ],
     "publish": [
       {
@@ -52,8 +54,8 @@
       "artifactName": "WAVE-Setup-${version}.${ext}"
     },
     "releaseInfo": {
-      "releaseName": "WAVE 1.4.2 – Complete Modern UI Redesign",
-      "releaseNotes": "## WAVE 1.4.2 – Complete Modern UI Redesign\n\n- Completely refreshed the WAVE interface with a modern dark aurora visual system.\n- Redesigned navigation, song cards, track tables, dialogs, buttons and notifications.\n- Updated the persistent music player with a cleaner glass-style appearance.\n- Improved responsive layouts for smaller windows.\n- Preserved local music storage, playlists, playback behavior, settings and Wrapped statistics."
+      "releaseName": "WAVE 1.4.3 - Navigation und Sicherheit",
+      "releaseNotes": "Die Startseite ist kompakter und die Navigation klarer gruppiert. Electron sowie Update- und Build-Abhängigkeiten wurden aktualisiert."
     }
   }
 }
