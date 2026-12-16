@@ -3688,7 +3688,7 @@ button{transition:background .18s ease,border-color .18s ease,transform .18s eas
       if(!data||data.app!=='WAVE Music Player')throw new Error('Ungültiges Backup');
       if(data.wrappedStats&&typeof data.wrappedStats==='object'){wrappedStats={...wrappedStats,...data.wrappedStats};saveWrappedStats();}
       if(Array.isArray(data.favorites)){favorites=data.favorites.filter(id=>typeof id==='string');localStorage.setItem('wave_favorites',JSON.stringify(favorites));}
-      if(Array.isArray(data.playlists)){playlists=data.playlists.filter(p=>p&&typeof p.id==='string'&&typeof p.name==='string'&&Array.isArray(p.trackIds));localStorage.setItem('wave_playlists',JSON.stringify(playlists));}
+      if(Array.isArray(data.playlists)){playlists=data.playlists.filter(p=>p&&typeof p.id==='string'&&/^pl-\d{1,20}$/.test(p.id)&&typeof p.name==='string'&&Array.isArray(p.trackIds)).map(p=>({...p,name:p.name.slice(0,120),trackIds:p.trackIds.filter(id=>typeof id==='string')}));localStorage.setItem('wave_playlists',JSON.stringify(playlists));}
       if(Array.isArray(data.playHistory)){playHistory=data.playHistory.slice(0,40);localStorage.setItem('wave_play_history',JSON.stringify(playHistory));}
       if(data.lyricsByTrack&&typeof data.lyricsByTrack==='object'){lyricsByTrack=data.lyricsByTrack;localStorage.setItem('wave_lyrics_by_track',JSON.stringify(lyricsByTrack));}
       renderAll();showToast('Backup erfolgreich importiert. Lokale Audiodateien bitte erneut auswählen.');
