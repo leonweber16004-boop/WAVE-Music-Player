@@ -1,6 +1,6 @@
 {
   "name": "wave-music-player",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "description": "WAVE - Desktop Music Player",
   "main": "main.js",
   "author": "WAVE",
@@ -54,8 +54,11 @@
       "artifactName": "WAVE-Setup-${version}.${ext}"
     },
     "releaseInfo": {
-      "releaseName": "WAVE 1.4.3 - Navigation und Sicherheit",
-      "releaseNotes": "Die Startseite ist kompakter und die Navigation klarer gruppiert. Electron sowie Update- und Build-Abhängigkeiten wurden aktualisiert."
+      "releaseName": "WAVE 1.4.4 - Sicherheitsupdate",
+      "releaseNotes": "Die Startseite ist kompakter und die Navigation klarer gruppiert. Electron sowie Update- und Build-Abhängigkeiten sind aktualisiert; eine Schwachstelle in semver ist gepatcht."
     }
+  },
+  "overrides": {
+    "semver": "7.8.6"
   }
 }
