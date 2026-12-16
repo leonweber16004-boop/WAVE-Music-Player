@@ -371,6 +371,7 @@
   }
 
   .album-card:hover .card-play-btn,
+  .album-card:focus-within .card-play-btn,
   .album-card.playing .card-play-btn {
     opacity: 1;
     transform: translateY(0);
@@ -3492,27 +3493,19 @@ button{transition:background .18s ease,border-color .18s ease,transform .18s eas
       container.innerHTML = `
         <div class="hero-banner">
           <div class="hero-info">
-            <h2>Deine Musikbibliothek (${loadedCount}/${tracks.length} Songs bereit)</h2>
-            <p>Füge beliebig viele MP3-Dateien hinzu. WAVE erkennt Titel und Künstler aus dem Dateinamen (Format: Künstler - Song.mp3) und nimmt sie in deine Bibliothek auf.</p>
+            <h2>Deine Musik, an einem Ort</h2>
+            <p>${loadedCount} von ${tracks.length} Titeln sind lokal abspielbereit.</p>
           </div>
-          <button class="btn-primary" onclick="openMp3Picker()">
-            MP3-Dateien auswählen
-          </button>
+          <button class="btn-primary" onclick="openMp3Picker()">＋ Musik hinzufügen</button>
         </div>
 
-        <div class="wave-insights">
-          <div class="wave-insight"><span>Bibliothek</span><strong>${tracks.length}</strong><small>${loadedCount} lokal abspielbar</small></div>
-          <div class="wave-insight"><span>Hörzeit</span><strong>${formatListenTime(wrappedStats.seconds||0)}</strong><small>Deine gesamte WAVE-Zeit</small></div>
-          <div class="wave-insight"><span>Songstarts</span><strong>${Object.values(wrappedStats.plays||{}).reduce((a,b)=>a+Number(b||0),0)}</strong><small>Über alle Songs hinweg</small></div>
-          <div class="wave-insight"><span>Favoriten</span><strong>${favorites.length}</strong><small>${playlists.length} Playlists erstellt</small></div>
-        </div>
-        <div class="wave-shortcuts"><button onclick="switchView('wrapped')">✨ Wrapped ansehen</button><button onclick="openMp3Picker()">＋ Musik importieren</button><button onclick="switchView('favorites')">♥ Favoriten öffnen</button><span style="color:#718091;font-size:11px;margin-left:auto">Shortcuts: <kbd>Space</kbd> Play/Pause · <kbd>←</kbd>/<kbd>→</kbd> Titel · <kbd>F11</kbd> Vollbild · <kbd>Ctrl+O</kbd> Import</span></div>
 
         <div class="section-header">
           <h3>${wt('homeSongs')}</h3>
+          <button class="btn-secondary" onclick="switchView('library')">Alle Titel ansehen</button>
         </div>
         <div class="cards-grid">
-          ${filtered.map(t => {
+          ${filtered.slice(0, 6).map(t => {
             const isCurrent = tracks[currentTrackIndex]?.id === t.id && isPlaying;
             return `
               <div class="album-card ${isCurrent ? 'playing' : ''}" data-wave-play="${escapeWrappedText(t.id)}">
@@ -3534,10 +3527,7 @@ button{transition:background .18s ease,border-color .18s ease,transform .18s eas
           }).join('')}
         </div>
 
-        <div class="section-header">
-          <h3>${wt('allTracks')}</h3>
-        </div>
-        ${renderTrackTable(filtered)}
+
       `;
     } else if (currentView === 'dj') {
       heading.textContent = 'AI DJ Studio';
